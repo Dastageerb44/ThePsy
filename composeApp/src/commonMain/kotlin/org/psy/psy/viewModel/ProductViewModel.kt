@@ -1,4 +1,4 @@
-package org.psy.psy.viewModel
+package org.psy.psy.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -10,25 +10,25 @@ import org.psy.psy.models.Product
 import org.psy.psy.repository.ProductRepository
 
 class ProductViewModel(private val repository: ProductRepository) : ViewModel() {
-
+    
     var products by mutableStateOf<List<Product>>(emptyList())
         private set
-
+    
     var isLoading by mutableStateOf(false)
         private set
-
+    
     var errorMessage by mutableStateOf<String?>(null)
         private set
-
+    
     init {
         loadProducts()
     }
-
+    
     fun loadProducts() {
         viewModelScope.launch {
             isLoading = true
             errorMessage = null
-
+            
             repository.getAllProducts()
                 .onSuccess { response ->
                     products = response.products
@@ -40,7 +40,7 @@ class ProductViewModel(private val repository: ProductRepository) : ViewModel() 
                 }
         }
     }
-
+    
     fun refreshProducts() {
         loadProducts()
     }
