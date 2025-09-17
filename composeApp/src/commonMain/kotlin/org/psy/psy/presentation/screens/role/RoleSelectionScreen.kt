@@ -44,9 +44,10 @@ import psycmp.composeapp.generated.resources.femal_illustration
 import psycmp.composeapp.generated.resources.logo
 import psycmp.composeapp.generated.resources.male_illustration
 import psycmp.composeapp.generated.resources.top_image
+import org.psy.psy.data.models.UserRole
 
 @Composable
-fun RoleSelectionScreen(onSelectRole: (String) -> Unit) {
+fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
     Column(
         modifier =
             Modifier
@@ -92,12 +93,12 @@ fun RoleSelectionScreen(onSelectRole: (String) -> Unit) {
             RoleSelectionCard(
                 roleText = "Therapist",
                 illustrationRes = Res.drawable.femal_illustration,
-                onClick = { onSelectRole("Therapist") },
+                onClick = { onSelectRole(UserRole.THERAPIST) },
             )
             RoleSelectionCard(
-                roleText = "Client",
+                roleText = "Patient",
                 illustrationRes = Res.drawable.male_illustration,
-                onClick = { onSelectRole("Client") },
+                onClick = { onSelectRole(UserRole.PATIENT) },
             )
         }
 

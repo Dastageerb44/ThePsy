@@ -22,8 +22,10 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -31,6 +33,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,25 +53,32 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.presentation.components.RoundCornerButton
+import org.psy.psy.presentation.viewmodel.AuthViewModel
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
+import org.psy.psy.data.models.UserRole
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun SignUpScreen(
+    userRole: UserRole,
+    authViewModel: AuthViewModel,
     onSignUpClick: (String, String, String, String, String) -> Unit,
     onLoginClick: () -> Unit,
 ) {
-    var name by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
-    var phoneNumber by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
+    var name by remember { mutableStateOf("dastageer") }
+    var email by remember { mutableStateOf("dastageerb44@gmail.com") }
+    var phoneNumber by remember { mutableStateOf("923170319398") }
+    var password by remember { mutableStateOf("12345678") }
+    var confirmPassword by remember { mutableStateOf("12345678") }
     var isPasswordVisible by remember { mutableStateOf(false) }
     var isConfirmPasswordVisible by remember { mutableStateOf(false) }
     var isTermsAccepted by remember { mutableStateOf(false) }
+    
+    // Observe UI state from ViewModel
+    val uiState by authViewModel.uiState.collectAsState()
 
     Column(
         modifier =
@@ -99,8 +109,19 @@ fun SignUpScreen(
             fontFamily = FontFamily(Font(Res.font.Inter)),
             textAlign = TextAlign.Center,
         )
+        
+        // Role Display
+        Text(
+            text = "as ${userRole.displayName}",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium,
+            color = PrimaryColor,
+            fontFamily = FontFamily(Font(Res.font.Inter)),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 8.dp),
+        )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         // Name Field
         Text(
@@ -342,16 +363,37 @@ fun SignUpScreen(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Sign Up Button
-        RoundCornerButton(
-            text = "Sign Up",
-            onClick = { onSignUpClick(name, email, phoneNumber, password, confirmPassword) },
-            width = 145,
-            backgroundColor = PrimaryColor,
-            isEnabled = isTermsAccepted && name.isNotBlank() && email.isNotBlank() && 
-                       phoneNumber.isNotBlank() && password.isNotBlank() && 
-                       confirmPassword.isNotBlank() && password == confirmPassword,
-        )
+        // Sign Up Button with Loading State
+        if (uiState.isLoading) {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(40.dp),
+                    color = PrimaryColor
+                )
+            }
+        } else {
+            RoundCornerButton(
+                text = "Sign Up",
+                onClick = { 
+                    authViewModel.signUp(
+                        email = email,
+                        password = password,
+                        confirmPassword = confirmPassword,
+                        name = name,
+                        phoneNumber = phoneNumber,
+                        role = userRole
+                    )
+                },
+                width = 145,
+                backgroundColor = PrimaryColor,
+                isEnabled = !uiState.isLoading && isTermsAccepted && name.isNotBlank() && email.isNotBlank() && 
+                           phoneNumber.isNotBlank() && password.isNotBlank() && 
+                           confirmPassword.isNotBlank() && password == confirmPassword,
+            )
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -378,5 +420,36 @@ fun SignUpScreen(
         }
 
         Spacer(modifier = Modifier.height(32.dp))
+    }
+    
+    // Error Dialog
+    uiState.errorMessage?.let { errorMessage ->
+        AlertDialog(
+            onDismissRequest = { authViewModel.clearError() },
+            title = {
+                Text(
+                    text = "Sign Up Error",
+                    fontWeight = FontWeight.Bold,
+                    color = SecondaryColor
+                )
+            },
+            text = {
+                Text(
+                    text = errorMessage,
+                    color = Color.Black
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { authViewModel.clearError() }
+                ) {
+                    Text(
+                        text = "OK",
+                        color = PrimaryColor,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        )
     }
 }

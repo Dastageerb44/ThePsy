@@ -21,8 +21,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
@@ -30,6 +32,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,8 +52,10 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.presentation.components.RoundCornerButton
+import org.psy.psy.presentation.viewmodel.AuthViewModel
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
+import org.psy.psy.data.models.UserRole
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
@@ -58,6 +63,8 @@ import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun LoginScreen(
+    userRole: UserRole,
+    authViewModel: AuthViewModel,
     onLoginClick: (String, String) -> Unit,
     onSignUpClick: () -> Unit,
     onSocialLoginClick: (String) -> Unit = {},
@@ -65,6 +72,9 @@ fun LoginScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
+    
+    // Observe UI state from ViewModel
+    val uiState by authViewModel.uiState.collectAsState()
 
     Column(
         modifier =
@@ -93,7 +103,17 @@ fun LoginScreen(
             fontWeight = FontWeight.SemiBold,
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
-            modifier = Modifier.padding(bottom = 40.dp),
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
+        
+        // Role Display
+        Text(
+            text = "as ${userRole.displayName}",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium,
+            color = PrimaryColor,
+            fontFamily = FontFamily(Font(Res.font.Inter)),
+            modifier = Modifier.padding(bottom = 32.dp),
         )
 
         // Email Field
@@ -184,13 +204,28 @@ fun LoginScreen(
             singleLine = true,
         )
 
-        // Login Button
-        RoundCornerButton(
-            text = "Log in",
-            onClick = { onLoginClick(email, password) },
-            width = 145,
-            backgroundColor = PrimaryColor,
-        )
+        // Login Button with Loading State
+        if (uiState.isLoading) {
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(40.dp),
+                    color = PrimaryColor
+                )
+            }
+        } else {
+            RoundCornerButton(
+                text = "Log in",
+                onClick = { 
+                    authViewModel.signIn(email, password)
+                },
+                width = 145,
+                backgroundColor = PrimaryColor,
+                isEnabled = !uiState.isLoading && email.isNotBlank() && password.isNotBlank(),
+            )
+        }
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -227,5 +262,36 @@ fun LoginScreen(
 
 
         Spacer(modifier = Modifier.weight(1f))
+    }
+    
+    // Error Dialog
+    uiState.errorMessage?.let { errorMessage ->
+        AlertDialog(
+            onDismissRequest = { authViewModel.clearError() },
+            title = {
+                Text(
+                    text = "Login Error",
+                    fontWeight = FontWeight.Bold,
+                    color = SecondaryColor
+                )
+            },
+            text = {
+                Text(
+                    text = errorMessage,
+                    color = Color.Black
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { authViewModel.clearError() }
+                ) {
+                    Text(
+                        text = "OK",
+                        color = PrimaryColor,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        )
     }
 }

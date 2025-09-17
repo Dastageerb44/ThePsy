@@ -1,0 +1,215 @@
+package org.psy.psy.data.repository
+
+import org.psy.psy.data.models.UserRole
+import org.psy.psy.data.remote.FirebaseApiService
+import org.psy.psy.data.remote.dto.*
+import org.psy.psy.domain.model.AuthResult
+import org.psy.psy.domain.model.RegisterUserData
+import org.psy.psy.domain.model.User
+import org.psy.psy.domain.repository.AuthRepository as DomainAuthRepository
+
+/**
+ * Implementation of AuthRepository using Ktor-based Firebase API
+ * Following Clean Architecture principles
+ */
+class AuthRepositoryImpl(
+    private val firebaseApiService: FirebaseApiService
+) : DomainAuthRepository {
+    
+    private var currentUser: User? = null
+    private var currentIdToken: String? = null
+    private var currentRefreshToken: String? = null
+    
+    override suspend fun signUp(userData: RegisterUserData): AuthResult {
+        return try {
+            // Sign up with Firebase Auth
+            val authResponse = firebaseApiService.signUp(userData.email, userData.password)
+            
+            if (authResponse.localId != null && authResponse.idToken != null) {
+                // Create user object
+                val user = User(
+                    uid = authResponse.localId,
+                    email = userData.email,
+                    displayName = userData.name,
+                    role = userData.role,
+                    phoneNumber = userData.phoneNumber,
+                    isEmailVerified = false
+                )
+                
+                // Save user to Firestore
+                val firestoreUser = createFirestoreUserDocument(user)
+                val saved = firebaseApiService.saveUserToFirestore(user.uid, firestoreUser)
+                
+                if (saved) {
+                    currentUser = user
+                    currentIdToken = authResponse.idToken
+                    currentRefreshToken = authResponse.refreshToken
+                    
+                    AuthResult(
+                        user = user,
+                        idToken = authResponse.idToken,
+                        refreshToken = authResponse.refreshToken,
+                        isSuccess = true
+                    )
+                } else {
+                    AuthResult(
+                        user = null,
+                        idToken = null,
+                        refreshToken = null,
+                        isSuccess = false,
+                        errorMessage = "Failed to save user data"
+                    )
+                }
+            } else {
+                AuthResult(
+                    user = null,
+                    idToken = null,
+                    refreshToken = null,
+                    isSuccess = false,
+                    errorMessage = "Registration failed"
+                )
+            }
+        } catch (e: Exception) {
+            AuthResult(
+                user = null,
+                idToken = null,
+                refreshToken = null,
+                isSuccess = false,
+                errorMessage = e.message ?: "Registration failed"
+            )
+        }
+    }
+    
+    override suspend fun signIn(email: String, password: String): AuthResult {
+        return try {
+            val authResponse = firebaseApiService.signIn(email, password)
+            
+            if (authResponse.localId != null && authResponse.idToken != null) {
+                // Get user data from Firestore
+                val firestoreUser = firebaseApiService.getUserFromFirestore(authResponse.localId)
+                
+                if (firestoreUser != null) {
+                    val user = mapFirestoreToUser(firestoreUser)
+                    currentUser = user
+                    currentIdToken = authResponse.idToken
+                    currentRefreshToken = authResponse.refreshToken
+                    
+                    AuthResult(
+                        user = user,
+                        idToken = authResponse.idToken,
+                        refreshToken = authResponse.refreshToken,
+                        isSuccess = true
+                    )
+                } else {
+                    AuthResult(
+                        user = null,
+                        idToken = null,
+                        refreshToken = null,
+                        isSuccess = false,
+                        errorMessage = "User data not found"
+                    )
+                }
+            } else {
+                AuthResult(
+                    user = null,
+                    idToken = null,
+                    refreshToken = null,
+                    isSuccess = false,
+                    errorMessage = "Sign in failed"
+                )
+            }
+        } catch (e: Exception) {
+            AuthResult(
+                user = null,
+                idToken = null,
+                refreshToken = null,
+                isSuccess = false,
+                errorMessage = e.message ?: "Sign in failed"
+            )
+        }
+    }
+    
+    override suspend fun signOut(): Boolean {
+        return try {
+            currentUser = null
+            currentIdToken = null
+            currentRefreshToken = null
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+    
+    override suspend fun sendEmailVerification(idToken: String): Boolean {
+        return try {
+            firebaseApiService.sendEmailVerification(idToken)
+            true
+        } catch (e: Exception) {
+            false
+        }
+    }
+    
+    override suspend fun getCurrentUser(): User? {
+        return currentUser
+    }
+    
+    override suspend fun refreshToken(refreshToken: String): AuthResult {
+        // Implementation for token refresh would go here
+        // For now, return current state
+        return AuthResult(
+            user = currentUser,
+            idToken = currentIdToken,
+            refreshToken = currentRefreshToken,
+            isSuccess = currentUser != null
+        )
+    }
+    
+    override suspend fun saveUserToFirestore(user: User): Boolean {
+        return try {
+            val firestoreUser = createFirestoreUserDocument(user)
+            firebaseApiService.saveUserToFirestore(user.uid, firestoreUser)
+        } catch (e: Exception) {
+            false
+        }
+    }
+    
+    override suspend fun getUserFromFirestore(uid: String): User? {
+        return try {
+            val firestoreUser = firebaseApiService.getUserFromFirestore(uid)
+            if (firestoreUser != null) {
+                mapFirestoreToUser(firestoreUser)
+            } else {
+                null
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+    
+    private fun createFirestoreUserDocument(user: User): FirestoreUserDocument {
+        return FirestoreUserDocument(
+            fields = FirestoreUserFields(
+                uid = FirestoreStringValue(user.uid),
+                email = FirestoreStringValue(user.email),
+                displayName = FirestoreStringValue(user.displayName),
+                role = FirestoreStringValue(user.role.name),
+                phoneNumber = user.phoneNumber?.let { FirestoreStringValue(it) },
+                isEmailVerified = FirestoreBooleanValue(user.isEmailVerified),
+                createdAt = FirestoreIntegerValue(user.createdAt.toString())
+            )
+        )
+    }
+    
+    private fun mapFirestoreToUser(firestoreUser: FirestoreUserDocument): User {
+        val fields = firestoreUser.fields
+        return User(
+            uid = fields.uid.stringValue,
+            email = fields.email.stringValue,
+            displayName = fields.displayName.stringValue,
+            role = UserRole.valueOf(fields.role.stringValue),
+            phoneNumber = fields.phoneNumber?.stringValue,
+            isEmailVerified = fields.isEmailVerified.booleanValue,
+            createdAt = fields.createdAt.integerValue.toLong()
+        )
+    }
+}
