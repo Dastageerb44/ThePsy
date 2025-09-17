@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -34,6 +36,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
+import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.back_vect
@@ -55,9 +58,11 @@ fun RoleSelectionScreen(onSelectRole: (String) -> Unit) {
     ) {
         Box(modifier = Modifier) {
             Image(
+                contentScale = ContentScale.FillBounds,
                 painter = painterResource(Res.drawable.top_image),
                 contentDescription = "Choose screen top illustration",
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth()
+
             )
             Image(
                 painter = painterResource(Res.drawable.logo),
@@ -112,59 +117,66 @@ fun RoleSelectionCard(
                 .fillMaxWidth()
                 .height(100.dp)
                 .clickable { onClick() },
-        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
         colors = CardDefaults.cardColors(containerColor = WhiteColor),
     ) {
-        // Cream background inside card
         Box(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .background(Color(0xFFF5F5DC)) // Cream color
-                    .padding(16.dp),
         ) {
+
             Row(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .padding(4.dp)
+                    .fillMaxHeight()
+                    .fillMaxWidth(0.65f)
+                    .clip(RoundedCornerShape(10))
+                    .background(Color(0xFFF5F5DC))
+                    .align(Alignment.CenterStart),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                // Role text with Inter font
+
+                Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = roleText,
                     fontSize = 20.sp,
-                    fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)), // Using SansSerif as placeholder for Inter
+                    fontFamily = FontFamily(Font(Res.font.Inter)), // Using SansSerif as placeholder for Inter
                     fontWeight = FontWeight.Medium,
-                    color = PrimaryColor,
+                    color = SecondaryColor,
                 )
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                Spacer(modifier = Modifier.width(12.dp))
+
+                Box(
+                    modifier =
+                        Modifier
+                            .size(30.dp)
+                            .clip(RoundedCornerShape(50)) // Fully rounded
+                            .background(PrimaryColor),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    // Arrow icon in rounded secondary color box
-                    Box(
-                        modifier =
-                            Modifier
-                                .size(40.dp)
-                                .clip(RoundedCornerShape(20.dp)) // Fully rounded
-                                .background(SecondaryColor),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Image(
-                            painterResource(Res.drawable.back_vect),
-                            contentDescription = "$roleText illustration",
-                            modifier = Modifier.size(60.dp),
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.width(16.dp))
-
-                    // Illustration
                     Image(
-                        painter = painterResource(illustrationRes),
+                        painterResource(Res.drawable.back_vect),
                         contentDescription = "$roleText illustration",
-                        modifier = Modifier.size(60.dp),
+                        modifier = Modifier.size(16.dp, 15.dp),
                     )
                 }
+
+                Spacer(modifier = Modifier.width(24.dp))
+            }
+
+
+            Box(modifier = Modifier
+                .fillMaxHeight()
+                .width(112.dp)
+                .align(alignment = Alignment.CenterEnd)) {
+                Image(
+                    painter = painterResource(illustrationRes),
+                    contentDescription = "$roleText illustration",
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
         }
     }
