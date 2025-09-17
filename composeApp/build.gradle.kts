@@ -65,6 +65,7 @@ kotlin {
             implementation(libs.ktor.client.logging)
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
+            implementation(libs.androidx.navigation.compose)
         }
         
         iosMain.dependencies {

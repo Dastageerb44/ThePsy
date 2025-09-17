@@ -50,21 +50,34 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.text.style.TextAlign
 import psycmp.composeapp.generated.resources.ShipporiMincho_Regular
 import psycmp.composeapp.generated.resources.intro_illustration
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 
 @Composable
 @Preview
 fun App() {
     PsyCMpTheme {
         val navController = rememberNavController()
+        val shouldNavigate = remember { mutableStateOf(false) }
+
+        // Handle navigation in LaunchedEffect to prevent UI blocking on web
+        LaunchedEffect(shouldNavigate.value) {
+            if (shouldNavigate.value) {
+                navController.navigate("roleSelection") {
+                    launchSingleTop = true
+                }
+                shouldNavigate.value = false
+            }
+        }
+
         NavHost(navController = navController, startDestination = "intro") {
 
             composable("intro") {
                 IntroScreen (
                     onGetStartedClick = {
                         println("Get Started clicked")
-                        navController.navigate("roleSelection") {
-                            launchSingleTop = true
-                        }
+                        shouldNavigate.value = true
                     }
                 )
             }
