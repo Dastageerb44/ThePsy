@@ -57,7 +57,7 @@ fun App() {
     PsyCMpTheme {
         val navController = rememberNavController()
         NavHost(navController = navController, startDestination = "roleSelection") {
-            composable("") {
+            composable("roleSelection") {
                 RoleSelectionScreen(
                     onSelectRole = { role ->
 
