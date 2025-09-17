@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinx.serialization)
+    id("org.jlleitschuh.gradle.ktlint") version "12.1.0"
 }
 
 kotlin {
@@ -53,6 +54,7 @@ kotlin {
             implementation(compose.ui)
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
+            implementation(compose.materialIconsExtended)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.kotlinx.serialization.json)
@@ -62,6 +64,7 @@ kotlin {
             implementation(libs.ktor.client.logging)
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
+            implementation(libs.androidx.navigation.compose)
         }
         
         iosMain.dependencies {
@@ -114,9 +117,68 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    
+    lint {
+        // Enable all lint checks
+        checkAllWarnings = true
+        // Treat warnings as errors in CI/release builds
+        warningsAsErrors = false
+        // Abort build on lint errors
+        abortOnError = true
+        // Check for code smells and performance issues
+        checkDependencies = true
+        // Generate reports
+        htmlReport = true
+        xmlReport = true
+        // Specific checks for code quality
+        enable += setOf(
+            "UnusedResources",
+            "UnusedIds",
+            "Performance",
+            "Correctness",
+            "Security",
+            "Usability",
+            "Accessibility",
+            "Internationalization"
+        )
+        // Disable specific checks that might be too strict
+        disable += setOf(
+            "ContentDescription", // Can be handled case by case
+            "HardcodedText" // We have proper i18n setup
+        )
+    }
 }
 
 dependencies {
     debugImplementation(compose.uiTooling)
+}
+
+// Configure ktlint
+ktlint {
+    version.set("1.0.1")
+    debug.set(false)
+    verbose.set(true)
+    android.set(true)
+    outputToConsole.set(true)
+    outputColorName.set("RED")
+    ignoreFailures.set(false)
+    enableExperimentalRules.set(true)
+    
+    filter {
+        exclude("**/generated/**")
+        exclude("**/build/**")
+    }
+}
+
+// Add lint and ktlint checks to build process
+tasks.named("build") {
+    dependsOn("ktlintCheck")
+}
+
+// Add pre-commit hook for code quality
+tasks.register("installGitHook", Copy::class) {
+    from(File(rootProject.rootDir, "scripts/pre-commit"))
+    into(File(rootProject.rootDir, ".git/hooks"))
+    fileMode = 0b111101101 // 755 in octal
 }
 

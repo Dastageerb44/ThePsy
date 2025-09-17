@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Role Selection Screen -->
+    <string name="role_selection_title">Choose Your Role</string>
+    <string name="therapist_role_label">Therapist</string>
+    <string name="client_role_label">Client</string>
+    
+    <!-- Content Descriptions -->
+    <string name="choose_screen_top_illustration">Choose screen top illustration</string>
+    <string name="therapist_illustration">Therapist illustration</string>
+    <string name="client_illustration">Client illustration</string>
+    
+    <!-- Navigation and Actions -->
+    <string name="navigate_to_therapist_flow">Navigate to therapist flow</string>
+    <string name="navigate_to_client_flow">Navigate to client flow</string>
+    
+    <!-- App Information -->
+    <string name="app_name">PsyCMp</string>
+    <string name="app_description">Mental Health Appointment Booking</string>
+    
+    <!-- Language Selection -->
+    <string name="language_selector">English</string>
+    <string name="select_language">Select Language</string>
+    <string name="language_english">English</string>
+    <string name="language_german">German</string>
+</resources>

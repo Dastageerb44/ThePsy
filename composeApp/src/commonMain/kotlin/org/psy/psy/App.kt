@@ -26,21 +26,28 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.ktor.http.ContentType
+import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.psy.psy.ui.theme.PsyCMpTheme
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
+import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.back_png
 import psycmp.composeapp.generated.resources.back_vect
 import psycmp.composeapp.generated.resources.femal_illustration
+import psycmp.composeapp.generated.resources.logo
 import psycmp.composeapp.generated.resources.male_illustration
 import psycmp.composeapp.generated.resources.top_image
 
@@ -48,64 +55,101 @@ import psycmp.composeapp.generated.resources.top_image
 @Preview
 fun App() {
     PsyCMpTheme {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color.White)
-                .safeContentPadding()
-                .padding(horizontal = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            // Top spacer
-            Spacer(modifier = Modifier.height(40.dp))
-            
-            // Top illustration
-            Image(
-                painter = painterResource(Res.drawable.top_image),
-                contentDescription = "Choose screen top illustration",
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(120.dp)
-                    .padding(bottom = 20.dp)
-            )
-            
-            // Title with Kalnia font
-            Text(
-                text = "Choose Your Role",
-                fontSize = 24.sp,
-                fontFamily = FontFamily.Serif,
-                fontWeight = FontWeight.Normal,
-                color = Color.Black,
-                modifier = Modifier.padding(bottom = 40.dp)
-            )
-            
-            Spacer(modifier = Modifier.height(48.dp))
-            
-            // Role selection cards
-            Column(
-                verticalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
-                // Therapist Card
-                RoleSelectionCard(
-                    roleText = "Therapist",
-                    illustrationRes = Res.drawable.femal_illustration,
-                    onClick = {
-                        // TODO: Navigate to therapist flow
-                    }
-                )
-                
-                // Client Card
-                RoleSelectionCard(
-                    roleText = "Client",
-                    illustrationRes = Res.drawable.male_illustration,
-                    onClick = {
-                        // TODO: Navigate to client flow
+        val navController = rememberNavController()
+        NavHost(navController = navController, startDestination = "roleSelection") {
+            composable("") {
+                RoleSelectionScreen(
+                    onSelectRole = { role ->
+
                     }
                 )
             }
-            
-            Spacer(modifier = Modifier.weight(1f))
         }
+    }
+}
+
+@Composable
+fun RoleSelectionScreen(onSelectRole: (String) -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .safeContentPadding()
+            .padding(horizontal = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(modifier = Modifier) {
+            Image(
+                painter = painterResource(Res.drawable.top_image),
+                contentDescription = "Choose screen top illustration",
+                modifier = Modifier.fillMaxWidth()
+            )
+            Image(
+                painter = painterResource(Res.drawable.logo),
+                contentDescription = "App logo",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(120.dp)
+                    .align(alignment = Alignment.Center)
+            )
+        }
+
+        Text(
+            text = "Choose Your Role",
+            fontSize = 24.sp,
+            fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
+            fontWeight = FontWeight.Normal,
+            color = Color.Black,
+            modifier = Modifier.padding(bottom = 40.dp)
+        )
+
+        Spacer(modifier = Modifier.height(48.dp))
+
+        Column(
+            verticalArrangement = Arrangement.spacedBy(24.dp)
+        ) {
+            RoleSelectionCard(
+                roleText = "Therapist",
+                illustrationRes = Res.drawable.femal_illustration,
+                onClick = { onSelectRole("Therapist") }
+            )
+            RoleSelectionCard(
+                roleText = "Client",
+                illustrationRes = Res.drawable.male_illustration,
+                onClick = { onSelectRole("Client") }
+            )
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+fun RoleSelectionScreen(role: String) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .safeContentPadding()
+            .padding(horizontal = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = "Selected: $role",
+            fontSize = 24.sp,
+            fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
+            fontWeight = FontWeight.Normal,
+            color = Color.Black,
+            modifier = Modifier.padding(top = 40.dp, bottom = 24.dp)
+        )
+
+        RoleSelectionCard(
+            roleText = role,
+            illustrationRes = if (role == "Therapist") Res.drawable.femal_illustration else Res.drawable.male_illustration,
+            onClick = { /* TODO: navigate to respective flows */ }
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
     }
 }
 
@@ -139,7 +183,7 @@ fun RoleSelectionCard(
                 Text(
                     text = roleText,
                     fontSize = 20.sp,
-                    fontFamily = FontFamily.SansSerif, // Using SansSerif as placeholder for Inter
+                    fontFamily =  FontFamily(Font(Res.font.Kalnia_Regular)), // Using SansSerif as placeholder for Inter
                     fontWeight = FontWeight.Medium,
                     color = PrimaryColor
                 )

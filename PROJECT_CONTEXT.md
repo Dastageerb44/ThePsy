@@ -56,11 +56,27 @@ Data Layer
 
 ### Code Quality Standards
 
+#### Lint Configuration
+- **Automated Lint Checks**: Run on every build to catch code smells
+- **Static Analysis**: Detect potential bugs, performance issues, and style violations
+- **Code Smell Detection**: Identify complex methods, duplicate code, and maintainability issues
+- **Build Integration**: Lint failures should break the build to enforce quality
+- **Custom Rules**: Configure project-specific lint rules for consistency
+
 #### Naming Conventions
 - **Classes**: PascalCase (e.g., `AppointmentBookingUseCase`)
 - **Functions**: camelCase (e.g., `bookAppointment()`)
 - **Variables**: camelCase (e.g., `appointmentDate`)
 - **Constants**: UPPER_SNAKE_CASE (e.g., `MAX_APPOINTMENTS_PER_DAY`)
+
+#### Internationalization (i18n) Standards
+- **No Static Strings**: All user-facing text must be stored in resource files
+- **String Resources**: Use `stringResource()` for all UI text
+- **Translation Files**: Provide translations for all supported languages
+- **Supported Languages**: English (default), German
+- **Resource Naming**: Use descriptive keys (e.g., `role_selection_title`, `therapist_card_label`)
+- **Pluralization**: Use proper plural forms for different languages
+- **Context**: Provide context comments for translators when needed
 
 #### File Organization
 - One class per file
@@ -112,6 +128,12 @@ Data Layer
 - **MockK**: Mocking
 - **Compose Testing**: UI testing
 - **Turbine**: Flow testing
+
+#### Component-Specific Testing Requirements
+- **Language Selector**: Unit tests for language switching logic, UI tests for bottom sheet interactions
+- **Bottom Sheet Components**: Test opening/closing behavior, content rendering, and user interactions
+- **Internationalization**: Test string resource loading and locale changes
+- **State Management**: Test language preference persistence and UI state updates
 
 ### Application Features
 
