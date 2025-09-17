@@ -1,8 +1,9 @@
 package org.psy.psy.domain.model
 
-import kotlinx.datetime.Clock
+
 import kotlinx.serialization.Serializable
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.utils.TimeProvider
 
 /**
  * Domain model for User entity
@@ -15,7 +16,7 @@ data class User(
     val role: UserRole,
     val phoneNumber: String? = null,
     val isEmailVerified: Boolean = false,
-    val createdAt: Long = Clock.System.now().toEpochMilliseconds()
+    val createdAt: Long = TimeProvider.currentTimeMillis(),
 )
 
 /**

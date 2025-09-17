@@ -1,0 +1,488 @@
+package org.psy.psy.presentation.screens.questionnaire
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.Font
+import org.psy.psy.data.models.QuestionOption
+import org.psy.psy.ui.theme.PrimaryColor
+import org.psy.psy.ui.theme.SecondaryColor
+import org.psy.psy.ui.theme.WhiteColor
+import psycmp.composeapp.generated.resources.Inter
+import psycmp.composeapp.generated.resources.Res
+
+@Composable
+fun SingleChoiceQuestion(
+    options: List<QuestionOption>,
+    selectedOptionId: String?,
+    specifyText: String?,
+    onSelectionChanged: (String?, String?) -> Unit
+) {
+    var currentSpecifyText by remember(selectedOptionId) { mutableStateOf(specifyText ?: "") }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        options.forEach { option ->
+            val isSelected = selectedOptionId == option.id
+            
+            Column {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            if (isSelected) {
+                                onSelectionChanged(null, null)
+                            } else {
+                                onSelectionChanged(option.id, if (option.hasSpecifyField) currentSpecifyText else null)
+                            }
+                        },
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSelected) PrimaryColor else WhiteColor
+                    ),
+                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        Color(0xFFE5E7EB)
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = option.text,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = if (isSelected) WhiteColor else SecondaryColor,
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                        
+                        if (isSelected) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = "Selected",
+                                tint = WhiteColor,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                }
+                
+                // Specify field for selected option
+                if (isSelected && option.hasSpecifyField) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = currentSpecifyText,
+                        onValueChange = { 
+                            currentSpecifyText = it
+                            onSelectionChanged(option.id, it)
+                        },
+                        placeholder = {
+                            Text(
+                                text = "Please specify...",
+                                color = Color(0xFF9CA3AF),
+                                fontFamily = FontFamily(Font(Res.font.Inter))
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = PrimaryColor,
+                            unfocusedBorderColor = Color(0xFFE5E7EB),
+                            focusedContainerColor = WhiteColor,
+                            unfocusedContainerColor = WhiteColor
+                        ),
+                        singleLine = true
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun MultiChoiceQuestion(
+    options: List<QuestionOption>,
+    selectedOptionIds: List<String>,
+    specifyText: String?,
+    onSelectionChanged: (List<String>, String?) -> Unit
+) {
+    var currentSpecifyText by remember(selectedOptionIds) { mutableStateOf(specifyText ?: "") }
+    val hasSpecifyOption = options.any { it.hasSpecifyField && it.id in selectedOptionIds }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        options.forEach { option ->
+            val isSelected = option.id in selectedOptionIds
+            
+            Column {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            val newSelectedIds = if (isSelected) {
+                                selectedOptionIds - option.id
+                            } else {
+                                selectedOptionIds + option.id
+                            }
+                            onSelectionChanged(
+                                newSelectedIds,
+                                if (option.hasSpecifyField && !isSelected) currentSpecifyText else specifyText
+                            )
+                        },
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSelected) PrimaryColor else WhiteColor
+                    ),
+                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        Color(0xFFE5E7EB)
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = option.text,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = if (isSelected) WhiteColor else SecondaryColor,
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                        
+                        if (isSelected) {
+                            Icon(
+                                imageVector = Icons.Default.Check,
+                                contentDescription = "Selected",
+                                tint = WhiteColor,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                }
+                
+                // Specify field for selected option with specify field
+                if (isSelected && option.hasSpecifyField) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = currentSpecifyText,
+                        onValueChange = { 
+                            currentSpecifyText = it
+                            onSelectionChanged(selectedOptionIds, it)
+                        },
+                        placeholder = {
+                            Text(
+                                text = "Please specify...",
+                                color = Color(0xFF9CA3AF),
+                                fontFamily = FontFamily(Font(Res.font.Inter))
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = PrimaryColor,
+                            unfocusedBorderColor = Color(0xFFE5E7EB),
+                            focusedContainerColor = WhiteColor,
+                            unfocusedContainerColor = WhiteColor
+                        ),
+                        singleLine = true
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun YesNoQuestion(
+    options: List<QuestionOption>,
+    selectedOptionId: String?,
+    onSelectionChanged: (String?) -> Unit
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            options.forEach { option ->
+                val isSelected = selectedOptionId == option.id
+                
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable {
+                            if (isSelected) {
+                                onSelectionChanged(null)
+                            } else {
+                                onSelectionChanged(option.id)
+                            }
+                        },
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSelected) PrimaryColor else WhiteColor
+                    ),
+                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        Color(0xFFE5E7EB)
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = option.text,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = if (isSelected) WhiteColor else SecondaryColor,
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun YesNoSpecifyQuestion(
+    options: List<QuestionOption>,
+    selectedOptionId: String?,
+    specifyText: String?,
+    onSelectionChanged: (String?, String?) -> Unit
+) {
+    var currentSpecifyText by remember(selectedOptionId) { mutableStateOf(specifyText ?: "") }
+
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            options.forEach { option ->
+                val isSelected = selectedOptionId == option.id
+                
+                Card(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable {
+                            if (isSelected) {
+                                onSelectionChanged(null, null)
+                            } else {
+                                onSelectionChanged(option.id, if (option.hasSpecifyField) currentSpecifyText else null)
+                            }
+                        },
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSelected) PrimaryColor else WhiteColor
+                    ),
+                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        Color(0xFFE5E7EB)
+                    ),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = option.text,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = if (isSelected) WhiteColor else SecondaryColor,
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                    }
+                }
+            }
+        }
+        
+        // Specify field for "Yes" option
+        val yesOption = options.find { it.hasSpecifyField }
+        if (selectedOptionId == yesOption?.id && yesOption?.hasSpecifyField == true) {
+            OutlinedTextField(
+                value = currentSpecifyText,
+                onValueChange = { 
+                    currentSpecifyText = it
+                    onSelectionChanged(selectedOptionId, it)
+                },
+                placeholder = {
+                    Text(
+                        text = "Please specify...",
+                        color = Color(0xFF9CA3AF),
+                        fontFamily = FontFamily(Font(Res.font.Inter))
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = PrimaryColor,
+                    unfocusedBorderColor = Color(0xFFE5E7EB),
+                    focusedContainerColor = WhiteColor,
+                    unfocusedContainerColor = WhiteColor
+                ),
+                singleLine = true
+            )
+        }
+    }
+}
+
+@Composable
+fun DropdownQuestion(
+    options: List<QuestionOption>,
+    selectedValue: String?,
+    onSelectionChanged: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    
+    Column {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = true },
+            colors = CardDefaults.cardColors(containerColor = WhiteColor),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE5E7EB)),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = selectedValue ?: "Select your age",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = if (selectedValue != null) SecondaryColor else Color(0xFF9CA3AF),
+                    fontFamily = FontFamily(Font(Res.font.Inter))
+                )
+                
+                Icon(
+                    imageVector = Icons.Default.ArrowDropDown,
+                    contentDescription = "Dropdown",
+                    tint = SecondaryColor
+                )
+            }
+        }
+        
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 200.dp)
+        ) {
+            LazyColumn {
+                items(options) { option ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = option.text,
+                                fontSize = 16.sp,
+                                fontFamily = FontFamily(Font(Res.font.Inter))
+                            )
+                        },
+                        onClick = {
+                            onSelectionChanged(option.text)
+                            expanded = false
+                        }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun CompletionScreen(
+    answers: Map<String, org.psy.psy.data.models.QuestionAnswer>,
+    onComplete: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "🎉",
+            fontSize = 64.sp
+        )
+        
+        Spacer(modifier = Modifier.height(24.dp))
+        
+        Text(
+            text = "Thank you for completing the questionnaire!",
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            color = SecondaryColor,
+            fontFamily = FontFamily(Font(Res.font.Inter))
+        )
+        
+        Spacer(modifier = Modifier.height(16.dp))
+        
+        Text(
+            text = "We'll use this information to find the perfect therapist match for you.",
+            fontSize = 16.sp,
+            color = Color(0xFF6B7280),
+            fontFamily = FontFamily(Font(Res.font.Inter))
+        )
+        
+        Spacer(modifier = Modifier.height(32.dp))
+        
+        Button(
+            onClick = onComplete,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = PrimaryColor,
+                contentColor = WhiteColor
+            ),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+        ) {
+            Text(
+                text = "Continue to Dashboard",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Medium,
+                fontFamily = FontFamily(Font(Res.font.Inter))
+            )
+        }
+    }
+}

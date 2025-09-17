@@ -1,0 +1,269 @@
+import React, { useState } from 'react';
+
+// --- DATA SCHEMA (The "Brain" of the Questionnaire) ---
+// This array of objects defines every question.
+// To add, remove, or change questions, you only need to edit this list.
+const questions = [
+  {
+    id: 'gender',
+    questionText: 'Which gender do you identify with?',
+    type: 'single-choice-specify', // A single choice with a conditional text input
+    options: ['Male', 'Female', 'Diverse'],
+    specify_if: 'Diverse', // The option that triggers the text input
+    specify_prompt: 'Please Specify',
+  },
+  {
+    id: 'age',
+    questionText: 'How old are you?',
+    type: 'dropdown',
+    options: Array.from({ length: 83 }, (_, i) => 18 + i), // Generates ages 18 to 100
+  },
+  {
+    id: 'relationship_status',
+    questionText: 'What is your relationship status?',
+    type: 'single-choice',
+    options: ['Single', 'Married', 'In a relationship', 'Divorced', "It's Complicated"],
+  },
+  {
+    id: 'therapy_history',
+    questionText: 'Have you ever taken therapy before?',
+    type: 'yes-no',
+  },
+  {
+    id: 'chronic_pain',
+    questionText: 'Do you experience chronic pain?',
+    type: 'yes-no',
+  },
+  {
+    id: 'medications',
+    questionText: 'Do you take any medications?',
+    type: 'yes-no-specify',
+    specify_if: 'Yes',
+    specify_prompt: 'Please Specify (e.g., Fluexetine)',
+  },
+    {
+    id: 'self_harm',
+    questionText: 'When was the last time you attempted to harm yourself?',
+    type: 'single-choice',
+    options: ['Less than 24 hours', '2 weeks ago', 'Over a month ago'],
+  },
+  {
+    id: 'reason',
+    questionText: 'What prompted you to think about therapy today?',
+    type: 'multi-choice-specify',
+    options: [
+      'I have been feeling depressed for long',
+      'I felt very anxious and fearful',
+      'I was having panic attacks',
+      'Trouble focusing and making decision',
+      'Conflict with partner/spouse',
+      'Self-discovery or self improvement',
+    ],
+    specify_if: 'Other', // This is the value that enables the text input
+    specify_prompt: 'Please Specify (e.g., Conflict with parents)',
+  },
+];
+
+
+// --- Main App Component ---
+export default function App() {
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [answers, setAnswers] = useState({});
+  const [isCompleted, setIsCompleted] = useState(false);
+
+  const currentQuestion = questions[currentQuestionIndex];
+  const totalQuestions = questions.length;
+
+  // --- Event Handlers ---
+
+  // Handles answers for single-choice, dropdowns, and yes/no
+  const handleAnswer = (questionId, value) => {
+    setAnswers(prev => ({ ...prev, [questionId]: value }));
+  };
+
+  // Handles answers for multi-choice questions
+  const handleMultiChoiceAnswer = (questionId, option) => {
+    const currentAnswers = answers[questionId] || [];
+    const newAnswers = currentAnswers.includes(option)
+      ? currentAnswers.filter(item => item !== option)
+      : [...currentAnswers, option];
+    handleAnswer(questionId, newAnswers);
+  };
+  
+  // Handles the text in "specify" input fields
+  const handleSpecifyChange = (questionId, text) => {
+    handleAnswer(`${questionId}_specify`, text);
+  };
+
+  const handleNext = () => {
+    if (currentQuestionIndex < totalQuestions - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    } else {
+      setIsCompleted(true);
+      // In a real app, you would send the 'answers' object to a server here.
+      console.log('Final Answers:', answers);
+    }
+  };
+
+  const handleBack = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(currentQuestionIndex - 1);
+    }
+  };
+  
+  // --- Render Functions ---
+
+  // Renders the correct input type based on the question's schema
+  const renderQuestionInput = () => {
+    const { id, type, options, specify_if, specify_prompt } = currentQuestion;
+    const currentAnswer = answers[id];
+
+    switch (type) {
+      case 'single-choice':
+      case 'yes-no':
+        const choices = type === 'yes-no' ? ['Yes', 'No'] : options;
+        return (
+          <div className="flex flex-col gap-3">
+            {choices.map(option => (
+              <button key={option} onClick={() => handleAnswer(id, option)}
+                className={`w-full text-left p-4 border rounded-lg transition-colors duration-200 ${
+                  currentAnswer === option
+                    ? 'bg-[#32C2A8] text-white border-[#32C2A8]'
+                    : 'bg-white hover:bg-gray-50 border-gray-300'
+                }`}>
+                {option}
+              </button>
+            ))}
+          </div>
+        );
+
+    case 'single-choice-specify':
+    case 'yes-no-specify':
+        const specifyChoices = type === 'yes-no-specify' ? ['Yes', 'No'] : options;
+        return (
+            <div className="flex flex-col gap-3">
+            {specifyChoices.map(option => (
+                <button key={option} onClick={() => handleAnswer(id, option)}
+                className={`w-full text-left p-4 border rounded-lg transition-colors duration-200 ${
+                    currentAnswer === option
+                    ? 'bg-[#32C2A8] text-white border-[#32C2A8]'
+                    : 'bg-white hover:bg-gray-50 border-gray-300'
+                }`}>
+                {option}
+                </button>
+            ))}
+            {currentAnswer === specify_if && (
+                <input type="text" placeholder={specify_prompt}
+                value={answers[`${id}_specify`] || ''}
+                onChange={(e) => handleSpecifyChange(id, e.target.value)}
+                className="w-full p-4 mt-2 border rounded-lg focus:ring-2 focus:ring-[#32C2A8] focus:outline-none"
+                />
+            )}
+            </div>
+        );
+
+      case 'dropdown':
+        return (
+          <select value={currentAnswer || ''} onChange={(e) => handleAnswer(id, e.target.value)}
+            className="w-full p-4 border rounded-lg bg-white appearance-none focus:ring-2 focus:ring-[#32C2A8] focus:outline-none">
+            <option value="" disabled>Select your age</option>
+            {options.map(age => <option key={age} value={age}>{age}</option>)}
+          </select>
+        );
+
+      case 'multi-choice-specify':
+        const allOptions = [...options, 'Other'];
+        const currentSelection = currentAnswer || [];
+        return (
+            <div className="flex flex-col gap-3">
+            {allOptions.map(option => (
+                <label key={option} className={`flex items-center p-4 border rounded-lg cursor-pointer transition-colors duration-200 ${
+                    currentSelection.includes(option) ? 'bg-[#eaf8f5] border-[#32C2A8]' : 'bg-white'
+                }`}>
+                <input type="checkbox"
+                    checked={currentSelection.includes(option)}
+                    onChange={() => handleMultiChoiceAnswer(id, option)}
+                    className="h-5 w-5 mr-4 accent-[#32C2A8]"
+                />
+                {option}
+                </label>
+            ))}
+            {currentSelection.includes(specify_if) && (
+                <input type="text" placeholder={specify_prompt}
+                value={answers[`${id}_specify`] || ''}
+                onChange={(e) => handleSpecifyChange(id, e.target.value)}
+                className="w-full p-4 mt-2 border rounded-lg focus:ring-2 focus:ring-[#32C2A8] focus:outline-none"
+                />
+            )}
+            </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  // --- Main Return Logic ---
+
+  if (isCompleted) {
+    return (
+      <div className="bg-gray-50 min-h-screen flex items-center justify-center p-4 font-sans">
+        <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-lg text-center">
+            <h1 className="text-2xl font-bold text-[#32C2A8]">TheHu</h1>
+            <h2 className="text-xl font-semibold text-gray-700 mt-2 mb-4">Thank You!</h2>
+            <p className="text-gray-600 mb-6">Your responses have been recorded.</p>
+             <div className="text-left bg-gray-100 p-4 rounded-lg max-h-60 overflow-y-auto">
+                <h3 className="font-semibold mb-2">Your Answers:</h3>
+                <pre className="text-sm text-gray-800 whitespace-pre-wrap">
+                    {JSON.stringify(answers, null, 2)}
+                </pre>
+            </div>
+        </div>
+      </div>
+    );
+  }
+
+  const progressPercentage = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+
+  return (
+    <div className="bg-gray-50 min-h-screen flex items-center justify-center p-4 font-sans">
+      <div className="w-full max-w-md bg-white p-6 sm:p-8 rounded-xl shadow-lg relative">
+        {currentQuestionIndex > 0 && (
+          <button onClick={handleBack} className="absolute top-8 left-8 text-2xl font-bold text-gray-500 hover:text-gray-800">
+            &lsaquo;
+          </button>
+        )}
+
+        <header className="text-center mb-6">
+          <h1 className="text-2xl font-bold text-[#32C2A8]">TheHu</h1>
+          <p className="text-lg font-medium text-gray-700 mt-2">Let us find the right therapist for you</p>
+          <hr className="my-4"/>
+        </header>
+
+        <div className="w-full bg-gray-200 rounded-full h-2 mb-4">
+          <div className="bg-[#32C2A8] h-2 rounded-full transition-all duration-300"
+            style={{ width: `${progressPercentage}%` }}>
+          </div>
+        </div>
+
+        <p className="text-sm text-gray-500 text-center mb-2">
+          Question {currentQuestionIndex + 1} of {totalQuestions}
+        </p>
+        <h2 className="text-lg font-semibold text-gray-800 text-center mb-8 min-h-[48px] flex items-center justify-center">
+          {currentQuestion.questionText}
+        </h2>
+
+        <div className="mb-8">
+            {renderQuestionInput()}
+        </div>
+
+        <div className="text-center">
+          <button onClick={handleNext}
+            className="px-12 py-3 border border-gray-300 bg-white rounded-full text-gray-700 font-semibold hover:bg-gray-100 transition-colors">
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

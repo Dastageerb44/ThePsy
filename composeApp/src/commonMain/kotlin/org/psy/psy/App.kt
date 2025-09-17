@@ -15,6 +15,7 @@ import org.psy.psy.presentation.screens.auth.SignUpScreen
 import org.psy.psy.presentation.screens.intro.IntroScreen
 import org.psy.psy.presentation.screens.role.RoleSelectionScreen
 import org.psy.psy.presentation.screen.EmailVerificationScreen
+import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScreen
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.presentation.screen.dashboard.AdminDashboard
@@ -34,12 +35,12 @@ fun App() {
         // Handle navigation based on authentication state
         LaunchedEffect(uiState.isSignInSuccess, currentUser) {
             if (uiState.isSignInSuccess && currentUser != null) {
-                // Navigate to appropriate dashboard based on user role
+                // Navigate to appropriate screen based on user role
                 when (currentUser!!.role) {
                     UserRole.THERAPIST -> navController.navigate("therapist_dashboard") {
                         popUpTo("intro") { inclusive = true }
                     }
-                    UserRole.PATIENT -> navController.navigate("client_dashboard") {
+                    UserRole.PATIENT -> navController.navigate("onboarding_questionnaire") {
                         popUpTo("intro") { inclusive = true }
                     }
                     UserRole.ADMIN -> navController.navigate("admin_dashboard") {
@@ -174,7 +175,26 @@ fun App() {
                     }
                 )
             }
-
+            
+            // Onboarding Questionnaire for clients
+            composable("onboarding_questionnaire") {
+                OnboardingQuestionnaireScreen(
+                    onComplete = { answers ->
+                        // TODO: Save questionnaire answers to user profile
+                        // For now, navigate to client dashboard
+                        navController.navigate("client_dashboard") {
+                            popUpTo("onboarding_questionnaire") { inclusive = true }
+                        }
+                    },
+                    onBack = {
+                        // Allow going back to role selection if needed
+                        navController.navigate("roleSelection") {
+                            popUpTo("onboarding_questionnaire") { inclusive = true }
+                        }
+                    }
+                )
+            }
+            
             // Dashboard screens (empty templates for now)
             composable("therapist_dashboard") {
                 TherapistDashboard(
