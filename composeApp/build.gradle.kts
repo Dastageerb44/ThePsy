@@ -1,7 +1,5 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -18,23 +16,23 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    
+
     listOf(
         iosArm64(),
-        iosSimulatorArm64()
+        iosSimulatorArm64(),
     ).forEach { iosTarget ->
         iosTarget.binaries.framework {
             baseName = "ComposeApp"
             isStatic = true
         }
     }
-    
+
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
         binaries.executable()
     }
-    
+
     sourceSets {
         androidMain.dependencies {
             implementation(compose.preview)
@@ -67,7 +65,7 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.androidx.navigation.compose)
         }
-        
+
         iosMain.dependencies {
             implementation(libs.ktor.server.core)
             implementation(libs.ktor.server.content.negotiation)
@@ -75,7 +73,7 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.ktor.client.darwin)
         }
-        
+
         wasmJsMain.dependencies {
             implementation(libs.ktor.client.js)
         }
@@ -118,7 +116,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    
+
     lint {
         // Enable all lint checks
         checkAllWarnings = true
@@ -132,21 +130,23 @@ android {
         htmlReport = true
         xmlReport = true
         // Specific checks for code quality
-        enable += setOf(
-            "UnusedResources",
-            "UnusedIds",
-            "Performance",
-            "Correctness",
-            "Security",
-            "Usability",
-            "Accessibility",
-            "Internationalization"
-        )
+        enable +=
+            setOf(
+                "UnusedResources",
+                "UnusedIds",
+                "Performance",
+                "Correctness",
+                "Security",
+                "Usability",
+                "Accessibility",
+                "Internationalization",
+            )
         // Disable specific checks that might be too strict
-        disable += setOf(
-            "ContentDescription", // Can be handled case by case
-            "HardcodedText" // We have proper i18n setup
-        )
+        disable +=
+            setOf(
+                "ContentDescription", // Can be handled case by case
+                "HardcodedText", // We have proper i18n setup
+            )
     }
 }
 
@@ -164,7 +164,7 @@ ktlint {
     outputColorName.set("RED")
     ignoreFailures.set(false)
     enableExperimentalRules.set(true)
-    
+
     filter {
         exclude("**/generated/**")
         exclude("**/build/**")
@@ -182,4 +182,3 @@ tasks.register("installGitHook", Copy::class) {
     into(File(rootProject.rootDir, ".git/hooks"))
     fileMode = 0b111101101 // 755 in octal
 }
-
