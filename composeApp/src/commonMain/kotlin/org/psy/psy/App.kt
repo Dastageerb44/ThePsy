@@ -18,20 +18,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import io.ktor.http.ContentType
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -44,19 +40,33 @@ import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
-import psycmp.composeapp.generated.resources.back_png
 import psycmp.composeapp.generated.resources.back_vect
 import psycmp.composeapp.generated.resources.femal_illustration
 import psycmp.composeapp.generated.resources.logo
 import psycmp.composeapp.generated.resources.male_illustration
 import psycmp.composeapp.generated.resources.top_image
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.text.style.TextAlign
+import psycmp.composeapp.generated.resources.intro_illustration
 
 @Composable
 @Preview
 fun App() {
     PsyCMpTheme {
         val navController = rememberNavController()
-        NavHost(navController = navController, startDestination = "roleSelection") {
+        NavHost(navController = navController, startDestination = "intro") {
+
+            composable("intro") {
+                IntroScreen (
+                    onGetStartedClick = {
+                        println("Get Started clicked")
+                        navController.navigate("roleSelection") {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
             composable("roleSelection") {
                 RoleSelectionScreen(
                     onSelectRole = { role ->
@@ -67,6 +77,120 @@ fun App() {
         }
     }
 }
+
+
+
+@Composable
+fun IntroScreen(
+    onGetStartedClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.White)
+            .padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(30.dp, Alignment.CenterVertically)
+    ) {
+        // Oval Container
+        Box(
+            modifier = Modifier.size(width = 300.dp, height = 520.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            // Outer Oval
+            Box(
+                modifier = Modifier
+                    .size(width = 300.dp, height = 520.dp)
+                    .clip(RoundedCornerShape(150.dp))
+                    .background(Color(0xFFFBF9F1)),
+                contentAlignment = Alignment.Center
+            ) {
+                // Middle Oval
+                Box(
+                    modifier = Modifier
+                        .size(width = 280.dp, height = 500.dp)
+                        .clip(RoundedCornerShape(140.dp))
+                        .background(Color.White),
+                    contentAlignment = Alignment.Center
+                ) {
+                    // Inner Oval
+                    Box(
+                        modifier = Modifier
+                            .size(width = 272.dp, height = 492.dp)
+                            .clip(RoundedCornerShape(136.dp))
+                            .background(Color(0xFFFBF9F1)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        // Content inside
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 20.dp, vertical = 30.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Top
+                        ) {
+                            Image(
+                                painter = painterResource(Res.drawable.logo),
+                                contentDescription = "Logo",
+                                modifier = Modifier
+                                    .size(width = 165.dp, height = 132.dp)
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Image(
+                                painter = painterResource(Res.drawable.intro_illustration),
+                                contentDescription = "Intro Illustration",
+                                modifier = Modifier
+                                    .width(200.dp)
+                                    .padding(bottom = 25.dp)
+                            )
+                            Text(
+                                text = "Your Psyche Companion",
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Normal,
+                                color = Color(0xFF374151),
+                                fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
+                                lineHeight = 22.sp,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Text(
+                                text = "Discover a safe space to\n talk, heal, and grow.",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Normal,
+                                color = Color(0xFF6B7280),
+                                fontFamily = FontFamily.Serif,
+                                textAlign = TextAlign.Center,
+                                lineHeight = 18.sp
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Button Section
+        Button(
+            onClick = {
+                onGetStartedClick()
+            },
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFFA7D8D8),
+                contentColor = Color.White
+            ),
+            shape = RoundedCornerShape(25.dp),
+            modifier = Modifier
+                .width(200.dp)
+                .height(56.dp)
+        ) {
+            Text(
+                text = "Get Started",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Medium
+            )
+        }
+    }
+}
+
 
 @Composable
 fun RoleSelectionScreen(onSelectRole: (String) -> Unit) {
@@ -124,34 +248,6 @@ fun RoleSelectionScreen(onSelectRole: (String) -> Unit) {
     }
 }
 
-@Composable
-fun RoleSelectionScreen(role: String) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.White)
-            .safeContentPadding()
-            .padding(horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = "Selected: $role",
-            fontSize = 24.sp,
-            fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
-            fontWeight = FontWeight.Normal,
-            color = Color.Black,
-            modifier = Modifier.padding(top = 40.dp, bottom = 24.dp)
-        )
-
-        RoleSelectionCard(
-            roleText = role,
-            illustrationRes = if (role == "Therapist") Res.drawable.femal_illustration else Res.drawable.male_illustration,
-            onClick = { /* TODO: navigate to respective flows */ }
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
-    }
-}
 
 @Composable
 fun RoleSelectionCard(
