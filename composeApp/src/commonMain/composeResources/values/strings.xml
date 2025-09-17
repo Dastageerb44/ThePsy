@@ -17,10 +17,4 @@
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>
     <string name="app_description">Mental Health Appointment Booking</string>
-    
-    <!-- Language Selection -->
-    <string name="language_selector">English</string>
-    <string name="select_language">Select Language</string>
-    <string name="language_english">English</string>
-    <string name="language_german">German</string>
 </resources>

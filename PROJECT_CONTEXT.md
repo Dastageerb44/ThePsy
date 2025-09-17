@@ -56,13 +56,6 @@ Data Layer
 
 ### Code Quality Standards
 
-#### Lint Configuration
-- **Automated Lint Checks**: Run on every build to catch code smells
-- **Static Analysis**: Detect potential bugs, performance issues, and style violations
-- **Code Smell Detection**: Identify complex methods, duplicate code, and maintainability issues
-- **Build Integration**: Lint failures should break the build to enforce quality
-- **Custom Rules**: Configure project-specific lint rules for consistency
-
 #### Naming Conventions
 - **Classes**: PascalCase (e.g., `AppointmentBookingUseCase`)
 - **Functions**: camelCase (e.g., `bookAppointment()`)
@@ -128,12 +121,6 @@ Data Layer
 - **MockK**: Mocking
 - **Compose Testing**: UI testing
 - **Turbine**: Flow testing
-
-#### Component-Specific Testing Requirements
-- **Language Selector**: Unit tests for language switching logic, UI tests for bottom sheet interactions
-- **Bottom Sheet Components**: Test opening/closing behavior, content rendering, and user interactions
-- **Internationalization**: Test string resource loading and locale changes
-- **State Management**: Test language preference persistence and UI state updates
 
 ### Application Features
 

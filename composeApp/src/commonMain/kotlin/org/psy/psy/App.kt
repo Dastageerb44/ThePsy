@@ -48,6 +48,7 @@ import psycmp.composeapp.generated.resources.top_image
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.text.style.TextAlign
+import psycmp.composeapp.generated.resources.ShipporiMincho_Regular
 import psycmp.composeapp.generated.resources.intro_illustration
 
 @Composable
@@ -158,7 +159,7 @@ fun IntroScreen(
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = Color(0xFF6B7280),
-                                fontFamily = FontFamily.Serif,
+                                fontFamily =  FontFamily(Font(Res.font.ShipporiMincho_Regular)),
                                 textAlign = TextAlign.Center,
                                 lineHeight = 18.sp
                             )
