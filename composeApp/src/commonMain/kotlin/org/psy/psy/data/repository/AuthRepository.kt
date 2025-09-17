@@ -1,5 +1,6 @@
 package org.psy.psy.data.repository
 
+import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.data.remote.FirebaseApiService
 import org.psy.psy.data.remote.dto.*
@@ -13,7 +14,8 @@ import org.psy.psy.domain.repository.AuthRepository as DomainAuthRepository
  * Following Clean Architecture principles
  */
 class AuthRepositoryImpl(
-    private val firebaseApiService: FirebaseApiService
+    private val firebaseApiService: FirebaseApiService,
+    private val localStorageService: LocalStorageService
 ) : DomainAuthRepository {
     
     private var currentUser: User? = null
@@ -44,6 +46,12 @@ class AuthRepositoryImpl(
                     currentUser = user
                     currentIdToken = authResponse.idToken
                     currentRefreshToken = authResponse.refreshToken
+                    
+                    // Save to local storage
+                    localStorageService.saveUserToken(authResponse.idToken)
+                    authResponse.refreshToken?.let { localStorageService.saveRefreshToken(it) }
+                    localStorageService.saveUserData(user)
+                    localStorageService.setLoggedIn(true)
                     
                     AuthResult(
                         user = user,
@@ -94,6 +102,12 @@ class AuthRepositoryImpl(
                     currentIdToken = authResponse.idToken
                     currentRefreshToken = authResponse.refreshToken
                     
+                    // Save to local storage
+                    localStorageService.saveUserToken(authResponse.idToken)
+                    authResponse.refreshToken?.let { localStorageService.saveRefreshToken(it) }
+                    localStorageService.saveUserData(user)
+                    localStorageService.setLoggedIn(true)
+                    
                     AuthResult(
                         user = user,
                         idToken = authResponse.idToken,
@@ -131,9 +145,14 @@ class AuthRepositoryImpl(
     
     override suspend fun signOut(): Boolean {
         return try {
+            // Clear in-memory data
             currentUser = null
             currentIdToken = null
             currentRefreshToken = null
+            
+            // Clear local storage
+            localStorageService.clearAllData()
+            
             true
         } catch (e: Exception) {
             false

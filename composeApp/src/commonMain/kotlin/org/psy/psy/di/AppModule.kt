@@ -1,20 +1,26 @@
 package org.psy.psy.di
 
+import com.russhwolf.settings.Settings
 import io.ktor.client.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.plugins.logging.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
 import org.koin.dsl.module
+import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.data.remote.FirebaseApiService
 import org.psy.psy.data.repository.AuthRepositoryImpl
 import org.psy.psy.domain.repository.AuthRepository
 import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
+import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
 import org.psy.psy.presentation.viewmodel.AuthViewModel
 
 val appModule = module {
+    
+    // Local Storage (Settings is provided by platform modules)
+    single<LocalStorageService> { LocalStorageService(get()) }
     
     // HTTP Client
     single<HttpClient> {
@@ -27,27 +33,32 @@ val appModule = module {
                 })
             }
             install(Logging) {
-                logger = Logger.DEFAULT
+                logger = object : Logger {
+                    override fun log(message: String) {
+                        println("🌐 HTTP: $message")
+                    }
+                }
                 level = LogLevel.ALL
+                filter { request ->
+                    request.url.host.contains("googleapis.com") || 
+                    request.url.host.contains("firestore.googleapis.com") ||
+                    request.url.host.contains("identitytoolkit.googleapis.com")
+                }
+                sanitizeHeader { header -> header == "Authorization" }
             }
         }
     }
     
     // Data Layer
     single<FirebaseApiService> { FirebaseApiService(get()) }
-    single<AuthRepository> { AuthRepositoryImpl(get()) }
+    single<AuthRepository> { AuthRepositoryImpl(get(), get()) }
     
     // Domain Layer - Use Cases
     single<SignUpUseCase> { SignUpUseCase(get()) }
     single<SignInUseCase> { SignInUseCase(get()) }
     single<GetCurrentUserUseCase> { GetCurrentUserUseCase(get()) }
+    single<LogoutUseCase> { LogoutUseCase(get()) }
     
     // Presentation Layer
-    single<AuthViewModel> { 
-        AuthViewModel(
-            signUpUseCase = get(),
-            signInUseCase = get(),
-            getCurrentUserUseCase = get()
-        )
-    }
+    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get()) }
 }

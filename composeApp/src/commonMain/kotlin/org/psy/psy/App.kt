@@ -4,9 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import org.koin.compose.koinInject
 import org.psy.psy.presentation.screens.auth.LoginScreen
 import org.psy.psy.presentation.screens.auth.SignUpScreen
@@ -69,9 +71,20 @@ fun App() {
                 )
             }
 
-            composable("login/{role}") { backStackEntry ->
-                val roleString = backStackEntry.arguments?.getString("role") ?: UserRole.PATIENT.name
-                val userRole = UserRole.valueOf(roleString)
+            composable(
+                route = "login/{role}",
+                arguments = listOf(
+                    navArgument("role") { type = NavType.StringType }
+                )
+            ) { backStackEntry ->
+                val roleString = backStackEntry.destination.route?.let { route ->
+                    route.substringAfterLast("/")
+                } ?: UserRole.PATIENT.name
+                val userRole = try {
+                    UserRole.valueOf(roleString)
+                } catch (e: IllegalArgumentException) {
+                    UserRole.PATIENT
+                }
                 
                 LoginScreen(
                     userRole = userRole,
@@ -90,9 +103,20 @@ fun App() {
                 )
             }
 
-            composable("signup/{role}") { backStackEntry ->
-                val roleString = backStackEntry.arguments?.getString("role") ?: UserRole.PATIENT.name
-                val userRole = UserRole.valueOf(roleString)
+            composable(
+                route = "signup/{role}",
+                arguments = listOf(
+                    navArgument("role") { type = NavType.StringType }
+                )
+            ) { backStackEntry ->
+                val roleString = backStackEntry.destination.route?.let { route ->
+                    route.substringAfterLast("/")
+                } ?: UserRole.PATIENT.name
+                val userRole = try {
+                    UserRole.valueOf(roleString)
+                } catch (e: IllegalArgumentException) {
+                    UserRole.PATIENT
+                }
                 
                 // Handle email verification navigation
                 LaunchedEffect(uiState.showEmailVerificationMessage, currentUser) {
@@ -124,10 +148,21 @@ fun App() {
                 )
             }
             
-            composable("email_verification/{email}/{role}") { backStackEntry ->
-                val email = backStackEntry.arguments?.getString("email") ?: ""
-                val roleString = backStackEntry.arguments?.getString("role") ?: UserRole.PATIENT.name
-                val userRole = UserRole.valueOf(roleString)
+            composable(
+                route = "email_verification/{email}/{role}",
+                arguments = listOf(
+                    navArgument("email") { type = NavType.StringType },
+                    navArgument("role") { type = NavType.StringType }
+                )
+            ) { backStackEntry ->
+                val routeParts = backStackEntry.destination.route?.split("/") ?: emptyList()
+                val email = if (routeParts.size >= 3) routeParts[2] else ""
+                val roleString = if (routeParts.size >= 4) routeParts[3] else UserRole.PATIENT.name
+                val userRole = try {
+                    UserRole.valueOf(roleString)
+                } catch (e: IllegalArgumentException) {
+                    UserRole.PATIENT
+                }
                 
                 EmailVerificationScreen(
                     userEmail = email,
@@ -142,15 +177,36 @@ fun App() {
 
             // Dashboard screens (empty templates for now)
             composable("therapist_dashboard") {
-                TherapistDashboard()
+                TherapistDashboard(
+                    authViewModel = authViewModel,
+                    onNavigateToLogin = {
+                        navController.navigate("role_selection") {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                )
             }
             
             composable("client_dashboard") {
-                ClientDashboard()
+                ClientDashboard(
+                    authViewModel = authViewModel,
+                    onNavigateToLogin = {
+                        navController.navigate("role_selection") {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                )
             }
             
             composable("admin_dashboard") {
-                AdminDashboard()
+                AdminDashboard(
+                    authViewModel = authViewModel,
+                    onNavigateToLogin = {
+                        navController.navigate("role_selection") {
+                            popUpTo(0) { inclusive = true }
+                        }
+                    }
+                )
             }
         }
     }

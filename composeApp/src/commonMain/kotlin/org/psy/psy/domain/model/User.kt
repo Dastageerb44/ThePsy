@@ -1,5 +1,6 @@
 package org.psy.psy.domain.model
 
+import kotlinx.datetime.Clock
 import kotlinx.serialization.Serializable
 import org.psy.psy.data.models.UserRole
 
@@ -14,7 +15,7 @@ data class User(
     val role: UserRole,
     val phoneNumber: String? = null,
     val isEmailVerified: Boolean = false,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = Clock.System.now().toEpochMilliseconds()
 )
 
 /**

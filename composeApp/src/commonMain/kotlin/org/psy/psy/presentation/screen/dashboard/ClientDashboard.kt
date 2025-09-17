@@ -1,6 +1,8 @@
 package org.psy.psy.presentation.screen.dashboard
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -9,7 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
+import org.psy.psy.presentation.viewmodel.AuthViewModel
 import org.psy.psy.ui.theme.PsyCMpTheme
 
 /**
@@ -18,6 +20,8 @@ import org.psy.psy.ui.theme.PsyCMpTheme
  */
 @Composable
 fun ClientDashboard(
+    authViewModel: AuthViewModel,
+    onNavigateToLogin: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     PsyCMpTheme {
@@ -87,6 +91,24 @@ fun ClientDashboard(
                             lineHeight = 20.sp
                         )
                     }
+                }
+                
+                Spacer(modifier = Modifier.height(32.dp))
+                
+                OutlinedButton(
+                    onClick = {
+                        authViewModel.logout()
+                        onNavigateToLogin()
+                    },
+                    modifier = Modifier.fillMaxWidth(0.6f)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Logout,
+                        contentDescription = "Logout",
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("Logout")
                 }
             }
         }

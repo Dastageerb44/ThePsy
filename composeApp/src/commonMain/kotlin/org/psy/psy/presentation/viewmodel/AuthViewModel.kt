@@ -10,6 +10,7 @@ import org.psy.psy.data.models.UserRole
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.domain.model.User
 import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
+import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
 
@@ -20,7 +21,8 @@ import org.psy.psy.domain.usecase.auth.SignUpUseCase
 class AuthViewModel(
     private val signUpUseCase: SignUpUseCase,
     private val signInUseCase: SignInUseCase,
-    private val getCurrentUserUseCase: GetCurrentUserUseCase
+    private val getCurrentUserUseCase: GetCurrentUserUseCase,
+    private val logoutUseCase: LogoutUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AuthUiState())
@@ -120,6 +122,22 @@ class AuthViewModel(
 
     fun dismissEmailVerificationMessage() {
         _uiState.value = _uiState.value.copy(showEmailVerificationMessage = false)
+    }
+
+    fun logout() {
+        viewModelScope.launch {
+            try {
+                val success = logoutUseCase()
+                if (success) {
+                    _currentUser.value = null
+                    _uiState.value = AuthUiState() // Reset to initial state
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    errorMessage = "Logout failed: ${e.message}"
+                )
+            }
+        }
     }
 
     private fun checkCurrentUser() {

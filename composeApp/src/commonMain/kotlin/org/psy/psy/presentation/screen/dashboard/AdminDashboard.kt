@@ -14,6 +14,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import org.psy.psy.presentation.viewmodel.AuthViewModel
 import org.psy.psy.ui.theme.PsyCMpTheme
 
 /**
@@ -23,6 +24,8 @@ import org.psy.psy.ui.theme.PsyCMpTheme
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AdminDashboard(
+    authViewModel: AuthViewModel,
+    onNavigateToLogin: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -49,6 +52,10 @@ fun AdminDashboard(
                     pendingRequests = pendingRequests,
                     onCloseDrawer = {
                         scope.launch { drawerState.close() }
+                    },
+                    onLogout = {
+                        authViewModel.logout()
+                        onNavigateToLogin()
                     }
                 )
             }
@@ -232,7 +239,8 @@ private fun MetricCard(
 @Composable
 private fun AdminNavigationDrawer(
     pendingRequests: Int,
-    onCloseDrawer: () -> Unit
+    onCloseDrawer: () -> Unit,
+    onLogout: () -> Unit
 ) {
     ModalDrawerSheet {
         Column(
@@ -306,7 +314,10 @@ private fun AdminNavigationDrawer(
                 icon = { Icon(Icons.Default.Logout, contentDescription = null) },
                 label = { Text("Logout") },
                 selected = false,
-                onClick = onCloseDrawer
+                onClick = {
+                    onCloseDrawer()
+                    onLogout()
+                }
             )
         }
     }
