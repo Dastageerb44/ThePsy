@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screen.dashboard
+package org.psy.psy.presentation.screens.dashboard
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -11,15 +11,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.psy.psy.presentation.viewmodel.AuthViewModel
+import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.ui.theme.PsyCMpTheme
 
 /**
- * Empty dashboard template for Therapist role
- * To be implemented with therapist-specific features
+ * Empty dashboard template for Client/Patient role
+ * To be implemented with client-specific features
  */
 @Composable
-fun TherapistDashboard(
+fun ClientDashboard(
     authViewModel: AuthViewModel,
     onNavigateToLogin: () -> Unit,
     modifier: Modifier = Modifier
@@ -37,7 +37,7 @@ fun TherapistDashboard(
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = "👩‍⚕️",
+                    text = "🧘‍♀️",
                     fontSize = 64.sp,
                     textAlign = TextAlign.Center
                 )
@@ -45,7 +45,7 @@ fun TherapistDashboard(
                 Spacer(modifier = Modifier.height(24.dp))
                 
                 Text(
-                    text = "Therapist Dashboard",
+                    text = "Client Dashboard",
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -55,7 +55,7 @@ fun TherapistDashboard(
                 Spacer(modifier = Modifier.height(16.dp))
                 
                 Text(
-                    text = "Welcome to your therapist portal",
+                    text = "Welcome to your wellness journey",
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center
@@ -84,7 +84,7 @@ fun TherapistDashboard(
                         Spacer(modifier = Modifier.height(12.dp))
                         
                         Text(
-                            text = "• Patient Management\n• Appointment Scheduling\n• Session Notes\n• Progress Tracking\n• Communication Tools",
+                            text = "• Appointment Booking\n• Session History\n• Wellness Resources\n• Progress Tracking\n• Therapist Communication\n• Mood Tracking",
                             fontSize = 14.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                             textAlign = TextAlign.Start,

@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screen.dashboard
+package org.psy.psy.presentation.screens.dashboard
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -9,12 +9,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
-import org.psy.psy.presentation.viewmodel.AuthViewModel
+import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.ui.theme.PsyCMpTheme
 
 /**
@@ -180,7 +181,7 @@ fun AdminDashboard(
                                     text = "Note: Admin accounts are manually created via Firebase Console",
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                                    fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
+                                    fontStyle = FontStyle.Italic
                                 )
                             }
                         }

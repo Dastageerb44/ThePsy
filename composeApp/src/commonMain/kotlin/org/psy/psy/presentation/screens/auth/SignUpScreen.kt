@@ -41,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -53,7 +52,6 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.presentation.components.RoundCornerButton
-import org.psy.psy.presentation.viewmodel.AuthViewModel
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.data.models.UserRole

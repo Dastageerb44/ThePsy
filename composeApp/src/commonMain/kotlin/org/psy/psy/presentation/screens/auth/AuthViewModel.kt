@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.viewmodel
+package org.psy.psy.presentation.screens.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

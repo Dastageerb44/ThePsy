@@ -1,6 +1,5 @@
 package org.psy.psy.di
 
-import com.russhwolf.settings.Settings
 import io.ktor.client.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.plugins.logging.*
@@ -15,7 +14,7 @@ import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
-import org.psy.psy.presentation.viewmodel.AuthViewModel
+import org.psy.psy.presentation.screens.auth.AuthViewModel
 
 val appModule = module {
     
@@ -61,4 +60,7 @@ val appModule = module {
     
     // Presentation Layer
     single<AuthViewModel> { AuthViewModel(get(), get(), get(), get()) }
+    single<OnboardingViewModel> { OnboardingViewModel() }
+
+
 }

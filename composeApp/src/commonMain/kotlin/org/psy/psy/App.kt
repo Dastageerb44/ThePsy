@@ -14,35 +14,36 @@ import org.psy.psy.presentation.screens.auth.LoginScreen
 import org.psy.psy.presentation.screens.auth.SignUpScreen
 import org.psy.psy.presentation.screens.intro.IntroScreen
 import org.psy.psy.presentation.screens.role.RoleSelectionScreen
-import org.psy.psy.presentation.screen.EmailVerificationScreen
+import org.psy.psy.presentation.screens.email_verification.EmailVerificationScreen
 import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScreen
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.data.models.UserRole
-import org.psy.psy.presentation.screen.dashboard.AdminDashboard
-import org.psy.psy.presentation.screen.dashboard.ClientDashboard
-import org.psy.psy.presentation.screen.dashboard.TherapistDashboard
-import org.psy.psy.presentation.viewmodel.AuthViewModel
+import org.psy.psy.presentation.screens.dashboard.AdminDashboard
+import org.psy.psy.presentation.screens.dashboard.ClientDashboard
+import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
+import org.psy.psy.presentation.screens.auth.AuthViewModel
+import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
 
 @Composable
 fun App() {
     PsyCMpTheme {
         val navController = rememberNavController()
         val authViewModel: AuthViewModel = koinInject()
-        
+        val onboardingViewModel: OnboardingViewModel = koinInject()
         val uiState by authViewModel.uiState.collectAsState()
         val currentUser by authViewModel.currentUser.collectAsState()
 
-        // Handle navigation based on authentication state
         LaunchedEffect(uiState.isSignInSuccess, currentUser) {
             if (uiState.isSignInSuccess && currentUser != null) {
-                // Navigate to appropriate screen based on user role
                 when (currentUser!!.role) {
                     UserRole.THERAPIST -> navController.navigate("therapist_dashboard") {
                         popUpTo("intro") { inclusive = true }
                     }
+
                     UserRole.PATIENT -> navController.navigate("onboarding_questionnaire") {
                         popUpTo("intro") { inclusive = true }
                     }
+
                     UserRole.ADMIN -> navController.navigate("admin_dashboard") {
                         popUpTo("intro") { inclusive = true }
                     }
@@ -65,7 +66,7 @@ fun App() {
             composable("roleSelection") {
                 RoleSelectionScreen(
                     onSelectRole = { role ->
-                        navController.navigate("login/${role.name}") {
+                        navController.navigate("onboarding/${role.name}") {
                             launchSingleTop = true
                         }
                     },
@@ -86,7 +87,7 @@ fun App() {
                 } catch (e: IllegalArgumentException) {
                     UserRole.PATIENT
                 }
-                
+
                 LoginScreen(
                     userRole = userRole,
                     authViewModel = authViewModel,
@@ -118,7 +119,7 @@ fun App() {
                 } catch (e: IllegalArgumentException) {
                     UserRole.PATIENT
                 }
-                
+
                 // Handle email verification navigation
                 LaunchedEffect(uiState.showEmailVerificationMessage, currentUser) {
                     if (uiState.showEmailVerificationMessage && currentUser != null) {
@@ -127,7 +128,7 @@ fun App() {
                         }
                     }
                 }
-                
+
                 SignUpScreen(
                     userRole = userRole,
                     authViewModel = authViewModel,
@@ -148,7 +149,7 @@ fun App() {
                     },
                 )
             }
-            
+
             composable(
                 route = "email_verification/{email}/{role}",
                 arguments = listOf(
@@ -164,7 +165,7 @@ fun App() {
                 } catch (e: IllegalArgumentException) {
                     UserRole.PATIENT
                 }
-                
+
                 EmailVerificationScreen(
                     userEmail = email,
                     onOkClick = {
@@ -175,26 +176,24 @@ fun App() {
                     }
                 )
             }
-            
+
             // Onboarding Questionnaire for clients
             composable("onboarding_questionnaire") {
+
                 OnboardingQuestionnaireScreen(
                     onComplete = { answers ->
-                        // TODO: Save questionnaire answers to user profile
-                        // For now, navigate to client dashboard
                         navController.navigate("client_dashboard") {
                             popUpTo("onboarding_questionnaire") { inclusive = true }
                         }
                     },
                     onBack = {
-                        // Allow going back to role selection if needed
-                        navController.navigate("roleSelection") {
+                        navController.navigate("login") {
                             popUpTo("onboarding_questionnaire") { inclusive = true }
                         }
                     }
                 )
             }
-            
+
             // Dashboard screens (empty templates for now)
             composable("therapist_dashboard") {
                 TherapistDashboard(
@@ -206,7 +205,7 @@ fun App() {
                     }
                 )
             }
-            
+
             composable("client_dashboard") {
                 ClientDashboard(
                     authViewModel = authViewModel,
@@ -217,7 +216,7 @@ fun App() {
                     }
                 )
             }
-            
+
             composable("admin_dashboard") {
                 AdminDashboard(
                     authViewModel = authViewModel,
@@ -226,6 +225,25 @@ fun App() {
                             popUpTo(0) { inclusive = true }
                         }
                     }
+                )
+            }
+            composable(
+                "onboarding/{role}", arguments = listOf(
+                navArgument("role") { type = NavType.StringType }
+            )) { backStackEntry ->
+
+                val roleString = backStackEntry.destination.route?.let { route ->
+                    route.substringAfterLast("/")
+                } ?: UserRole.PATIENT.name
+                val userRole = try {
+                    UserRole.valueOf(roleString)
+                } catch (e: IllegalArgumentException) {
+                    UserRole.PATIENT
+                }
+                OnboardingScreen(
+                    userRole = userRole,
+                    onSkip = { navController.navigate("login/${userRole.name}") },
+                    onFinish = { navController.navigate("login/${userRole.name}") }
                 )
             }
         }

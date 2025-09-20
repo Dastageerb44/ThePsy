@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screen
+package org.psy.psy.presentation.screens.email_verification
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
