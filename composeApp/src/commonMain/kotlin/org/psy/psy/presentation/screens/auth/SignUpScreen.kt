@@ -111,7 +111,7 @@ fun SignUpScreen(
         // Role Display
         Text(
             text = "as ${userRole.displayName}",
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = PrimaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),

@@ -3,6 +3,7 @@ package org.psy.psy.presentation.screens.dashboard
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -161,7 +162,7 @@ fun AdminDashboard(
                             ) {
                                 Text(
                                     text = "Admin Functions",
-                                    fontSize = 18.sp,
+                                    fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -312,7 +313,7 @@ private fun AdminNavigationDrawer(
             Spacer(modifier = Modifier.weight(1f))
             
             NavigationDrawerItem(
-                icon = { Icon(Icons.Default.Logout, contentDescription = null) },
+                icon = { Icon(Icons.AutoMirrored.Filled.Logout, contentDescription = null) },
                 label = { Text("Logout") },
                 selected = false,
                 onClick = {

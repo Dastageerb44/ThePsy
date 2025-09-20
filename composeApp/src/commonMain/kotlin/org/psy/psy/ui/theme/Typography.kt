@@ -23,7 +23,7 @@ val PsyCMpTypography =
             TextStyle(
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight.Medium,
-                fontSize = 18.sp,
+                fontSize = 14.sp,
                 lineHeight = 24.sp,
                 letterSpacing = 0.sp,
             ),
@@ -32,7 +32,7 @@ val PsyCMpTypography =
             TextStyle(
                 fontFamily = FontFamily.Default,
                 fontWeight = FontWeight.Normal,
-                fontSize = 16.sp,
+                fontSize = 14.sp,
                 lineHeight = 24.sp,
                 letterSpacing = 0.5.sp,
             ),

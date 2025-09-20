@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
@@ -174,7 +175,7 @@ private fun QuestionnaireHeader(
         ) {
             IconButton(onClick = onBack) {
                 Icon(
-                    imageVector = Icons.Default.ArrowBack,
+                    imageVector = Icons.Default.ArrowBackIosNew,
                     contentDescription = "Back",
                     tint = SecondaryColor
                 )
@@ -226,7 +227,7 @@ private fun QuestionnaireHeader(
         // Question counter
         Text(
             text = "Question $currentStep of $totalSteps",
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -370,7 +371,7 @@ private fun QuestionContent(
             ) {
                 Text(
                     text = "Submit",
-                    fontSize = 16.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     fontFamily = FontFamily(Font(Res.font.Inter))
                 )

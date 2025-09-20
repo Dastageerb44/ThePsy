@@ -2,6 +2,7 @@ package org.psy.psy.presentation.screens.dashboard
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -56,7 +57,7 @@ fun TherapistDashboard(
                 
                 Text(
                     text = "Welcome to your therapist portal",
-                    fontSize = 16.sp,
+                    fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center
                 )
@@ -75,7 +76,7 @@ fun TherapistDashboard(
                     ) {
                         Text(
                             text = "Dashboard Features Coming Soon",
-                            fontSize = 18.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
@@ -103,7 +104,7 @@ fun TherapistDashboard(
                     modifier = Modifier.fillMaxWidth(0.6f)
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Logout,
+                        imageVector = Icons.AutoMirrored.Filled.Logout,
                         contentDescription = "Logout",
                         modifier = Modifier.size(18.dp)
                     )

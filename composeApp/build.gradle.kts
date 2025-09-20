@@ -53,7 +53,6 @@ kotlin {
             implementation(compose.components.resources)
             implementation(compose.components.uiToolingPreview)
             implementation(compose.materialIconsExtended)
-            implementation("org.jetbrains.compose.material3:material3-window-size-class:1.7.3")
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.kotlinx.serialization.json)
@@ -67,6 +66,8 @@ kotlin {
             implementation(libs.androidx.navigation.compose)
             implementation(libs.multiplatform.settings)
             implementation(libs.multiplatform.settings.no.arg)
+            implementation(libs.constraintlayout.compose.multiplatform)
+
         }
 
         iosMain.dependencies {

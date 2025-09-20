@@ -72,7 +72,7 @@ fun SingleChoiceQuestion(
                     ) {
                         Text(
                             text = option.text,
-                            fontSize = 16.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
                             fontFamily = FontFamily(Font(Res.font.Inter))
@@ -170,7 +170,7 @@ fun MultiChoiceQuestion(
                     ) {
                         Text(
                             text = option.text,
-                            fontSize = 16.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
                             fontFamily = FontFamily(Font(Res.font.Inter))
@@ -262,7 +262,7 @@ fun YesNoQuestion(
                     ) {
                         Text(
                             text = option.text,
-                            fontSize = 16.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
                             fontFamily = FontFamily(Font(Res.font.Inter))
@@ -320,7 +320,7 @@ fun YesNoSpecifyQuestion(
                     ) {
                         Text(
                             text = option.text,
-                            fontSize = 16.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
                             fontFamily = FontFamily(Font(Res.font.Inter))
@@ -386,7 +386,7 @@ fun DropdownQuestion(
             ) {
                 Text(
                     text = selectedValue ?: "Select your age",
-                    fontSize = 16.sp,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (selectedValue != null) SecondaryColor else Color(0xFF9CA3AF),
                     fontFamily = FontFamily(Font(Res.font.Inter))
@@ -413,7 +413,7 @@ fun DropdownQuestion(
                         text = {
                             Text(
                                 text = option.text,
-                                fontSize = 16.sp,
+                                fontSize = 14.sp,
                                 fontFamily = FontFamily(Font(Res.font.Inter))
                             )
                         },
@@ -459,7 +459,7 @@ fun CompletionScreen(
         
         Text(
             text = "We'll use this information to find the perfect therapist match for you.",
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             color = Color(0xFF6B7280),
             fontFamily = FontFamily(Font(Res.font.Inter))
         )
@@ -479,7 +479,7 @@ fun CompletionScreen(
         ) {
             Text(
                 text = "Continue to Dashboard",
-                fontSize = 16.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,
                 fontFamily = FontFamily(Font(Res.font.Inter))
             )

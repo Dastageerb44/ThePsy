@@ -56,7 +56,7 @@ fun ClientDashboard(
                 
                 Text(
                     text = "Welcome to your wellness journey",
-                    fontSize = 16.sp,
+                    fontSize = 14.sp,
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center
                 )
@@ -75,7 +75,7 @@ fun ClientDashboard(
                     ) {
                         Text(
                             text = "Dashboard Features Coming Soon",
-                            fontSize = 18.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center

@@ -60,7 +60,6 @@ val appModule = module {
     
     // Presentation Layer
     single<AuthViewModel> { AuthViewModel(get(), get(), get(), get()) }
-    single<OnboardingViewModel> { OnboardingViewModel() }
 
 
 }

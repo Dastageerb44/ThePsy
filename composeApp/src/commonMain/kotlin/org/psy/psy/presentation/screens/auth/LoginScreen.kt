@@ -99,7 +99,7 @@ fun LoginScreen(
         // Role Display
         Text(
             text = "as ${userRole.displayName}",
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = PrimaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -109,7 +109,7 @@ fun LoginScreen(
         // Email Field
         Text(
             text = "Email",
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -148,7 +148,7 @@ fun LoginScreen(
 
         Text(
             text = "Password",
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),

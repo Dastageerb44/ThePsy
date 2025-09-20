@@ -83,7 +83,7 @@ fun EmailVerificationScreen(
                         
                         Text(
                             text = "Please check your email",
-                            fontSize = 18.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             textAlign = TextAlign.Center
@@ -102,7 +102,7 @@ fun EmailVerificationScreen(
                         
                         Text(
                             text = userEmail,
-                            fontSize = 16.sp,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.primary,
                             textAlign = TextAlign.Center

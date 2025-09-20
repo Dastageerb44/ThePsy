@@ -112,7 +112,7 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
                                 modifier = Modifier.padding(bottom = 8.dp),
                             )
                             Text(
-                                text = "Connecting you with mental health professionals for personalized care and support.",
+                                text = "Discover a safe space to talk, heal, and grow.",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = Color(0xFF6B7280),

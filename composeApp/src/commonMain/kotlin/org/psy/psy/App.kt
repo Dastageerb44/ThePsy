@@ -29,7 +29,6 @@ fun App() {
     PsyCMpTheme {
         val navController = rememberNavController()
         val authViewModel: AuthViewModel = koinInject()
-        val onboardingViewModel: OnboardingViewModel = koinInject()
         val uiState by authViewModel.uiState.collectAsState()
         val currentUser by authViewModel.currentUser.collectAsState()
 
@@ -66,6 +65,7 @@ fun App() {
             composable("roleSelection") {
                 RoleSelectionScreen(
                     onSelectRole = { role ->
+                        android.util.Log.d("1234", "App:role "+role)
                         navController.navigate("onboarding/${role.name}") {
                             launchSingleTop = true
                         }
@@ -232,14 +232,14 @@ fun App() {
                 navArgument("role") { type = NavType.StringType }
             )) { backStackEntry ->
 
-                val roleString = backStackEntry.destination.route?.let { route ->
-                    route.substringAfterLast("/")
-                } ?: UserRole.PATIENT.name
+                val roleString = backStackEntry.arguments?.getString("role") ?: UserRole.PATIENT.name
                 val userRole = try {
                     UserRole.valueOf(roleString)
                 } catch (e: IllegalArgumentException) {
                     UserRole.PATIENT
                 }
+                android.util.Log.d("1234", "App: role argument = $roleString")
+                android.util.Log.d("1234", "App: userRole = $userRole")
                 OnboardingScreen(
                     userRole = userRole,
                     onSkip = { navController.navigate("login/${userRole.name}") },

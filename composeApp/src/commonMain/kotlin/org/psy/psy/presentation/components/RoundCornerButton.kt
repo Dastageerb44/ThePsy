@@ -53,7 +53,7 @@ fun RoundCornerButton(
     ) {
         Text(
             text = text,
-            fontSize = 16.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color.White,
             fontFamily = FontFamily(Font(Res.font.Inter)),
