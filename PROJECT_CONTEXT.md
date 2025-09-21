@@ -71,69 +71,221 @@ Data Layer
 - **Pluralization**: Use proper plural forms for different languages
 - **Context**: Provide context comments for translators when needed
 
-#### Localization Architecture
+#### Comprehensive Localization Implementation Guide
 
-##### Platform-Specific Implementation
-The application uses a multi-layered localization system that works across Android, iOS, and Web platforms:
+This section provides a complete guide for implementing string localization in our Kotlin Multiplatform application. Follow this guide step-by-step to add new localized strings without bugs.
 
-**1. PlatformStringHelper (Common Interface)**
-- Located: `commonMain/kotlin/org/psy/psy/utils/PlatformStringHelper.kt`
-- Provides unified `@Composable` functions for all platforms
-- Example: `PlatformStringHelper.getIntroTitle()` returns localized intro title
-- Routes to appropriate platform implementation based on `getPlatform()`
+##### Architecture Overview
 
-**2. Platform-Specific Implementations**
+Our localization system uses a **hybrid approach** to handle the differences between platforms:
+- **Android & iOS**: Use Compose Multiplatform resources (automatic)
+- **Web (WASM)**: Use custom WebStringFactory (manual mapping)
+- **Content Descriptions**: Always use Compose Multiplatform resources directly
 
-**Android & iOS:**
-- Uses Compose Multiplatform resources via `stringResource(Res.string.key)`
-- String resources stored in `commonMain/composeResources/values/strings.xml`
-- German translations in `commonMain/composeResources/values-de/strings.xml`
-- Automatic locale detection and resource switching
+##### Step-by-Step Implementation Guide
 
-**Web (WASM):**
-- Uses `PlatformStringFactory.wasmJs.kt` with hardcoded string maps
-- English and German strings stored in separate maps
-- Language switching via `LanguageManager.currentLanguage`
-- Manual string lookup based on current locale
+**STEP 1: Add String Resources**
 
-**3. Locale Management**
-
-**LocaleManager Implementation:**
-- `LocalAppLocale` object provides current locale across platforms
-- `AppEnvironment` composable wraps app content with locale context
-- `customAppLocale` global variable tracks current language
-
-**Web-Specific Locale Handling:**
-- `configureWebResources` called immediately (not in LaunchedEffect)
-- Resource path mapping: `Res/values` → `Res/values-{locale}`
-- Synchronous locale updates prevent missing text on initial load
-
-**4. String Resource Structure**
-```
-composeResources/
-├── values/strings.xml (English - default)
-├── values-de/strings.xml (German)
-└── [future language folders]
+1. **Add to English strings.xml** (`commonMain/composeResources/values/strings.xml`):
+```xml
+<resources>
+    <string name="your_new_string_key">Your English text here</string>
+</resources>
 ```
 
-**5. Usage Pattern**
+2. **Add to German strings.xml** (`commonMain/composeResources/values-de/strings.xml`):
+```xml
+<resources>
+    <string name="your_new_string_key">Ihr deutscher Text hier</string>
+</resources>
+```
+
+**STEP 2: Choose Implementation Type**
+
+**For User-Facing Text (Translated):**
+- Use PlatformStringHelper for cross-platform compatibility
+- Requires implementation in WebStringFactory for web platform
+
+**For Content Descriptions (Accessibility):**
+- Use `stringResource(Res.string.*)` directly
+- Do NOT add to WebStringFactory
+- Works automatically across all platforms
+
+**STEP 3A: Implementing User-Facing Text**
+
+1. **Add to PlatformStringHelper** (`commonMain/kotlin/org/psy/psy/utils/PlatformStringHelper.kt`):
 ```kotlin
-// In Composable functions
-Text(text = PlatformStringHelper.getIntroTitle())
-
-// Available localized strings:
-- getIntroTitle() / getIntroSubtitle()
-- getRoleSelectionTitle()
-- getTherapistRoleLabel() / getClientRoleLabel()
-- getGetStartedButton()
-- getLanguageSelection() / getEnglish() / getGerman()
+@Composable
+fun getYourNewString(): String {
+    return when (getPlatform().name) {
+        "Android", "iOS" -> stringResource(Res.string.your_new_string_key)
+        else -> WebStringFactory.getString(Res.string.your_new_string_key)
+    }
+}
 ```
 
-**6. Language Switching**
-- `LanguageDropdown` component in intro screen
-- `LanguageManager.setLanguage()` updates current language
-- Automatic UI refresh via `collectAsState()` and `key(customAppLocale)`
-- Immediate resource reconfiguration on web platform
+2. **Add to WebStringFactory** (`commonMain/kotlin/org/psy/psy/utils/WebStringFactory.kt`):
+
+   a. **Add import** (if not already present):
+   ```kotlin
+   import org.psy.psy.composeapp.generated.resources.your_new_string_key
+   ```
+
+   b. **Add to englishStrings map**:
+   ```kotlin
+   private val englishStrings = mapOf(
+       // ... existing entries ...
+       Res.string.your_new_string_key to "Your English text here"
+   )
+   ```
+
+   c. **Add to germanStrings map**:
+   ```kotlin
+   private val germanStrings = mapOf(
+       // ... existing entries ...
+       Res.string.your_new_string_key to "Ihr deutscher Text hier"
+   )
+   ```
+
+**STEP 3B: Implementing Content Descriptions**
+
+Simply use directly in your composable:
+```kotlin
+Icon(
+    painter = painterResource(Res.drawable.your_icon),
+    contentDescription = stringResource(Res.string.your_content_description)
+)
+```
+
+**STEP 4: Usage in Composables**
+
+**For User-Facing Text:**
+```kotlin
+@Composable
+fun YourScreen() {
+    Text(text = PlatformStringHelper.getYourNewString())
+}
+```
+
+**For Content Descriptions:**
+```kotlin
+@Composable
+fun YourComponent() {
+    Icon(
+        painter = painterResource(Res.drawable.icon),
+        contentDescription = stringResource(Res.string.icon_content_description)
+    )
+}
+```
+
+##### Platform-Specific Details
+
+**1. Android & iOS Implementation**
+- **File**: Uses Compose Multiplatform resource system
+- **Location**: `commonMain/composeResources/values/strings.xml`
+- **Mechanism**: Automatic locale detection via system settings
+- **Usage**: `stringResource(Res.string.key)` in composables
+
+**2. Web (WASM) Implementation**
+- **File**: `commonMain/kotlin/org/psy/psy/utils/WebStringFactory.kt`
+- **Mechanism**: Manual language switching via `LanguageManager`
+- **Maps**: Separate `englishStrings` and `germanStrings` maps
+- **Lookup**: `getString()` method with current language detection
+
+**3. Language Management System**
+
+**Components:**
+- `LanguageManager`: Manages current language state
+- `LocalAppLocale`: Provides locale context to composables
+- `AppEnvironment`: Wraps app with locale configuration
+- `configureWebResources`: Handles web-specific resource loading
+
+**Language Switching Flow:**
+1. User selects language in `LanguageDropdown`
+2. `LanguageManager.setLanguage()` updates current language
+3. `customAppLocale` state triggers recomposition
+4. Web platform: `configureWebResources` updates resource paths
+5. UI refreshes with new language
+
+##### File Structure Reference
+
+```
+composeApp/src/commonMain/
+├── composeResources/
+│   ├── values/
+│   │   └── strings.xml (English - default)
+│   └── values-de/
+│       └── strings.xml (German)
+├── kotlin/org/psy/psy/utils/
+│   ├── PlatformStringHelper.kt (Cross-platform interface)
+│   ├── WebStringFactory.kt (Web-specific implementation)
+│   └── LanguageManager.kt (Language state management)
+└── kotlin/org/psy/psy/ui/
+    └── components/LanguageDropdown.kt (Language selection UI)
+```
+
+##### Common Pitfalls and Solutions
+
+**❌ DON'T:**
+- Add content descriptions to WebStringFactory
+- Use hardcoded strings in UI components
+- Forget to add imports in WebStringFactory
+- Mix up the order of maps in WebStringFactory
+- Use `stringResource` directly for user-facing text on web
+
+**✅ DO:**
+- Always add strings to both English and German XML files
+- Use PlatformStringHelper for user-facing text
+- Use stringResource directly for content descriptions
+- Test language switching on web platform
+- Keep string keys descriptive and consistent
+
+##### Testing Checklist
+
+Before considering localization implementation complete:
+
+1. **Resource Files:**
+   - [ ] String added to `values/strings.xml`
+   - [ ] String added to `values-de/strings.xml`
+   - [ ] String keys match exactly
+
+2. **Web Implementation (if user-facing text):**
+   - [ ] Import added to WebStringFactory
+   - [ ] Entry added to englishStrings map
+   - [ ] Entry added to germanStrings map
+   - [ ] Text matches XML resources exactly
+
+3. **Platform Helper (if user-facing text):**
+   - [ ] Function added to PlatformStringHelper
+   - [ ] Correct platform detection logic
+   - [ ] Proper return statements
+
+4. **Usage:**
+   - [ ] Used via PlatformStringHelper (user-facing) or stringResource (content descriptions)
+   - [ ] No hardcoded strings in UI
+   - [ ] Proper composable integration
+
+5. **Testing:**
+   - [ ] Test on Android/iOS with system language changes
+   - [ ] Test on web with manual language switching
+   - [ ] Verify text appears correctly in both languages
+   - [ ] Check for missing translations or fallbacks
+
+##### Current Available Strings
+
+**User-Facing (via PlatformStringHelper):**
+- `getIntroTitle()` / `getIntroSubtitle()`
+- `getRoleSelectionTitle()`
+- `getTherapistRoleLabel()` / `getClientRoleLabel()`
+- `getGetStartedButton()`
+- `getLanguageSelection()` / `getEnglish()` / `getGerman()`
+
+**Content Descriptions (via stringResource):**
+- `logo_content_description`
+- `name_content_description`
+- `email_content_description`
+- `phone_content_description`
+- `dropdown_content_description`
 
 #### File Organization
 - One class per file

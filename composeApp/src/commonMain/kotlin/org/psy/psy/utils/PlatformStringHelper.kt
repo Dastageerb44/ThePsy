@@ -2,112 +2,33 @@ package org.psy.psy.utils
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.stringResource
-import org.jetbrains.compose.resources.DrawableResource
 import psycmp.composeapp.generated.resources.Res
-import psycmp.composeapp.generated.resources.intro_title
-import psycmp.composeapp.generated.resources.intro_subtitle
-import psycmp.composeapp.generated.resources.get_started_button
-import psycmp.composeapp.generated.resources.role_selection_title
-import psycmp.composeapp.generated.resources.therapist_role_label
-import psycmp.composeapp.generated.resources.client_role_label
-import psycmp.composeapp.generated.resources.language_selection
-import psycmp.composeapp.generated.resources.english
-import psycmp.composeapp.generated.resources.german
-import psycmp.composeapp.generated.resources.login_title
-import psycmp.composeapp.generated.resources.email_label
-import psycmp.composeapp.generated.resources.email_placeholder
-import psycmp.composeapp.generated.resources.password_label
-import psycmp.composeapp.generated.resources.password_placeholder
-import psycmp.composeapp.generated.resources.login_button
-import psycmp.composeapp.generated.resources.no_account_text
-import psycmp.composeapp.generated.resources.signup_link
-import psycmp.composeapp.generated.resources.login_error_title
-import psycmp.composeapp.generated.resources.ok_button
-import psycmp.composeapp.generated.resources.show_password
-import psycmp.composeapp.generated.resources.hide_password
-import psycmp.composeapp.generated.resources.logo_content_description
-import psycmp.composeapp.generated.resources.therapist_onboarding_1_title
-import psycmp.composeapp.generated.resources.therapist_onboarding_1_description
-import psycmp.composeapp.generated.resources.therapist_onboarding_2_title
-import psycmp.composeapp.generated.resources.therapist_onboarding_2_description
-import psycmp.composeapp.generated.resources.therapist_onboarding_3_title
-import psycmp.composeapp.generated.resources.therapist_onboarding_3_description
-import psycmp.composeapp.generated.resources.client_onboarding_1_title
-import psycmp.composeapp.generated.resources.client_onboarding_1_description
-import psycmp.composeapp.generated.resources.client_onboarding_2_title
-import psycmp.composeapp.generated.resources.client_onboarding_2_description
-import psycmp.composeapp.generated.resources.client_onboarding_3_title
-import psycmp.composeapp.generated.resources.client_onboarding_3_description
-import psycmp.composeapp.generated.resources.signup_title
-import psycmp.composeapp.generated.resources.name_label
-import psycmp.composeapp.generated.resources.name_placeholder
-import psycmp.composeapp.generated.resources.phone_label
-import psycmp.composeapp.generated.resources.phone_placeholder
-import psycmp.composeapp.generated.resources.confirm_password_label
-import psycmp.composeapp.generated.resources.terms_conditions_text
-import psycmp.composeapp.generated.resources.already_have_account_text
-import psycmp.composeapp.generated.resources.signup_error_title
-import psycmp.composeapp.generated.resources.name_content_description
-import psycmp.composeapp.generated.resources.email_content_description
-import psycmp.composeapp.generated.resources.phone_content_description
-import psycmp.composeapp.generated.resources.back_button
-import psycmp.composeapp.generated.resources.couple_therapy_description
-import psycmp.composeapp.generated.resources.couple_therapy_illustration
-import psycmp.composeapp.generated.resources.couple_therapy_label
-import psycmp.composeapp.generated.resources.questionnaire_title
-import psycmp.composeapp.generated.resources.question_counter
-import psycmp.composeapp.generated.resources.submit_button
-import psycmp.composeapp.generated.resources.placeholder_specify
-import psycmp.composeapp.generated.resources.placeholder_select_age
-import psycmp.composeapp.generated.resources.dropdown_content_description
-import psycmp.composeapp.generated.resources.individual_therapy_description
-import psycmp.composeapp.generated.resources.individual_therapy_illustration
-import psycmp.composeapp.generated.resources.individual_therapy_label
-import psycmp.composeapp.generated.resources.question_gender
-import psycmp.composeapp.generated.resources.question_relationship_status
-import psycmp.composeapp.generated.resources.question_medications
-import psycmp.composeapp.generated.resources.question_age
-import psycmp.composeapp.generated.resources.question_therapy_experience
-import psycmp.composeapp.generated.resources.question_chronic_pain
-import psycmp.composeapp.generated.resources.question_last_therapy_attempt
-import psycmp.composeapp.generated.resources.question_thinking_factors
-import psycmp.composeapp.generated.resources.option_female
-import psycmp.composeapp.generated.resources.option_male
-import psycmp.composeapp.generated.resources.option_diverse
-import psycmp.composeapp.generated.resources.option_please_specify
-import psycmp.composeapp.generated.resources.option_single
-import psycmp.composeapp.generated.resources.option_in_relationship
-import psycmp.composeapp.generated.resources.option_married
-import psycmp.composeapp.generated.resources.option_divorced
-import psycmp.composeapp.generated.resources.option_widowed
-import psycmp.composeapp.generated.resources.option_complicated
-import psycmp.composeapp.generated.resources.option_yes
-import psycmp.composeapp.generated.resources.option_no
-import psycmp.composeapp.generated.resources.option_24_hours
-import psycmp.composeapp.generated.resources.option_week
-import psycmp.composeapp.generated.resources.option_month
-import psycmp.composeapp.generated.resources.option_never
-import psycmp.composeapp.generated.resources.option_feeling_depressed
-import psycmp.composeapp.generated.resources.option_anxious_worried
-import psycmp.composeapp.generated.resources.option_panic_attacks
-import psycmp.composeapp.generated.resources.option_trouble_focusing
-import psycmp.composeapp.generated.resources.option_conflict_relationships
-import psycmp.composeapp.generated.resources.option_self_discovery
-import psycmp.composeapp.generated.resources.option_other
-import psycmp.composeapp.generated.resources.therapy_couple
-import psycmp.composeapp.generated.resources.therapy_for_individual
-import psycmp.composeapp.generated.resources.therapy_for_title
+import psycmp.composeapp.generated.resources.*
 
 /**
- * Platform-agnostic string helper that provides a unified interface
- * for getting localized strings across all platforms
+ * Platform enum for distinguishing between different platforms
+ */
+enum class Platform {
+    WEB, ANDROID, IOS
+}
+
+/**
+ * Expected function to get the current platform
+ */
+expect fun getPlatform(): Platform
+
+/**
+ * Simplified platform-agnostic string helper
+ * Only distinguishes between WEB (uses WebStringFactory) vs MOBILE (uses Compose resources)
+ * This eliminates the need for platform-specific StringFactory implementations
  */
 object PlatformStringHelper {
     
+    // Intro Screen
     @Composable
     fun getIntroTitle(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getIntroTitle()
+            Platform.WEB -> WebStringFactory.getString(Res.string.intro_title)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.intro_title)
         }
     }
@@ -115,7 +36,7 @@ object PlatformStringHelper {
     @Composable
     fun getIntroSubtitle(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getIntroSubtitle()
+            Platform.WEB -> WebStringFactory.getString(Res.string.intro_subtitle)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.intro_subtitle)
         }
     }
@@ -123,40 +44,15 @@ object PlatformStringHelper {
     @Composable
     fun getGetStartedButton(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getGetStartedButton()
+            Platform.WEB -> WebStringFactory.getString(Res.string.get_started_button)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.get_started_button)
         }
     }
 
-    
-    @Composable
-    fun getRoleSelectionTitle(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getRoleSelectionTitle()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.role_selection_title)
-        }
-    }
-    
-    @Composable
-    fun getTherapistRoleLabel(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapistRoleLabel()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_role_label)
-        }
-    }
-    
-    @Composable
-    fun getClientRoleLabel(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getClientRoleLabel()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_role_label)
-        }
-    }
-    
     @Composable
     fun getLanguageSelection(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getLanguageSelection()
+            Platform.WEB -> WebStringFactory.getString(Res.string.language_selection)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.language_selection)
         }
     }
@@ -164,7 +60,7 @@ object PlatformStringHelper {
     @Composable
     fun getEnglish(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getEnglish()
+            Platform.WEB -> WebStringFactory.getString(Res.string.english)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.english)
         }
     }
@@ -172,16 +68,77 @@ object PlatformStringHelper {
     @Composable
     fun getGerman(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getGerman()
+            Platform.WEB -> WebStringFactory.getString(Res.string.german)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.german)
         }
+    }
+    
+    // Role Selection Screen
+    @Composable
+    fun getRoleSelectionTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.role_selection_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.role_selection_title)
+        }
+    }
+    
+    @Composable
+    fun getTherapistRoleLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapist_role_label)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_role_label)
+        }
+    }
+    
+    @Composable
+    fun getClientRoleLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.client_role_label)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_role_label)
+        }
+    }
+    
+    // Therapy For Screen
+    @Composable
+    fun getTherapyForTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapy_for_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapy_for_title)
+        }
+    }
+    
+    @Composable
+    fun getIndividualTherapyLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.individual_therapy_label)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.individual_therapy_label)
+        }
+    }
+    
+    @Composable
+    fun getCoupleTherapyLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.couple_therapy_label)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.couple_therapy_label)
+        }
+    }
+    
+    // Drawable resources - these remain the same for all platforms
+    @Composable
+    fun getIndividualTherapyIllustration(): org.jetbrains.compose.resources.DrawableResource {
+        return Res.drawable.therapy_for_individual
+    }
+    
+    @Composable
+    fun getCoupleTherapyIllustration(): org.jetbrains.compose.resources.DrawableResource {
+        return Res.drawable.therapy_couple
     }
     
     // Sign-in Screen
     @Composable
     fun getLoginTitle(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getLoginTitle()
+            Platform.WEB -> WebStringFactory.getString(Res.string.login_title)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.login_title)
         }
     }
@@ -189,7 +146,7 @@ object PlatformStringHelper {
     @Composable
     fun getEmailLabel(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getEmailLabel()
+            Platform.WEB -> WebStringFactory.getString(Res.string.email_label)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.email_label)
         }
     }
@@ -197,7 +154,7 @@ object PlatformStringHelper {
     @Composable
     fun getEmailPlaceholder(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getEmailPlaceholder()
+            Platform.WEB -> WebStringFactory.getString(Res.string.email_placeholder)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.email_placeholder)
         }
     }
@@ -205,7 +162,7 @@ object PlatformStringHelper {
     @Composable
     fun getPasswordLabel(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getPasswordLabel()
+            Platform.WEB -> WebStringFactory.getString(Res.string.password_label)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.password_label)
         }
     }
@@ -213,7 +170,7 @@ object PlatformStringHelper {
     @Composable
     fun getPasswordPlaceholder(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getPasswordPlaceholder()
+            Platform.WEB -> WebStringFactory.getString(Res.string.password_placeholder)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.password_placeholder)
         }
     }
@@ -221,7 +178,7 @@ object PlatformStringHelper {
     @Composable
     fun getLoginButton(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getLoginButton()
+            Platform.WEB -> WebStringFactory.getString(Res.string.login_button)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.login_button)
         }
     }
@@ -229,7 +186,7 @@ object PlatformStringHelper {
     @Composable
     fun getNoAccountText(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getNoAccountText()
+            Platform.WEB -> WebStringFactory.getString(Res.string.no_account_text)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.no_account_text)
         }
     }
@@ -237,7 +194,7 @@ object PlatformStringHelper {
     @Composable
     fun getSignupLink(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getSignupLink()
+            Platform.WEB -> WebStringFactory.getString(Res.string.signup_link)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.signup_link)
         }
     }
@@ -245,7 +202,7 @@ object PlatformStringHelper {
     @Composable
     fun getLoginErrorTitle(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getLoginErrorTitle()
+            Platform.WEB -> WebStringFactory.getString(Res.string.login_error_title)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.login_error_title)
         }
     }
@@ -253,7 +210,7 @@ object PlatformStringHelper {
     @Composable
     fun getOkButton(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOkButton()
+            Platform.WEB -> WebStringFactory.getString(Res.string.ok_button)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.ok_button)
         }
     }
@@ -261,7 +218,7 @@ object PlatformStringHelper {
     @Composable
     fun getShowPassword(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getShowPassword()
+            Platform.WEB -> WebStringFactory.getString(Res.string.show_password)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.show_password)
         }
     }
@@ -269,268 +226,100 @@ object PlatformStringHelper {
     @Composable
     fun getHidePassword(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getHidePassword()
+            Platform.WEB -> WebStringFactory.getString(Res.string.hide_password)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.hide_password)
         }
     }
     
+
+
+    // App Information
     @Composable
-    fun getLogoContentDescription(): String {
+    fun getAppName(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getLogoContentDescription()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.logo_content_description)
-        }
-    }
-    
-    // Onboarding Screen - Therapist
-    @Composable
-    fun getTherapistOnboarding1Title(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding1Title()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_1_title)
+            Platform.WEB -> WebStringFactory.getString(Res.string.app_name)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.app_name)
         }
     }
     
     @Composable
-    fun getTherapistOnboarding1Description(): String {
+    fun getAppDescription(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding1Description()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_1_description)
+            Platform.WEB -> WebStringFactory.getString(Res.string.app_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.app_description)
         }
     }
     
-    @Composable
-    fun getTherapistOnboarding2Title(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding2Title()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_2_title)
-        }
-    }
-    
-    @Composable
-    fun getTherapistOnboarding2Description(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding2Description()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_2_description)
-        }
-    }
-    
-    @Composable
-    fun getTherapistOnboarding3Title(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding3Title()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_3_title)
-        }
-    }
-    
-    @Composable
-    fun getTherapistOnboarding3Description(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding3Description()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_3_description)
-        }
-    }
-    
-    // Onboarding Screen - Client
-    @Composable
-    fun getClientOnboarding1Title(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getClientOnboarding1Title()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_1_title)
-        }
-    }
-    
-    @Composable
-    fun getClientOnboarding1Description(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getClientOnboarding1Description()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_1_description)
-        }
-    }
-    
-    @Composable
-    fun getClientOnboarding2Title(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getClientOnboarding2Title()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_2_title)
-        }
-    }
-    
-    @Composable
-    fun getClientOnboarding2Description(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getClientOnboarding2Description()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_2_description)
-        }
-    }
-    
-    @Composable
-    fun getClientOnboarding3Title(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getClientOnboarding3Title()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_3_title)
-        }
-    }
-    
-    @Composable
-    fun getClientOnboarding3Description(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getClientOnboarding3Description()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_3_description)
-        }
-    }
-    
-    // Sign-up Screen
-    @Composable
-    fun getSignupTitle(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getSignupTitle()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.signup_title)
-        }
-    }
-    
-    @Composable
-    fun getNameLabel(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getNameLabel()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.name_label)
-        }
-    }
-    
-    @Composable
-    fun getNamePlaceholder(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getNamePlaceholder()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.name_placeholder)
-        }
-    }
-    
-    @Composable
-    fun getPhoneLabel(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getPhoneLabel()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.phone_label)
-        }
-    }
-    
-    @Composable
-    fun getPhonePlaceholder(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getPhonePlaceholder()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.phone_placeholder)
-        }
-    }
-    
-    @Composable
-    fun getConfirmPasswordLabel(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getConfirmPasswordLabel()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.confirm_password_label)
-        }
-    }
-    
-    @Composable
-    fun getTermsConditionsText(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTermsConditionsText()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.terms_conditions_text)
-        }
-    }
-    
-    @Composable
-    fun getAlreadyHaveAccountText(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getAlreadyHaveAccountText()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.already_have_account_text)
-        }
-    }
-    
-    @Composable
-    fun getSignupErrorTitle(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getSignupErrorTitle()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.signup_error_title)
-        }
-    }
-    
-    @Composable
-    fun getNameContentDescription(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getNameContentDescription()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.name_content_description)
-        }
-    }
-    
-    @Composable
-    fun getEmailContentDescription(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getEmailContentDescription()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.email_content_description)
-        }
-    }
-    
-    @Composable
-    fun getPhoneContentDescription(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getPhoneContentDescription()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.phone_content_description)
-        }
-    }
-    
-    // Questionnaire UI
-    @Composable
-    fun getBackButton(): String {
-        return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getBackButton()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.back_button)
-        }
-    }
-    
+    // Questionnaire Screen
     @Composable
     fun getQuestionnaireTitle(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionnaireTitle()
+            Platform.WEB -> WebStringFactory.getString(Res.string.questionnaire_title)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.questionnaire_title)
         }
     }
     
     @Composable
-    fun getQuestionCounter(current: Int, total: Int): String {
+    fun getQuestionCounter(currentStep: Int, totalSteps: Int): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionCounter(current, total)
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_counter, current, total)
+            Platform.WEB -> "Question $currentStep of $totalSteps"
+            Platform.ANDROID, Platform.IOS -> "Question $currentStep of $totalSteps"
         }
     }
-
+    
+    @Composable
+    fun getBackButton(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.back_button)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.back_button)
+        }
+    }
+    
     @Composable
     fun getSubmitButton(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getSubmitButton()
+            Platform.WEB -> WebStringFactory.getString(Res.string.submit_button)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.submit_button)
         }
     }
-
+    
     @Composable
-    fun getPlaceholderSpecify(): String {
+    fun getNextButton(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getPlaceholderSpecify()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.placeholder_specify)
+            Platform.WEB -> WebStringFactory.getString(Res.string.next_button)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.next_button)
         }
     }
     
     @Composable
-    fun getPlaceholderSelectAge(): String {
+    fun getCompleteButton(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getPlaceholderSelectAge()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.placeholder_select_age)
+            Platform.WEB -> WebStringFactory.getString(Res.string.complete_button)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.complete_button)
         }
     }
     
     @Composable
-    fun getDropdownContentDescription(): String {
+    fun getCompletionTitle(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getDropdownContentDescription()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.dropdown_content_description)
+            Platform.WEB -> WebStringFactory.getString(Res.string.completion_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.completion_title)
+        }
+    }
+    
+    @Composable
+    fun getCompletionMessage(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.completion_message)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.completion_message)
+        }
+    }
+    
+    @Composable
+    fun getGetStartedQuestionnaire(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.get_started_questionnaire)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.get_started_questionnaire)
         }
     }
     
@@ -538,7 +327,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionGender(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionGender()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_gender)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_gender)
         }
     }
@@ -546,7 +335,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionRelationshipStatus(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionRelationshipStatus()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_relationship_status)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_relationship_status)
         }
     }
@@ -554,7 +343,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionMedications(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionMedications()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_medications)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_medications)
         }
     }
@@ -562,7 +351,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionAge(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionAge()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_age)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_age)
         }
     }
@@ -570,7 +359,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionTherapyExperience(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionTherapyExperience()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_therapy_experience)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_therapy_experience)
         }
     }
@@ -578,7 +367,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionChronicPain(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionChronicPain()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_chronic_pain)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_chronic_pain)
         }
     }
@@ -586,7 +375,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionLastTherapyAttempt(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionLastTherapyAttempt()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_last_therapy_attempt)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_last_therapy_attempt)
         }
     }
@@ -594,7 +383,7 @@ object PlatformStringHelper {
     @Composable
     fun getQuestionThinkingFactors(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getQuestionThinkingFactors()
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_thinking_factors)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_thinking_factors)
         }
     }
@@ -603,7 +392,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionFemale(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionFemale()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_female)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_female)
         }
     }
@@ -611,7 +400,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionMale(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionMale()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_male)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_male)
         }
     }
@@ -619,7 +408,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionDiverse(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionDiverse()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_diverse)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_diverse)
         }
     }
@@ -627,7 +416,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionPleaseSpecify(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionPleaseSpecify()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_please_specify)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_please_specify)
         }
     }
@@ -635,7 +424,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionSingle(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionSingle()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_single)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_single)
         }
     }
@@ -643,7 +432,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionInRelationship(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionInRelationship()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_in_relationship)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_in_relationship)
         }
     }
@@ -651,7 +440,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionMarried(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionMarried()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_married)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_married)
         }
     }
@@ -659,7 +448,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionDivorced(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionDivorced()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_divorced)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_divorced)
         }
     }
@@ -667,7 +456,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionWidowed(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionWidowed()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_widowed)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_widowed)
         }
     }
@@ -675,7 +464,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionComplicated(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionComplicated()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_complicated)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_complicated)
         }
     }
@@ -683,7 +472,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionYes(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionYes()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_yes)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_yes)
         }
     }
@@ -691,7 +480,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionNo(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionNo()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_no)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_no)
         }
     }
@@ -699,7 +488,7 @@ object PlatformStringHelper {
     @Composable
     fun getOption24Hours(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOption24Hours()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_24_hours)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_24_hours)
         }
     }
@@ -707,7 +496,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionWeek(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionWeek()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_week)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_week)
         }
     }
@@ -715,7 +504,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionMonth(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionMonth()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_month)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_month)
         }
     }
@@ -723,7 +512,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionNever(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionNever()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_never)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_never)
         }
     }
@@ -731,7 +520,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionFeelingDepressed(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionFeelingDepressed()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_feeling_depressed)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_feeling_depressed)
         }
     }
@@ -739,7 +528,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionAnxiousWorried(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionAnxiousWorried()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_anxious_worried)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_anxious_worried)
         }
     }
@@ -747,7 +536,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionPanicAttacks(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionPanicAttacks()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_panic_attacks)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_panic_attacks)
         }
     }
@@ -755,7 +544,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionTroubleFocusing(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionTroubleFocusing()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_trouble_focusing)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_trouble_focusing)
         }
     }
@@ -763,7 +552,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionConflictRelationships(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionConflictRelationships()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_conflict_relationships)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_conflict_relationships)
         }
     }
@@ -771,7 +560,7 @@ object PlatformStringHelper {
     @Composable
     fun getOptionSelfDiscovery(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionSelfDiscovery()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_self_discovery)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_self_discovery)
         }
     }
@@ -779,71 +568,186 @@ object PlatformStringHelper {
     @Composable
     fun getOptionOther(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getOptionOther()
+            Platform.WEB -> WebStringFactory.getString(Res.string.option_other)
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_other)
         }
     }
     
-    // Therapy For Screen
     @Composable
-    fun getTherapyForTitle(): String {
+    fun getPlaceholderSpecify(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getTherapyForTitle()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapy_for_title)
+            Platform.WEB -> "Please specify..."
+            Platform.ANDROID, Platform.IOS -> "Please specify..."
         }
     }
     
     @Composable
-    fun getIndividualTherapyLabel(): String {
+    fun getPlaceholderSelectAge(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getIndividualTherapyLabel()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.individual_therapy_label)
+            Platform.WEB -> "Select your age"
+            Platform.ANDROID, Platform.IOS -> "Select your age"
+        }
+    }
+    
+
+    
+    @Composable
+    fun getClientOnboarding1Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Welcome to Your Mental Health Journey"
+            Platform.ANDROID, Platform.IOS -> "Welcome to Your Mental Health Journey"
         }
     }
     
     @Composable
-    fun getIndividualTherapyDescription(): String {
+    fun getClientOnboarding1Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getIndividualTherapyDescription()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.individual_therapy_description)
+            Platform.WEB -> "Take the first step towards better mental health with personalized therapy sessions."
+            Platform.ANDROID, Platform.IOS -> "Take the first step towards better mental health with personalized therapy sessions."
         }
     }
     
     @Composable
-    fun getCoupleTherapyLabel(): String {
+    fun getClientOnboarding2Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getCoupleTherapyLabel()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.couple_therapy_label)
+            Platform.WEB -> "Find Your Perfect Therapist"
+            Platform.ANDROID, Platform.IOS -> "Find Your Perfect Therapist"
         }
     }
     
     @Composable
-    fun getCoupleTherapyDescription(): String {
+    fun getClientOnboarding2Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> PlatformStringFactory.getCoupleTherapyDescription()
-            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.couple_therapy_description)
+            Platform.WEB -> "Answer a few questions to help us match you with the right therapist for your needs."
+            Platform.ANDROID, Platform.IOS -> "Answer a few questions to help us match you with the right therapist for your needs."
         }
     }
     
     @Composable
-    fun getIndividualTherapyIllustration(): DrawableResource {
+    fun getClientOnboarding3Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> Res.drawable.therapy_for_individual
-            Platform.ANDROID, Platform.IOS -> Res.drawable.therapy_for_individual
+            Platform.WEB -> "Start Your Healing Process"
+            Platform.ANDROID, Platform.IOS -> "Start Your Healing Process"
         }
     }
     
     @Composable
-    fun getCoupleTherapyIllustration(): DrawableResource {
+    fun getClientOnboarding3Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> Res.drawable.therapy_couple
-            Platform.ANDROID, Platform.IOS -> Res.drawable.therapy_couple
+            Platform.WEB -> "Book sessions, track progress, and begin your journey to better mental health."
+            Platform.ANDROID, Platform.IOS -> "Book sessions, track progress, and begin your journey to better mental health."
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding1Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Welcome to Your Practice"
+            Platform.ANDROID, Platform.IOS -> "Welcome to Your Practice"
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding1Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Join our platform to connect with clients and grow your therapy practice."
+            Platform.ANDROID, Platform.IOS -> "Join our platform to connect with clients and grow your therapy practice."
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding2Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Set Up Your Profile"
+            Platform.ANDROID, Platform.IOS -> "Set Up Your Profile"
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding2Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Complete your professional profile to help clients find the right therapist."
+            Platform.ANDROID, Platform.IOS -> "Complete your professional profile to help clients find the right therapist."
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding3Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Start Helping Clients"
+            Platform.ANDROID, Platform.IOS -> "Start Helping Clients"
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding3Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Manage appointments, conduct sessions, and make a difference in people's lives."
+            Platform.ANDROID, Platform.IOS -> "Manage appointments, conduct sessions, and make a difference in people's lives."
+        }
+    }
+    
+    @Composable
+    fun getPhonePlaceholder(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Enter your phone number"
+            Platform.ANDROID, Platform.IOS -> "Enter your phone number"
+        }
+    }
+    
+    @Composable
+    fun getConfirmPasswordLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Confirm Password"
+            Platform.ANDROID, Platform.IOS -> "Confirm Password"
+        }
+    }
+    
+    @Composable
+    fun getTermsConditionsText(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "By signing up, you agree to our Terms and Conditions"
+            Platform.ANDROID, Platform.IOS -> "By signing up, you agree to our Terms and Conditions"
+        }
+    }
+    
+    @Composable
+    fun getSignupTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Create Account"
+            Platform.ANDROID, Platform.IOS -> "Create Account"
+        }
+    }
+    
+    @Composable
+    fun getAlreadyHaveAccountText(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Already have an account? Sign in"
+            Platform.ANDROID, Platform.IOS -> "Already have an account? Sign in"
+        }
+    }
+    
+    @Composable
+    fun getSignupErrorTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Signup Error"
+            Platform.ANDROID, Platform.IOS -> "Signup Error"
+        }
+    }
+    
+    @Composable
+    fun getNameLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Name"
+            Platform.ANDROID, Platform.IOS -> "Name"
+        }
+    }
+    
+    @Composable
+    fun getNamePlaceholder(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> "Enter your full name"
+            Platform.ANDROID, Platform.IOS -> "Enter your full name"
         }
     }
 }
-
-enum class Platform {
-    WEB, ANDROID, IOS
-}
-
-expect fun getPlatform(): Platform

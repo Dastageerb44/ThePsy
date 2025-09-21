@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
@@ -51,6 +52,7 @@ import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.logo
+import psycmp.composeapp.generated.resources.logo_content_description
 
 @Composable
 fun LoginScreen(
@@ -77,7 +79,7 @@ fun LoginScreen(
         // Logo
         Image(
             painter = painterResource(Res.drawable.logo),
-            contentDescription = PlatformStringHelper.getLogoContentDescription(),
+            contentDescription = stringResource(Res.string.logo_content_description),
             modifier =
                 Modifier
                     .size(168.dp, height = 77.dp)

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.data.models.*
 import org.psy.psy.ui.theme.BackgroundColor
 import org.psy.psy.ui.theme.PrimaryColor
@@ -46,6 +47,7 @@ import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Bold
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
+import psycmp.composeapp.generated.resources.back_button
 import psycmp.composeapp.generated.resources.logo
 
 @Composable
@@ -194,7 +196,7 @@ private fun QuestionnaireHeader(
             IconButton(onClick = onBack) {
                 Icon(
                     imageVector = Icons.Default.ArrowBackIosNew,
-                    contentDescription = PlatformStringHelper.getBackButton(),
+                    contentDescription = stringResource(Res.string.back_button),
                     tint = SecondaryColor
                 )
             }

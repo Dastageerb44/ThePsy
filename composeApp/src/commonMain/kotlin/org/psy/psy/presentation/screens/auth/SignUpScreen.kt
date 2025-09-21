@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
@@ -59,6 +60,10 @@ import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.logo
+import psycmp.composeapp.generated.resources.name_content_description
+import psycmp.composeapp.generated.resources.email_content_description
+import psycmp.composeapp.generated.resources.phone_content_description
+import psycmp.composeapp.generated.resources.phone_label
 
 @Composable
 fun SignUpScreen(
@@ -126,7 +131,7 @@ fun SignUpScreen(
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Person,
-                    contentDescription = PlatformStringHelper.getNameContentDescription(),
+                    contentDescription = stringResource(Res.string.name_content_description),
                     tint = Color(0xFF6B7280),
                 )
             },
@@ -167,7 +172,7 @@ fun SignUpScreen(
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Email,
-                    contentDescription = PlatformStringHelper.getEmailContentDescription(),
+                    contentDescription = stringResource(Res.string.email_content_description),
                     tint = Color(0xFF6B7280),
                 )
             },
@@ -186,7 +191,7 @@ fun SignUpScreen(
 
         // Phone Number Field
         Text(
-            text = PlatformStringHelper.getPhoneLabel(),
+            text = stringResource(Res.string.phone_label),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF374151),
@@ -209,7 +214,7 @@ fun SignUpScreen(
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Phone,
-                    contentDescription = PlatformStringHelper.getPhoneContentDescription(),
+                    contentDescription = stringResource(Res.string.phone_content_description),
                     tint = Color(0xFF6B7280),
                 )
             },

@@ -14,11 +14,9 @@
     <string name="client_role_label">Patient</string>
     
     <!-- Therapy For Screen -->
-    <string name="therapy_for_title">Who is the Therapy For?</string>
-    <string name="individual_therapy_label">Individual</string>
-    <string name="individual_therapy_description">For myself &amp; other</string>
-    <string name="couple_therapy_label">Couple</string>
-    <string name="couple_therapy_description">For me and my partner</string>
+    <string name="therapy_for_title">Therapy for</string>
+    <string name="individual_therapy_label">Individual Therapy</string>
+    <string name="couple_therapy_label">Couple Therapy</string>
     
     <!-- Content Descriptions -->
     <string name="logo_description">Logo</string>
@@ -27,13 +25,7 @@
     <string name="app_logo_description">App logo</string>
     <string name="therapist_illustration">Therapist illustration</string>
     <string name="client_illustration">Patient illustration</string>
-    <string name="individual_therapy_illustration">Individual therapy illustration</string>
-    <string name="couple_therapy_illustration">Couple therapy illustration</string>
-    
-    <!-- Navigation and Actions -->
-    <string name="navigate_to_therapist_flow">Navigate to therapist flow</string>
-    <string name="navigate_to_client_flow">Navigate to client flow</string>
-    
+
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>
     <string name="app_description">Mental Health Appointment Booking</string>

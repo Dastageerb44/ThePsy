@@ -14,11 +14,9 @@
     <string name="client_role_label">Patient</string>
     
     <!-- Therapy For Screen -->
-    <string name="therapy_for_title">Für wen ist die Therapie?</string>
+    <string name="therapy_for_title">Therapie für</string>
     <string name="individual_therapy_label">Einzeltherapie</string>
-    <string name="individual_therapy_description">Für mich &amp; andere</string>
     <string name="couple_therapy_label">Paartherapie</string>
-    <string name="couple_therapy_description">Für mich und meinen Partner</string>
     
     <!-- Content Descriptions -->
     <string name="logo_description">Logo</string>
@@ -27,13 +25,8 @@
     <string name="app_logo_description">App-Logo</string>
     <string name="therapist_illustration">Therapeuten-Illustration</string>
     <string name="client_illustration">Patienten-Illustration</string>
-    <string name="individual_therapy_illustration">Einzeltherapie-Illustration</string>
-    <string name="couple_therapy_illustration">Paartherapie-Illustration</string>
     
-    <!-- Navigation and Actions -->
-    <string name="navigate_to_therapist_flow">Zum Therapeuten-Ablauf navigieren</string>
-    <string name="navigate_to_client_flow">Zum Patienten-Ablauf navigieren</string>
-    
+
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>
     <string name="app_description">Terminbuchung für psychische Gesundheit</string>

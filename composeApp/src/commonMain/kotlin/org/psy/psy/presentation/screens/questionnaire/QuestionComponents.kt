@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
+import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.data.models.QuestionOption
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
@@ -28,6 +29,7 @@ import androidx.compose.runtime.Composable
 import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
+import psycmp.composeapp.generated.resources.dropdown_content_description
 
 @Composable
 fun getLocalizedOptionText(option: QuestionOption): String {
@@ -416,7 +418,7 @@ fun DropdownQuestion(
                 
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = PlatformStringHelper.getDropdownContentDescription(),
+                    contentDescription = stringResource(Res.string.dropdown_content_description),
                     tint = SecondaryColor
                 )
             }
