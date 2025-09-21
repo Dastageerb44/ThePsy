@@ -39,7 +39,6 @@ data class RegisterUserData(
     val name: String,
     val email: String,
     val password: String,
-    val confirmPassword: String,
     val phoneNumber: String?,
     val role: UserRole
 )

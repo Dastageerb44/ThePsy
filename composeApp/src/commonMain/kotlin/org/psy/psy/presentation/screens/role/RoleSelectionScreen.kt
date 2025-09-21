@@ -36,6 +36,8 @@ import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
+import org.psy.psy.utils.PlatformStringHelper
+import org.psy.psy.presentation.components.LanguageDropdown
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
@@ -44,6 +46,9 @@ import psycmp.composeapp.generated.resources.femal_illustration
 import psycmp.composeapp.generated.resources.logo
 import psycmp.composeapp.generated.resources.male_illustration
 import psycmp.composeapp.generated.resources.top_image
+import psycmp.composeapp.generated.resources.role_selection_title
+import psycmp.composeapp.generated.resources.therapist_role_label
+import psycmp.composeapp.generated.resources.client_role_label
 import org.psy.psy.data.models.UserRole
 
 @Composable
@@ -57,6 +62,15 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
                 .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // Language dropdown at the top
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 16.dp),
+            horizontalArrangement = Arrangement.End
+        ) {
+            LanguageDropdown()
+        }
         Box(modifier = Modifier) {
             Image(
                 contentScale = ContentScale.FillBounds,
@@ -77,7 +91,7 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
         }
 
         Text(
-            text = "Choose Your Role",
+            text = PlatformStringHelper.getRoleSelectionTitle(),
             fontSize = 24.sp,
             fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
             fontWeight = FontWeight.Normal,
@@ -91,12 +105,12 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             RoleSelectionCard(
-                roleText = "Therapist",
+                roleText = PlatformStringHelper.getTherapistRoleLabel(),
                 illustrationRes = Res.drawable.femal_illustration,
                 onClick = { onSelectRole(UserRole.THERAPIST) },
             )
             RoleSelectionCard(
-                roleText = "Patient",
+                roleText = PlatformStringHelper.getClientRoleLabel(),
                 illustrationRes = Res.drawable.male_illustration,
                 onClick = { onSelectRole(UserRole.PATIENT) },
             )

@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Intro Screen -->
+    <string name="intro_title">Your Psyche Companion</string>
+    <string name="intro_subtitle">Discover a safe space to talk, heal, and grow.</string>
+    <string name="get_started_button">Get Started</string>
+    <string name="language_selection">Language</string>
+    <string name="english">English</string>
+    <string name="german">Deutsch</string>
+    
     <!-- Role Selection Screen -->
     <string name="role_selection_title">Choose Your Role</string>
     <string name="therapist_role_label">Therapist</string>
-    <string name="client_role_label">Client</string>
+    <string name="client_role_label">Patient</string>
     
     <!-- Content Descriptions -->
+    <string name="logo_description">Logo</string>
+    <string name="intro_illustration_description">Intro Illustration</string>
     <string name="choose_screen_top_illustration">Choose screen top illustration</string>
+    <string name="app_logo_description">App logo</string>
     <string name="therapist_illustration">Therapist illustration</string>
-    <string name="client_illustration">Client illustration</string>
+    <string name="client_illustration">Patient illustration</string>
     
     <!-- Navigation and Actions -->
     <string name="navigate_to_therapist_flow">Navigate to therapist flow</string>
@@ -17,4 +28,102 @@
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>
     <string name="app_description">Mental Health Appointment Booking</string>
+    
+    <!-- Sign-in Screen -->
+    <string name="login_title">Log in</string>
+    <string name="email_label">Email</string>
+    <string name="email_placeholder">example@gmail.com</string>
+    <string name="password_label">Password</string>
+    <string name="password_placeholder">••••••••••</string>
+    <string name="login_button">Log in</string>
+    <string name="no_account_text">Don\'t have an account? </string>
+    <string name="signup_link">Sign up</string>
+    <string name="login_error_title">Login Error</string>
+    <string name="ok_button">OK</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="logo_content_description">ThePsy Logo</string>
+    
+    <!-- Onboarding Screen - Therapist -->
+    <string name="therapist_onboarding_1_title">Stay Connected, Your Way</string>
+    <string name="therapist_onboarding_1_description">Chat, voice, or video — choose how you communicate with clients. Seamless, secure, and flexible support at your fingertips.</string>
+    <string name="therapist_onboarding_2_title">Set your schedule with Ease</string>
+    <string name="therapist_onboarding_2_description">Update your availability effortlessly using our smart calendar. Manage your time the way it works best for you.</string>
+    <string name="therapist_onboarding_3_title">Never Miss What Matters</string>
+    <string name="therapist_onboarding_3_description">Get gentle reminders for upcoming sessions, reschedules, and important updates — all in real time.</string>
+    
+    <!-- Onboarding Screen - Client -->
+    <string name="client_onboarding_1_title">Our Vision</string>
+    <string name="client_onboarding_1_description">Our vision is to make therapy accessible to as many people as possible during challenging times.</string>
+    <string name="client_onboarding_2_title">Your Psyche Companion</string>
+    <string name="client_onboarding_2_description">Discover a safe space to talk, heal, and grow. We\'re here to support your journey—one step at a time.</string>
+    <string name="client_onboarding_3_title">Support for your mental health, right at your fingertips</string>
+    <string name="client_onboarding_3_description">Choose between video, phone, or chat sessions\nResponse from a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients</string>
+    
+    <!-- Sign-up Screen -->
+    <string name="signup_title">Sign Up</string>
+    <string name="name_label">Name</string>
+    <string name="name_placeholder">e.g. John Smith</string>
+    <string name="phone_label">Phone number</string>
+    <string name="phone_placeholder">+49</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="terms_conditions_text">Agree to terms &amp; conditions</string>
+    <string name="already_have_account_text">Already have an account? </string>
+    <string name="signup_error_title">Sign Up Error</string>
+    
+    <!-- Content Descriptions -->
+    <string name="name_content_description">Name</string>
+    <string name="email_content_description">Email</string>
+    <string name="phone_content_description">Phone</string>
+    
+    <!-- Questionnaire Screen -->
+    <string name="questionnaire_title">Let us find the right therapist for you</string>
+    <string name="question_counter">Question %1$d of %2$d</string>
+    <string name="back_button">Back</string>
+    <string name="submit_button">Submit</string>
+    <string name="next_button">Next</string>
+    <string name="complete_button">Complete</string>
+    <string name="completion_title">Thank you!</string>
+    <string name="completion_message">Your responses have been recorded. We\'ll use this information to match you with the right therapist.</string>
+    <string name="get_started_questionnaire">Get Started</string>
+    
+    <!-- Questionnaire Questions -->
+    <string name="question_gender">Which gender do you identify with?</string>
+    <string name="question_relationship_status">What is your relationship status?</string>
+    <string name="question_medications">Do you take any medications?</string>
+    <string name="question_age">How old are you?</string>
+    <string name="question_therapy_experience">Have you ever taken therapy before?</string>
+    <string name="question_chronic_pain">Do you experience chronic pain?</string>
+    <string name="question_last_therapy_attempt">When was the last time you attempted to harm yourself?</string>
+    <string name="question_thinking_factors">What prompted you to think about therapy?</string>
+    
+    <!-- Questionnaire Options -->
+    <string name="option_female">Female</string>
+    <string name="option_male">Male</string>
+    <string name="option_diverse">Diverse</string>
+    <string name="option_please_specify">Please Specify</string>
+    <string name="option_single">Single</string>
+    <string name="option_in_relationship">In a relationship</string>
+    <string name="option_married">Married</string>
+    <string name="option_divorced">Divorced</string>
+    <string name="option_widowed">Widowed</string>
+    <string name="option_complicated">It\'s Complicated</string>
+    <string name="option_yes">Yes</string>
+    <string name="option_no">No</string>
+    <string name="option_24_hours">Less than 24 hours</string>
+    <string name="option_week">A week ago</string>
+    <string name="option_month">One month ago</string>
+    <string name="option_never">Never</string>
+    <string name="option_feeling_depressed">I have been feeling depressed for long</string>
+    <string name="option_anxious_worried">I feel very anxious and worried</string>
+    <string name="option_panic_attacks">I feel facing panic attacks</string>
+    <string name="option_trouble_focusing">I\'m having trouble focusing and making decisions</string>
+    <string name="option_conflict_relationships">Conflict with partner/spouse</string>
+    <string name="option_self_discovery">Self discovery or self improvement</string>
+    <string name="option_other">Other</string>
+    
+    <!-- Questionnaire Placeholders -->
+    <string name="placeholder_specify">Please specify...</string>
+    <string name="placeholder_select_age">Select your age</string>
+    <string name="dropdown_content_description">Dropdown</string>
 </resources>

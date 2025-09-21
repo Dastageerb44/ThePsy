@@ -5,8 +5,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,12 +29,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+import org.psy.psy.presentation.components.LanguageDropdown
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
+import org.psy.psy.utils.PlatformStringHelper
+import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.ShipporiMincho_Regular
 import psycmp.composeapp.generated.resources.intro_illustration
 import psycmp.composeapp.generated.resources.logo
+import psycmp.composeapp.generated.resources.intro_title
+import psycmp.composeapp.generated.resources.intro_subtitle
+import psycmp.composeapp.generated.resources.get_started_button
 
 @Composable
 fun IntroScreen(onGetStartedClick: () -> Unit) {
@@ -45,6 +53,13 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(30.dp, Alignment.CenterVertically),
     ) {
+        // Language Dropdown at the top
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            LanguageDropdown()
+        }
         // Oval Container
         Box(
             modifier = Modifier.size(width = 300.dp, height = 520.dp),
@@ -103,16 +118,16 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
                                         .padding(bottom = 25.dp),
                             )
                             Text(
-                                text = "Your Psyche Companion",
+                                text = PlatformStringHelper.getIntroTitle(),
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = Color(0xFF374151),
-                                fontFamily = FontFamily(Font(Res.font.ShipporiMincho_Regular)),
+                                fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.padding(bottom = 8.dp),
                             )
                             Text(
-                                text = "Discover a safe space to talk, heal, and grow.",
+                                text = PlatformStringHelper.getIntroSubtitle(),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = Color(0xFF6B7280),
@@ -128,7 +143,7 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
 
         // Get Started Button
         RoundCornerButton(
-            text = "Get Started",
+            text = PlatformStringHelper.getGetStartedButton(),
             onClick = onGetStartedClick,
             width = 145,
             backgroundColor = PrimaryColor,

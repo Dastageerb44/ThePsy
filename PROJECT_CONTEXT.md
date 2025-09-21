@@ -71,6 +71,70 @@ Data Layer
 - **Pluralization**: Use proper plural forms for different languages
 - **Context**: Provide context comments for translators when needed
 
+#### Localization Architecture
+
+##### Platform-Specific Implementation
+The application uses a multi-layered localization system that works across Android, iOS, and Web platforms:
+
+**1. PlatformStringHelper (Common Interface)**
+- Located: `commonMain/kotlin/org/psy/psy/utils/PlatformStringHelper.kt`
+- Provides unified `@Composable` functions for all platforms
+- Example: `PlatformStringHelper.getIntroTitle()` returns localized intro title
+- Routes to appropriate platform implementation based on `getPlatform()`
+
+**2. Platform-Specific Implementations**
+
+**Android & iOS:**
+- Uses Compose Multiplatform resources via `stringResource(Res.string.key)`
+- String resources stored in `commonMain/composeResources/values/strings.xml`
+- German translations in `commonMain/composeResources/values-de/strings.xml`
+- Automatic locale detection and resource switching
+
+**Web (WASM):**
+- Uses `PlatformStringFactory.wasmJs.kt` with hardcoded string maps
+- English and German strings stored in separate maps
+- Language switching via `LanguageManager.currentLanguage`
+- Manual string lookup based on current locale
+
+**3. Locale Management**
+
+**LocaleManager Implementation:**
+- `LocalAppLocale` object provides current locale across platforms
+- `AppEnvironment` composable wraps app content with locale context
+- `customAppLocale` global variable tracks current language
+
+**Web-Specific Locale Handling:**
+- `configureWebResources` called immediately (not in LaunchedEffect)
+- Resource path mapping: `Res/values` → `Res/values-{locale}`
+- Synchronous locale updates prevent missing text on initial load
+
+**4. String Resource Structure**
+```
+composeResources/
+├── values/strings.xml (English - default)
+├── values-de/strings.xml (German)
+└── [future language folders]
+```
+
+**5. Usage Pattern**
+```kotlin
+// In Composable functions
+Text(text = PlatformStringHelper.getIntroTitle())
+
+// Available localized strings:
+- getIntroTitle() / getIntroSubtitle()
+- getRoleSelectionTitle()
+- getTherapistRoleLabel() / getClientRoleLabel()
+- getGetStartedButton()
+- getLanguageSelection() / getEnglish() / getGerman()
+```
+
+**6. Language Switching**
+- `LanguageDropdown` component in intro screen
+- `LanguageManager.setLanguage()` updates current language
+- Automatic UI refresh via `collectAsState()` and `key(customAppLocale)`
+- Immediate resource reconfiguration on web platform
+
 #### File Organization
 - One class per file
 - Meaningful package names

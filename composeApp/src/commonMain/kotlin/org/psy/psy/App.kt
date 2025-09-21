@@ -4,11 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import org.koin.compose.koinInject
 import org.psy.psy.presentation.screens.auth.LoginScreen
 import org.psy.psy.presentation.screens.auth.SignUpScreen
@@ -23,228 +21,208 @@ import org.psy.psy.presentation.screens.dashboard.ClientDashboard
 import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
+import org.psy.psy.session.UserSession
+import org.psy.psy.navigation.NavigationScreen
+
+import org.psy.psy.utils.AppEnvironment
 
 @Composable
 fun App() {
-    PsyCMpTheme {
-        val navController = rememberNavController()
-        val authViewModel: AuthViewModel = koinInject()
-        val uiState by authViewModel.uiState.collectAsState()
-        val currentUser by authViewModel.currentUser.collectAsState()
+    AppEnvironment {
+        PsyCMpTheme {
+            val navController = rememberNavController()
+            val authViewModel: AuthViewModel = koinInject()
+            val uiState by authViewModel.uiState.collectAsState()
+            val currentUser by authViewModel.currentUser.collectAsState()
 
-        LaunchedEffect(uiState.isSignInSuccess, currentUser) {
-            if (uiState.isSignInSuccess && currentUser != null) {
-                when (currentUser!!.role) {
-                    UserRole.THERAPIST -> navController.navigate("therapist_dashboard") {
-                        popUpTo("intro") { inclusive = true }
-                    }
+            LaunchedEffect(uiState.isSignInSuccess, currentUser) {
+                if (uiState.isSignInSuccess && currentUser != null) {
+                    when (currentUser!!.role) {
+                        UserRole.THERAPIST -> navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                            popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                        }
 
-                    UserRole.PATIENT -> navController.navigate("onboarding_questionnaire") {
-                        popUpTo("intro") { inclusive = true }
-                    }
+                        UserRole.PATIENT -> {
+                            UserSession.userRole.value = UserRole.PATIENT
+                            navController.navigate(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
+                        }
 
-                    UserRole.ADMIN -> navController.navigate("admin_dashboard") {
-                        popUpTo("intro") { inclusive = true }
+                        UserRole.ADMIN -> {
+                            UserSession.userRole.value = UserRole.ADMIN
+                            navController.navigate(NavigationScreen.ADMIN_DASHBOARD.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
+                        }
                     }
+                    authViewModel.clearSuccessStates()
                 }
-                authViewModel.clearSuccessStates()
-            }
-        }
-
-        NavHost(navController = navController, startDestination = "intro") {
-            composable("intro") {
-                IntroScreen(
-                    onGetStartedClick = {
-                        navController.navigate("roleSelection") {
-                            launchSingleTop = true
-                        }
-                    },
-                )
             }
 
-            composable("roleSelection") {
-                RoleSelectionScreen(
-                    onSelectRole = { role ->
-                        android.util.Log.d("1234", "App:role "+role)
-                        navController.navigate("onboarding/${role.name}") {
-                            launchSingleTop = true
-                        }
-                    },
-                )
-            }
-
-            composable(
-                route = "login/{role}",
-                arguments = listOf(
-                    navArgument("role") { type = NavType.StringType }
-                )
-            ) { backStackEntry ->
-                val roleString = backStackEntry.destination.route?.let { route ->
-                    route.substringAfterLast("/")
-                } ?: UserRole.PATIENT.name
-                val userRole = try {
-                    UserRole.valueOf(roleString)
-                } catch (e: IllegalArgumentException) {
-                    UserRole.PATIENT
+            NavHost(
+                navController = navController,
+                startDestination = NavigationScreen.INTRO.route
+            ) {
+                composable(NavigationScreen.INTRO.route) {
+                    IntroScreen(
+                        onGetStartedClick = {
+                            navController.navigate(NavigationScreen.ROLE_SELECTION.route) {
+                                launchSingleTop = true
+                            }
+                        },
+                    )
                 }
 
-                LoginScreen(
-                    userRole = userRole,
-                    authViewModel = authViewModel,
-                    onLoginClick = { email, password ->
-                        authViewModel.signIn(email, password)
-                    },
-                    onSignUpClick = {
-                        navController.navigate("signup/${userRole.name}") {
-                            launchSingleTop = true
-                        }
-                    },
-                    onSocialLoginClick = { provider ->
-                        println("Social login clicked: $provider")
-                    },
-                )
-            }
-
-            composable(
-                route = "signup/{role}",
-                arguments = listOf(
-                    navArgument("role") { type = NavType.StringType }
-                )
-            ) { backStackEntry ->
-                val roleString = backStackEntry.destination.route?.let { route ->
-                    route.substringAfterLast("/")
-                } ?: UserRole.PATIENT.name
-                val userRole = try {
-                    UserRole.valueOf(roleString)
-                } catch (e: IllegalArgumentException) {
-                    UserRole.PATIENT
+                composable(NavigationScreen.ROLE_SELECTION.route) {
+                    RoleSelectionScreen(
+                        onSelectRole = { role ->
+                            UserSession.userRole.value = role
+                            navController.navigate(NavigationScreen.ONBOARDING.route) {
+                                launchSingleTop = true
+                            }
+                        },
+                    )
                 }
 
-                // Handle email verification navigation
-                LaunchedEffect(uiState.showEmailVerificationMessage, currentUser) {
-                    if (uiState.showEmailVerificationMessage && currentUser != null) {
-                        navController.navigate("email_verification/${currentUser!!.email}/${userRole.name}") {
-                            launchSingleTop = true
-                        }
-                    }
+                composable(
+                    route = NavigationScreen.LOGIN.route,
+                ) { backStackEntry ->
+
+
+                    LoginScreen(
+                        uiState = uiState,
+                        onLoginClick = { email, password ->
+                            authViewModel.signIn(email, password)
+                        },
+                        onSignUpClick = {
+                            navController.navigate(NavigationScreen.SIGNUP.route) {
+                                launchSingleTop = true
+                            }
+                        },
+                        onClearError = {
+                            authViewModel.clearError()
+                        },
+                    )
                 }
 
-                SignUpScreen(
-                    userRole = userRole,
-                    authViewModel = authViewModel,
-                    onSignUpClick = { name, email, phone, password, confirmPassword ->
-                        authViewModel.signUp(
-                            name = name,
-                            email = email,
-                            phoneNumber = phone.takeIf { it.isNotBlank() },
-                            password = password,
-                            confirmPassword = confirmPassword,
-                            role = userRole
-                        )
-                    },
-                    onLoginClick = {
-                        navController.navigate("login/${userRole.name}") {
-                            launchSingleTop = true
-                        }
-                    },
-                )
-            }
+                composable(
+                    route = NavigationScreen.SIGNUP.route,
+                ) { backStackEntry ->
 
-            composable(
-                route = "email_verification/{email}/{role}",
-                arguments = listOf(
-                    navArgument("email") { type = NavType.StringType },
-                    navArgument("role") { type = NavType.StringType }
-                )
-            ) { backStackEntry ->
-                val routeParts = backStackEntry.destination.route?.split("/") ?: emptyList()
-                val email = if (routeParts.size >= 3) routeParts[2] else ""
-                val roleString = if (routeParts.size >= 4) routeParts[3] else UserRole.PATIENT.name
-                val userRole = try {
-                    UserRole.valueOf(roleString)
-                } catch (e: IllegalArgumentException) {
-                    UserRole.PATIENT
+                    LaunchedEffect(
+                        uiState.showEmailVerificationMessage,
+                        UserSession.userEmail.value
+                    ) {
+                        if (uiState.showEmailVerificationMessage && UserSession.userEmail.value.isNotEmpty()) {
+                            navController.navigate(NavigationScreen.EMAIL_VERIFICATION)
+                            {
+                                launchSingleTop = true
+                            }
+                        }
+                    }
+
+                    SignUpScreen(
+                        uiState = uiState,
+                        onSignUpClick = { name, email, phone, password ->
+                            UserSession.userEmail.value = email
+                            authViewModel.signUp(
+                                name = name,
+                                email = email,
+                                phoneNumber = phone.takeIf { it.isNotBlank() },
+                                password = password,
+                                role = UserSession.userRole.value
+                            )
+                        },
+                        clearError = authViewModel::clearError,
+                        onLoginClick = {
+                            navController.navigate(NavigationScreen.LOGIN.route) {
+                                launchSingleTop = true
+                            }
+                        },
+                    )
                 }
 
-                EmailVerificationScreen(
-                    userEmail = email,
-                    onOkClick = {
-                        authViewModel.dismissEmailVerificationMessage()
-                        navController.navigate("login/${userRole.name}") {
-                            popUpTo("signup/${userRole.name}") { inclusive = true }
-                        }
-                    }
-                )
-            }
+                composable(
+                    route = NavigationScreen.EMAIL_VERIFICATION.route,
+                ) { backStackEntry ->
 
-            // Onboarding Questionnaire for clients
-            composable("onboarding_questionnaire") {
-
-                OnboardingQuestionnaireScreen(
-                    onComplete = { answers ->
-                        navController.navigate("client_dashboard") {
-                            popUpTo("onboarding_questionnaire") { inclusive = true }
+                    EmailVerificationScreen(
+                        userEmail = UserSession.userEmail.value ?: "",
+                        onOkClick = {
+                            authViewModel.dismissEmailVerificationMessage()
+                            navController.navigate(NavigationScreen.LOGIN.route)
+                            {
+                                popUpTo(
+                                    NavigationScreen.SIGNUP
+                                ) { inclusive = true }
+                            }
                         }
-                    },
-                    onBack = {
-                        navController.navigate("login") {
-                            popUpTo("onboarding_questionnaire") { inclusive = true }
-                        }
-                    }
-                )
-            }
-
-            // Dashboard screens (empty templates for now)
-            composable("therapist_dashboard") {
-                TherapistDashboard(
-                    authViewModel = authViewModel,
-                    onNavigateToLogin = {
-                        navController.navigate("role_selection") {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
-                )
-            }
-
-            composable("client_dashboard") {
-                ClientDashboard(
-                    authViewModel = authViewModel,
-                    onNavigateToLogin = {
-                        navController.navigate("role_selection") {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
-                )
-            }
-
-            composable("admin_dashboard") {
-                AdminDashboard(
-                    authViewModel = authViewModel,
-                    onNavigateToLogin = {
-                        navController.navigate("role_selection") {
-                            popUpTo(0) { inclusive = true }
-                        }
-                    }
-                )
-            }
-            composable(
-                "onboarding/{role}", arguments = listOf(
-                navArgument("role") { type = NavType.StringType }
-            )) { backStackEntry ->
-
-                val roleString = backStackEntry.arguments?.getString("role") ?: UserRole.PATIENT.name
-                val userRole = try {
-                    UserRole.valueOf(roleString)
-                } catch (e: IllegalArgumentException) {
-                    UserRole.PATIENT
+                    )
                 }
-                android.util.Log.d("1234", "App: role argument = $roleString")
-                android.util.Log.d("1234", "App: userRole = $userRole")
-                OnboardingScreen(
-                    userRole = userRole,
-                    onSkip = { navController.navigate("login/${userRole.name}") },
-                    onFinish = { navController.navigate("login/${userRole.name}") }
-                )
+
+                composable(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
+
+                    OnboardingQuestionnaireScreen(
+                        onComplete = { answers ->
+                            navController.navigate(NavigationScreen.CLIENT_DASHBOARD.route) {
+                                popUpTo(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
+                                    inclusive = true
+                                }
+                            }
+                        },
+                        onBack = {
+                            navController.navigate(NavigationScreen.LOGIN.route) {
+                                popUpTo(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
+                                    inclusive = true
+                                }
+                            }
+                        }
+                    )
+                }
+
+                composable(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                    TherapistDashboard(
+                        authViewModel = authViewModel,
+                        onNavigateToLogin = {
+                            navController.navigate(NavigationScreen.ROLE_SELECTION.route) {
+                                popUpTo(0) { inclusive = true }
+                            }
+                        }
+                    )
+                }
+
+                composable(NavigationScreen.CLIENT_DASHBOARD.route) {
+                    ClientDashboard(
+                        authViewModel = authViewModel,
+                        onNavigateToLogin = {
+                            navController.navigate(NavigationScreen.ROLE_SELECTION.route) {
+                                popUpTo(0) { inclusive = true }
+                            }
+                        }
+                    )
+                }
+
+                composable(NavigationScreen.ADMIN_DASHBOARD.route) {
+                    AdminDashboard(
+                        authViewModel = authViewModel,
+                        onNavigateToLogin = {
+                            navController.navigate(NavigationScreen.ROLE_SELECTION.route) {
+                                popUpTo(0) { inclusive = true }
+                            }
+                        }
+                    )
+                }
+                composable(
+                    NavigationScreen.ONBOARDING.route
+                ) { backStackEntry ->
+
+                    OnboardingScreen(
+                        userRole = UserSession.userRole.value,
+                        onSkip = { navController.navigate(NavigationScreen.LOGIN.route) },
+                        onFinish = { navController.navigate(NavigationScreen.LOGIN.route) }
+                    )
+                }
             }
         }
     }

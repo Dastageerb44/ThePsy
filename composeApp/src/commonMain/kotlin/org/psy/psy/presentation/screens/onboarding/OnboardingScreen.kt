@@ -41,6 +41,7 @@ import org.psy.psy.data.models.UserRole
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
+import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.*
 
 @Composable
@@ -262,40 +263,41 @@ private data class OnboardingScreenData(
     val illustrationRes: DrawableResource
 )
 
+@Composable
 private fun getScreensForRole(role: UserRole): List<OnboardingScreenData> {
     return if (role == UserRole.THERAPIST) {
         listOf(
             OnboardingScreenData(
-                heading = "Stay Connected, Your Way",
-                description = "Chat, voice, or video — choose how you communicate with clients. Seamless, secure, and flexible support at your fingertips.",
+                heading = PlatformStringHelper.getTherapistOnboarding1Title(),
+                description = PlatformStringHelper.getTherapistOnboarding1Description(),
                 illustrationRes = Res.drawable.therapist_onboarding_1
             ),
             OnboardingScreenData(
-                heading = "Set your schedule with Ease",
-                description = "Update your availability effortlessly using our smart calendar. Manage your time the way it works best for you..",
+                heading = PlatformStringHelper.getTherapistOnboarding2Title(),
+                description = PlatformStringHelper.getTherapistOnboarding2Description(),
                 illustrationRes = Res.drawable.therapist_onboardnig_2
             ),
             OnboardingScreenData(
-                heading = "Never Miss What Matters",
-                description = "Get gentle reminders for upcoming sessions, reschedules, and important updates — all in real time..",
+                heading = PlatformStringHelper.getTherapistOnboarding3Title(),
+                description = PlatformStringHelper.getTherapistOnboarding3Description(),
                 illustrationRes = Res.drawable.therapist_onboardnig_3
             )
         )
     } else {
         listOf(
             OnboardingScreenData(
-                heading = "Our Vision",
-                description = "Our vision is to make therapy accessible to as many people as possible during challenging times.",
+                heading = PlatformStringHelper.getClientOnboarding1Title(),
+                description = PlatformStringHelper.getClientOnboarding1Description(),
                 illustrationRes = Res.drawable.client_onboarding_1
             ),
             OnboardingScreenData(
-                heading = "Your Psyche Companion",
-                description = "Discover a safe space to talk, heal, and grow. We're here to support your journey—one step at a time.",
+                heading = PlatformStringHelper.getClientOnboarding2Title(),
+                description = PlatformStringHelper.getClientOnboarding2Description(),
                 illustrationRes = Res.drawable.client_onboarding_2
             ),
             OnboardingScreenData(
-                heading = "Support for your mental health, right at your fingertips",
-                description = "Choose between video, phone, or chat sessions\nResponse from       a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients",
+                heading = PlatformStringHelper.getClientOnboarding3Title(),
+                description = PlatformStringHelper.getClientOnboarding3Description(),
                 illustrationRes = Res.drawable.cleint_onboarding_3
             )
         )

@@ -55,15 +55,16 @@ import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun SignUpScreen(
-    userRole: UserRole,
-    authViewModel: AuthViewModel,
-    onSignUpClick: (String, String, String, String, String) -> Unit,
+    uiState: AuthUiState,
+    onSignUpClick: (String, String, String, String) -> Unit,
+    clearError: () -> Unit,
     onLoginClick: () -> Unit,
 ) {
     var name by remember { mutableStateOf("dastageer") }
@@ -75,8 +76,6 @@ fun SignUpScreen(
     var isConfirmPasswordVisible by remember { mutableStateOf(false) }
     var isTermsAccepted by remember { mutableStateOf(false) }
     
-    // Observe UI state from ViewModel
-    val uiState by authViewModel.uiState.collectAsState()
 
     Column(
         modifier =
@@ -87,43 +86,24 @@ fun SignUpScreen(
                 .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(modifier = Modifier.height(40.dp))
+        Spacer(modifier = Modifier.height(36.dp))
 
-        // Logo
-        Image(
-            painter = painterResource(Res.drawable.logo),
-            contentDescription = "Logo",
-            modifier = Modifier.size(80.dp),
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
 
         // Title
         Text(
-            text = "Sign Up",
+            text = PlatformStringHelper.getSignupTitle(),
             fontSize = 24.sp,
             fontWeight = FontWeight.SemiBold,
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
             textAlign = TextAlign.Center,
         )
-        
-        // Role Display
-        Text(
-            text = "as ${userRole.displayName}",
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = PrimaryColor,
-            fontFamily = FontFamily(Font(Res.font.Inter)),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp),
-        )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         // Name Field
         Text(
-            text = "Name",
+            text = PlatformStringHelper.getNameLabel(),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF374151),
@@ -137,7 +117,7 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
                 Text(
-                    text = "e.g. John Smith",
+                    text = PlatformStringHelper.getNamePlaceholder(),
                     color = Color(0xFF9CA3AF),
                     fontSize = 14.sp,
                     fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -146,7 +126,7 @@ fun SignUpScreen(
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Person,
-                    contentDescription = "Name",
+                    contentDescription = PlatformStringHelper.getNameContentDescription(),
                     tint = Color(0xFF6B7280),
                 )
             },
@@ -187,7 +167,7 @@ fun SignUpScreen(
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Email,
-                    contentDescription = "Email",
+                    contentDescription = PlatformStringHelper.getEmailContentDescription(),
                     tint = Color(0xFF6B7280),
                 )
             },
@@ -206,7 +186,7 @@ fun SignUpScreen(
 
         // Phone Number Field
         Text(
-            text = "Phone number",
+            text = PlatformStringHelper.getPhoneLabel(),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF374151),
@@ -220,7 +200,7 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
                 Text(
-                    text = "+49",
+                    text = PlatformStringHelper.getPhonePlaceholder(),
                     color = Color(0xFF9CA3AF),
                     fontSize = 14.sp,
                     fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -229,7 +209,7 @@ fun SignUpScreen(
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Phone,
-                    contentDescription = "Phone",
+                    contentDescription = PlatformStringHelper.getPhoneContentDescription(),
                     tint = Color(0xFF6B7280),
                 )
             },
@@ -293,7 +273,7 @@ fun SignUpScreen(
 
         // Confirm Password Field
         Text(
-            text = "Confirm Password",
+            text = PlatformStringHelper.getConfirmPasswordLabel(),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF374151),
@@ -351,7 +331,7 @@ fun SignUpScreen(
                     ),
             )
             Text(
-                text = "Agree to terms & conditions",
+                text = PlatformStringHelper.getTermsConditionsText(),
                 fontSize = 14.sp,
                 color = SecondaryColor,
                 fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -374,15 +354,13 @@ fun SignUpScreen(
             }
         } else {
             RoundCornerButton(
-                text = "Sign Up",
+                text = PlatformStringHelper.getSignupTitle(),
                 onClick = { 
-                    authViewModel.signUp(
-                        email = email,
-                        password = password,
-                        confirmPassword = confirmPassword,
-                        name = name,
-                        phoneNumber = phoneNumber,
-                        role = userRole
+                    onSignUpClick(
+                        email,
+                        password,
+                        name,
+                        phoneNumber,
                     )
                 },
                 width = 145,
@@ -395,13 +373,12 @@ fun SignUpScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Login link
         Row(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Already have an account? ",
+                text = PlatformStringHelper.getAlreadyHaveAccountText(),
                 fontSize = 14.sp,
                 color = Color(0xFF6B7280),
                 fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -423,10 +400,10 @@ fun SignUpScreen(
     // Error Dialog
     uiState.errorMessage?.let { errorMessage ->
         AlertDialog(
-            onDismissRequest = { authViewModel.clearError() },
+            onDismissRequest = { clearError() },
             title = {
                 Text(
-                    text = "Sign Up Error",
+                    text = PlatformStringHelper.getSignupErrorTitle(),
                     fontWeight = FontWeight.Bold,
                     color = SecondaryColor
                 )
@@ -439,7 +416,7 @@ fun SignUpScreen(
             },
             confirmButton = {
                 TextButton(
-                    onClick = { authViewModel.clearError() }
+                    onClick = { clearError() }
                 ) {
                     Text(
                         text = "OK",
