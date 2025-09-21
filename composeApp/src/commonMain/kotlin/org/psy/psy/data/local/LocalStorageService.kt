@@ -20,6 +20,7 @@ class LocalStorageService(private val settings: Settings) {
         private const val KEY_IS_LOGGED_IN = "is_logged_in"
         private const val KEY_USER_EMAIL = "user_email"
         private const val KEY_USER_UID = "user_uid"
+        private const val KEY_LANGUAGE_PREFERENCE = "language_preference"
     }
     
     private val json = Json {
@@ -89,6 +90,15 @@ class LocalStorageService(private val settings: Settings) {
         settings.putBoolean(KEY_IS_LOGGED_IN, isLoggedIn)
     }
     
+    // Language preference management
+    fun saveLanguagePreference(languageCode: String) {
+        settings.putString(KEY_LANGUAGE_PREFERENCE, languageCode)
+    }
+    
+    fun getLanguagePreference(): String? {
+        return settings.getStringOrNull(KEY_LANGUAGE_PREFERENCE)
+    }
+    
     // Clear all data (logout)
     fun clearAllData() {
         settings.remove(KEY_USER_TOKEN)
@@ -104,12 +114,11 @@ class LocalStorageService(private val settings: Settings) {
         return isLoggedIn() && getUserToken() != null && getUserData() != null
     }
     
-    // Get all stored keys for debugging (not available on all platforms)
+
     fun getAllKeys(): Set<String> {
         return try {
             settings.keys
         } catch (e: Exception) {
-            // Fallback for platforms that don't support keys property
             emptySet()
         }
     }

@@ -1,18 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Intro Screen -->
+    <string name="intro_title">Ihr Psyche-Begleiter</string>
+    <string name="intro_subtitle">Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen.</string>
+    <string name="get_started_button">Loslegen</string>
+    <string name="language_selection">Sprache</string>
+    <string name="english">English</string>
+    <string name="german">Deutsch</string>
+    
     <!-- Role Selection Screen -->
     <string name="role_selection_title">Wählen Sie Ihre Rolle</string>
     <string name="therapist_role_label">Therapeut</string>
-    <string name="client_role_label">Klient</string>
+    <string name="client_role_label">Patient</string>
     
     <!-- Content Descriptions -->
+    <string name="logo_description">Logo</string>
+    <string name="intro_illustration_description">Intro-Illustration</string>
     <string name="choose_screen_top_illustration">Bildschirm-Auswahl obere Illustration</string>
+    <string name="app_logo_description">App-Logo</string>
     <string name="therapist_illustration">Therapeuten-Illustration</string>
-    <string name="client_illustration">Klienten-Illustration</string>
+    <string name="client_illustration">Patienten-Illustration</string>
     
     <!-- Navigation and Actions -->
     <string name="navigate_to_therapist_flow">Zum Therapeuten-Ablauf navigieren</string>
-    <string name="navigate_to_client_flow">Zum Klienten-Ablauf navigieren</string>
+    <string name="navigate_to_client_flow">Zum Patienten-Ablauf navigieren</string>
     
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>

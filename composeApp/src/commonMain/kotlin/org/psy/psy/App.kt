@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.navigation.NavArgument
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -23,14 +24,20 @@ import org.psy.psy.presentation.screens.dashboard.ClientDashboard
 import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
+import org.psy.psy.session.UserSession
+import org.psy.psy.utils.LanguageManager
+import org.psy.psy.utils.AppEnvironment
 
 @Composable
 fun App() {
-    PsyCMpTheme {
+    AppEnvironment {
+        PsyCMpTheme {
         val navController = rememberNavController()
         val authViewModel: AuthViewModel = koinInject()
         val uiState by authViewModel.uiState.collectAsState()
         val currentUser by authViewModel.currentUser.collectAsState()
+
+        // Language is now initialized automatically when LanguageManager is first accessed
 
         LaunchedEffect(uiState.isSignInSuccess, currentUser) {
             if (uiState.isSignInSuccess && currentUser != null) {
@@ -39,12 +46,18 @@ fun App() {
                         popUpTo("intro") { inclusive = true }
                     }
 
-                    UserRole.PATIENT -> navController.navigate("onboarding_questionnaire") {
-                        popUpTo("intro") { inclusive = true }
+                    UserRole.PATIENT -> {
+                        UserSession.userRole.value = UserRole.PATIENT
+                        navController.navigate("onboarding_questionnaire") {
+                            popUpTo("intro") { inclusive = true }
+                        }
                     }
 
-                    UserRole.ADMIN -> navController.navigate("admin_dashboard") {
-                        popUpTo("intro") { inclusive = true }
+                    UserRole.ADMIN -> {
+                        UserSession.userRole.value = UserRole.ADMIN
+                        navController.navigate("admin_dashboard") {
+                            popUpTo("intro") { inclusive = true }
+                        }
                     }
                 }
                 authViewModel.clearSuccessStates()
@@ -65,8 +78,8 @@ fun App() {
             composable("roleSelection") {
                 RoleSelectionScreen(
                     onSelectRole = { role ->
-                        android.util.Log.d("1234", "App:role "+role)
-                        navController.navigate("onboarding/${role.name}") {
+                        UserSession.userRole.value = role
+                        navController.navigate("onboarding") {
                             launchSingleTop = true
                         }
                     },
@@ -74,28 +87,18 @@ fun App() {
             }
 
             composable(
-                route = "login/{role}",
-                arguments = listOf(
-                    navArgument("role") { type = NavType.StringType }
-                )
+                route = "login",
             ) { backStackEntry ->
-                val roleString = backStackEntry.destination.route?.let { route ->
-                    route.substringAfterLast("/")
-                } ?: UserRole.PATIENT.name
-                val userRole = try {
-                    UserRole.valueOf(roleString)
-                } catch (e: IllegalArgumentException) {
-                    UserRole.PATIENT
-                }
+
 
                 LoginScreen(
-                    userRole = userRole,
+                    userRole = UserSession.userRole.value,
                     authViewModel = authViewModel,
                     onLoginClick = { email, password ->
                         authViewModel.signIn(email, password)
                     },
                     onSignUpClick = {
-                        navController.navigate("signup/${userRole.name}") {
+                        navController.navigate("signup") {
                             launchSingleTop = true
                         }
                     },
@@ -106,31 +109,19 @@ fun App() {
             }
 
             composable(
-                route = "signup/{role}",
-                arguments = listOf(
-                    navArgument("role") { type = NavType.StringType }
-                )
+                route = "signup",
             ) { backStackEntry ->
-                val roleString = backStackEntry.destination.route?.let { route ->
-                    route.substringAfterLast("/")
-                } ?: UserRole.PATIENT.name
-                val userRole = try {
-                    UserRole.valueOf(roleString)
-                } catch (e: IllegalArgumentException) {
-                    UserRole.PATIENT
-                }
-
                 // Handle email verification navigation
                 LaunchedEffect(uiState.showEmailVerificationMessage, currentUser) {
                     if (uiState.showEmailVerificationMessage && currentUser != null) {
-                        navController.navigate("email_verification/${currentUser!!.email}/${userRole.name}") {
+                        navController.navigate("email_verification/${currentUser!!.email}/${UserSession.userRole.value}") {
                             launchSingleTop = true
                         }
                     }
                 }
 
                 SignUpScreen(
-                    userRole = userRole,
+                    userRole = UserSession.userRole.value,
                     authViewModel = authViewModel,
                     onSignUpClick = { name, email, phone, password, confirmPassword ->
                         authViewModel.signUp(
@@ -139,11 +130,11 @@ fun App() {
                             phoneNumber = phone.takeIf { it.isNotBlank() },
                             password = password,
                             confirmPassword = confirmPassword,
-                            role = userRole
+                            role = UserSession.userRole.value
                         )
                     },
                     onLoginClick = {
-                        navController.navigate("login/${userRole.name}") {
+                        navController.navigate("login") {
                             launchSingleTop = true
                         }
                     },
@@ -158,13 +149,14 @@ fun App() {
                 )
             ) { backStackEntry ->
                 val routeParts = backStackEntry.destination.route?.split("/") ?: emptyList()
-                val email = if (routeParts.size >= 3) routeParts[2] else ""
-                val roleString = if (routeParts.size >= 4) routeParts[3] else UserRole.PATIENT.name
+                val email = routeParts.getOrNull(1) ?: ""
+                val roleString = routeParts.getOrNull(2) ?: UserRole.PATIENT.name
                 val userRole = try {
                     UserRole.valueOf(roleString)
                 } catch (e: IllegalArgumentException) {
                     UserRole.PATIENT
                 }
+                UserSession.userRole.value = userRole
 
                 EmailVerificationScreen(
                     userEmail = email,
@@ -228,24 +220,16 @@ fun App() {
                 )
             }
             composable(
-                "onboarding/{role}", arguments = listOf(
-                navArgument("role") { type = NavType.StringType }
-            )) { backStackEntry ->
+                "onboarding") { backStackEntry ->
 
-                val roleString = backStackEntry.arguments?.getString("role") ?: UserRole.PATIENT.name
-                val userRole = try {
-                    UserRole.valueOf(roleString)
-                } catch (e: IllegalArgumentException) {
-                    UserRole.PATIENT
-                }
-                android.util.Log.d("1234", "App: role argument = $roleString")
-                android.util.Log.d("1234", "App: userRole = $userRole")
+
                 OnboardingScreen(
-                    userRole = userRole,
-                    onSkip = { navController.navigate("login/${userRole.name}") },
-                    onFinish = { navController.navigate("login/${userRole.name}") }
+                    userRole = UserSession.userRole.value,
+                    onSkip = { navController.navigate("login") },
+                    onFinish = { navController.navigate("login") }
                 )
             }
+        }
         }
     }
 }

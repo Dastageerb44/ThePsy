@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Intro Screen -->
+    <string name="intro_title">Your Psyche Companion</string>
+    <string name="intro_subtitle">Discover a safe space to talk, heal, and grow.</string>
+    <string name="get_started_button">Get Started</string>
+    <string name="language_selection">Language</string>
+    <string name="english">English</string>
+    <string name="german">Deutsch</string>
+    
     <!-- Role Selection Screen -->
     <string name="role_selection_title">Choose Your Role</string>
     <string name="therapist_role_label">Therapist</string>
-    <string name="client_role_label">Client</string>
+    <string name="client_role_label">Patient</string>
     
     <!-- Content Descriptions -->
+    <string name="logo_description">Logo</string>
+    <string name="intro_illustration_description">Intro Illustration</string>
     <string name="choose_screen_top_illustration">Choose screen top illustration</string>
+    <string name="app_logo_description">App logo</string>
     <string name="therapist_illustration">Therapist illustration</string>
-    <string name="client_illustration">Client illustration</string>
+    <string name="client_illustration">Patient illustration</string>
     
     <!-- Navigation and Actions -->
     <string name="navigate_to_therapist_flow">Navigate to therapist flow</string>
