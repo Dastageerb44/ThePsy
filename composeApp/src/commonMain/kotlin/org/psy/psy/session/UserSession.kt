@@ -1,11 +1,14 @@
 package org.psy.psy.session
 
 import androidx.compose.runtime.mutableStateOf
+import org.psy.psy.data.models.TherapyFor
 import org.psy.psy.data.models.UserRole
 
 object UserSession {
     var userRole = mutableStateOf(UserRole.PATIENT)
     var userEmail = mutableStateOf("")
+
+    var therapyFor = mutableStateOf(TherapyFor.INDIVIDUAL)
     
     fun setUserData(email: String, role: UserRole) {
         userEmail.value = email

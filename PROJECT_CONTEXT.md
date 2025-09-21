@@ -280,6 +280,16 @@ Example: feat(auth): add user login functionality
 - User consent management
 - Data anonymization where possible
 
+### Current Development Tasks
+
+#### TherapyForScreen Implementation
+- [ ] Create TherapyFor enum with Individual and Couple options
+- [ ] Add Screen navigation enum following MVVM structure  
+- [ ] Create TherapyForScreen composable based on role selection screen
+- [ ] Review and implement localization for intro screen as default for all screens
+- [ ] Update navigation flow to include TherapyForScreen before questionnaire
+- [ ] Add therapy for individual and couple drawable resources
+
 ---
 
 **Remember**: Plan thoroughly, test first, code clean, and avoid unnecessary refactoring by thinking ahead. Every feature should have both UI and unit tests before implementation.

@@ -2,6 +2,7 @@ package org.psy.psy.utils
 
 import androidx.compose.runtime.Composable
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.DrawableResource
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.intro_title
 import psycmp.composeapp.generated.resources.intro_subtitle
@@ -50,12 +51,18 @@ import psycmp.composeapp.generated.resources.name_content_description
 import psycmp.composeapp.generated.resources.email_content_description
 import psycmp.composeapp.generated.resources.phone_content_description
 import psycmp.composeapp.generated.resources.back_button
+import psycmp.composeapp.generated.resources.couple_therapy_description
+import psycmp.composeapp.generated.resources.couple_therapy_illustration
+import psycmp.composeapp.generated.resources.couple_therapy_label
 import psycmp.composeapp.generated.resources.questionnaire_title
 import psycmp.composeapp.generated.resources.question_counter
 import psycmp.composeapp.generated.resources.submit_button
 import psycmp.composeapp.generated.resources.placeholder_specify
 import psycmp.composeapp.generated.resources.placeholder_select_age
 import psycmp.composeapp.generated.resources.dropdown_content_description
+import psycmp.composeapp.generated.resources.individual_therapy_description
+import psycmp.composeapp.generated.resources.individual_therapy_illustration
+import psycmp.composeapp.generated.resources.individual_therapy_label
 import psycmp.composeapp.generated.resources.question_gender
 import psycmp.composeapp.generated.resources.question_relationship_status
 import psycmp.composeapp.generated.resources.question_medications
@@ -87,6 +94,9 @@ import psycmp.composeapp.generated.resources.option_trouble_focusing
 import psycmp.composeapp.generated.resources.option_conflict_relationships
 import psycmp.composeapp.generated.resources.option_self_discovery
 import psycmp.composeapp.generated.resources.option_other
+import psycmp.composeapp.generated.resources.therapy_couple
+import psycmp.composeapp.generated.resources.therapy_for_individual
+import psycmp.composeapp.generated.resources.therapy_for_title
 
 /**
  * Platform-agnostic string helper that provides a unified interface
@@ -771,6 +781,63 @@ object PlatformStringHelper {
         return when (getPlatform()) {
             Platform.WEB -> PlatformStringFactory.getOptionOther()
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_other)
+        }
+    }
+    
+    // Therapy For Screen
+    @Composable
+    fun getTherapyForTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTherapyForTitle()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapy_for_title)
+        }
+    }
+    
+    @Composable
+    fun getIndividualTherapyLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getIndividualTherapyLabel()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.individual_therapy_label)
+        }
+    }
+    
+    @Composable
+    fun getIndividualTherapyDescription(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getIndividualTherapyDescription()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.individual_therapy_description)
+        }
+    }
+    
+    @Composable
+    fun getCoupleTherapyLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getCoupleTherapyLabel()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.couple_therapy_label)
+        }
+    }
+    
+    @Composable
+    fun getCoupleTherapyDescription(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getCoupleTherapyDescription()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.couple_therapy_description)
+        }
+    }
+    
+    @Composable
+    fun getIndividualTherapyIllustration(): DrawableResource {
+        return when (getPlatform()) {
+            Platform.WEB -> Res.drawable.therapy_for_individual
+            Platform.ANDROID, Platform.IOS -> Res.drawable.therapy_for_individual
+        }
+    }
+    
+    @Composable
+    fun getCoupleTherapyIllustration(): DrawableResource {
+        return when (getPlatform()) {
+            Platform.WEB -> Res.drawable.therapy_couple
+            Platform.ANDROID, Platform.IOS -> Res.drawable.therapy_couple
         }
     }
 }

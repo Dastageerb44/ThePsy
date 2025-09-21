@@ -1,5 +1,9 @@
 package org.psy.psy.utils
 
+import org.jetbrains.compose.resources.DrawableResource
+import psycmp.composeapp.generated.resources.*
+import psycmp.composeapp.generated.resources.Res
+
 /**
  * iOS-specific string factory implementation using Compose resources
  * This maintains the existing localization system for iOS
@@ -21,6 +25,15 @@ actual object PlatformStringFactory : StringFactory {
     override fun getRoleSelectionTitle(): String = "Choose Your Role"
     override fun getTherapistRoleLabel(): String = "Therapist"
     override fun getClientRoleLabel(): String = "Client"
+    
+    // Therapy For Screen
+    override fun getTherapyForTitle(): String = "Who is the Therapy For?"
+    override fun getIndividualTherapyLabel(): String = "Individual"
+    override fun getIndividualTherapyDescription(): String = "For myself & other"
+    override fun getCoupleTherapyLabel(): String = "Couple"
+    override fun getCoupleTherapyDescription(): String = "For me and my partner"
+    override fun getIndividualTherapyIllustration(): DrawableResource = Res.drawable.therapy_for_individual
+    override fun getCoupleTherapyIllustration(): DrawableResource = Res.drawable.therapy_couple
     
     // Content Descriptions
     override fun getLogoDescription(): String = "PsyCMp Logo"
@@ -118,4 +131,11 @@ actual object PlatformStringFactory : StringFactory {
     override fun getOptionConflictRelationships(): String = "Conflict in relationships"
     override fun getOptionSelfDiscovery(): String = "Self-discovery"
     override fun getOptionOther(): String = "Other"
+    
+    // Therapy For Screen
+    override fun getTherapyForTitle(): String = "Who is the Therapy For?"
+    override fun getIndividualTherapyLabel(): String = "Individual"
+    override fun getIndividualTherapyDescription(): String = "For myself & other"
+    override fun getCoupleTherapyLabel(): String = "Couple"
+    override fun getCoupleTherapyDescription(): String = "For me and my partner"
 }

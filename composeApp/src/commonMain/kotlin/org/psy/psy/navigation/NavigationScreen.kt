@@ -10,6 +10,8 @@ enum class NavigationScreen(val route: String) {
     ROLE_SELECTION("role_selection"),
 
     INTRO("intro"),
+
+    THERAPY_FOR("therapy_for"),
     LOGIN("login"),
     SIGNUP("signup"),
     EMAIL_VERIFICATION("email_verification"),

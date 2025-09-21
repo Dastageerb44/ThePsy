@@ -1,8 +1,10 @@
 package org.psy.psy.utils
 
 import androidx.compose.runtime.Composable
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.stringResource
 import psycmp.composeapp.generated.resources.*
+import psycmp.composeapp.generated.resources.Res
 
 /**
  * Android-specific string factory implementation using Compose resources
@@ -25,6 +27,15 @@ actual object PlatformStringFactory : StringFactory {
     override fun getRoleSelectionTitle(): String = "Choose Your Role"
     override fun getTherapistRoleLabel(): String = "Therapist"
     override fun getClientRoleLabel(): String = "Client"
+    
+    // Therapy For Screen
+    override fun getTherapyForTitle(): String = "Who is the Therapy For?"
+    override fun getIndividualTherapyLabel(): String = "Individual"
+    override fun getIndividualTherapyDescription(): String = "For myself & other"
+    override fun getCoupleTherapyLabel(): String = "Couple"
+    override fun getCoupleTherapyDescription(): String = "For me and my partner"
+    override fun getIndividualTherapyIllustration(): DrawableResource = Res.drawable.therapy_for_individual
+    override fun getCoupleTherapyIllustration(): DrawableResource = Res.drawable.therapy_couple
     
     // Content Descriptions
     override fun getLogoDescription(): String = "PsyCMp Logo"

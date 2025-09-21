@@ -1,5 +1,8 @@
 package org.psy.psy.utils
 
+import org.jetbrains.compose.resources.DrawableResource
+import psycmp.composeapp.generated.resources.*
+
 /**
  * Web-specific string factory implementation with hardcoded strings
  * Uses language preference from local storage to return appropriate text
@@ -19,6 +22,15 @@ actual object PlatformStringFactory : StringFactory {
         "role_selection_title" to "Choose Your Role",
         "therapist_role_label" to "Therapist",
         "client_role_label" to "Client",
+        
+        // Therapy For Screen
+        "therapy_for_title" to "Who is the Therapy For?",
+        "individual_therapy_label" to "Individual",
+        "individual_therapy_description" to "For myself & other",
+        "couple_therapy_label" to "Couple",
+        "couple_therapy_description" to "For me and my partner",
+        "individual_therapy_illustration" to "Individual therapy illustration",
+        "couple_therapy_illustration" to "Couple therapy illustration",
         
         // Content Descriptions
         "logo_description" to "PsyCMp Logo",
@@ -131,6 +143,15 @@ actual object PlatformStringFactory : StringFactory {
         "role_selection_title" to "Wählen Sie Ihre Rolle",
         "therapist_role_label" to "Therapeut",
         "client_role_label" to "Klient",
+        
+        // Therapy For Screen
+        "therapy_for_title" to "Für wen ist die Therapie?",
+        "individual_therapy_label" to "Einzelperson",
+        "individual_therapy_description" to "Für mich & andere",
+        "couple_therapy_label" to "Paar",
+        "couple_therapy_description" to "Für mich und meinen Partner",
+        "individual_therapy_illustration" to "Einzeltherapie-Illustration",
+        "couple_therapy_illustration" to "Paartherapie-Illustration",
         
         // Content Descriptions
         "logo_description" to "PsyCMp Logo",
@@ -254,6 +275,15 @@ actual object PlatformStringFactory : StringFactory {
     override fun getRoleSelectionTitle(): String = getString("role_selection_title")
     override fun getTherapistRoleLabel(): String = getString("therapist_role_label")
     override fun getClientRoleLabel(): String = getString("client_role_label")
+    
+    // Therapy For Screen
+    override fun getTherapyForTitle(): String = getString("therapy_for_title")
+    override fun getIndividualTherapyLabel(): String = getString("individual_therapy_label")
+    override fun getIndividualTherapyDescription(): String = getString("individual_therapy_description")
+    override fun getCoupleTherapyLabel(): String = getString("couple_therapy_label")
+    override fun getCoupleTherapyDescription(): String = getString("couple_therapy_description")
+    override fun getIndividualTherapyIllustration(): DrawableResource = Res.drawable.therapy_for_individual
+    override fun getCoupleTherapyIllustration(): DrawableResource = Res.drawable.therapy_couple
     
     // Content Descriptions
     override fun getLogoDescription(): String = getString("logo_description")

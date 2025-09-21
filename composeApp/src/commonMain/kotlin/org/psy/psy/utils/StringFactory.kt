@@ -1,5 +1,7 @@
 package org.psy.psy.utils
 
+import org.jetbrains.compose.resources.DrawableResource
+
 /**
  * Platform-specific string factory interface
  * Allows different implementations for web (hardcoded strings) vs mobile (resource strings)
@@ -17,6 +19,7 @@ interface StringFactory {
     fun getRoleSelectionTitle(): String
     fun getTherapistRoleLabel(): String
     fun getClientRoleLabel(): String
+
     
     // Content Descriptions
     fun getLogoDescription(): String
@@ -114,6 +117,15 @@ interface StringFactory {
     fun getOptionConflictRelationships(): String
     fun getOptionSelfDiscovery(): String
     fun getOptionOther(): String
+    
+    // Therapy For Screen
+    fun getTherapyForTitle(): String
+    fun getIndividualTherapyLabel(): String
+    fun getIndividualTherapyDescription(): String
+    fun getCoupleTherapyLabel(): String
+    fun getCoupleTherapyDescription(): String
+    fun getIndividualTherapyIllustration(): DrawableResource
+    fun getCoupleTherapyIllustration(): DrawableResource
 }
 
 /**

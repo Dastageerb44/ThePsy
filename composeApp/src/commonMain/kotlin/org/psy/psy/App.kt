@@ -7,23 +7,24 @@ import androidx.compose.runtime.getValue
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import org.psy.psy.navigation.NavigationScreen
 import org.koin.compose.koinInject
 import org.psy.psy.presentation.screens.auth.LoginScreen
 import org.psy.psy.presentation.screens.auth.SignUpScreen
 import org.psy.psy.presentation.screens.intro.IntroScreen
 import org.psy.psy.presentation.screens.role.RoleSelectionScreen
+import org.psy.psy.presentation.screens.therapy.TherapyForScreen
 import org.psy.psy.presentation.screens.email_verification.EmailVerificationScreen
 import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScreen
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.data.models.TherapyFor
 import org.psy.psy.presentation.screens.dashboard.AdminDashboard
 import org.psy.psy.presentation.screens.dashboard.ClientDashboard
 import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
 import org.psy.psy.session.UserSession
-import org.psy.psy.navigation.NavigationScreen
-
 import org.psy.psy.utils.AppEnvironment
 
 @Composable
@@ -44,7 +45,7 @@ fun App() {
 
                         UserRole.PATIENT -> {
                             UserSession.userRole.value = UserRole.PATIENT
-                            navController.navigate(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
+                            navController.navigate(NavigationScreen.THERAPY_FOR.route) { // NavigationScreen.THERAPY_FOR.route
                                 popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
                         }
@@ -79,6 +80,17 @@ fun App() {
                         onSelectRole = { role ->
                             UserSession.userRole.value = role
                             navController.navigate(NavigationScreen.ONBOARDING.route) {
+                                launchSingleTop = true
+                            }
+                        },
+                    )
+                }
+
+                composable(NavigationScreen.THERAPY_FOR.route) { // NavigationScreen.THERAPY_FOR.route
+                    TherapyForScreen(
+                        onSelectTherapyFor = { selectedTherapyFor ->
+                            UserSession.therapyFor.value = selectedTherapyFor
+                            navController.navigate(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
                                 launchSingleTop = true
                             }
                         },
