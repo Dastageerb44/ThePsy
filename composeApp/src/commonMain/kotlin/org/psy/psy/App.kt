@@ -92,8 +92,7 @@ fun App() {
 
 
                 LoginScreen(
-                    userRole = UserSession.userRole.value,
-                    authViewModel = authViewModel,
+                    uiState = uiState,
                     onLoginClick = { email, password ->
                         authViewModel.signIn(email, password)
                     },
@@ -102,8 +101,8 @@ fun App() {
                             launchSingleTop = true
                         }
                     },
-                    onSocialLoginClick = { provider ->
-                        println("Social login clicked: $provider")
+                    onClearError = {
+                        authViewModel.clearError()
                     },
                 )
             }

@@ -53,18 +53,15 @@ import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun LoginScreen(
-    userRole: UserRole,
-    authViewModel: AuthViewModel,
+    uiState: AuthUiState,
     onLoginClick: (String, String) -> Unit,
+    onClearError: () -> Unit,
     onSignUpClick: () -> Unit,
-    onSocialLoginClick: (String) -> Unit = {},
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     
-    // Observe UI state from ViewModel
-    val uiState by authViewModel.uiState.collectAsState()
 
     Column(
         modifier =
@@ -94,16 +91,6 @@ fun LoginScreen(
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
             modifier = Modifier.padding(bottom = 8.dp),
-        )
-        
-        // Role Display
-        Text(
-            text = "as ${userRole.displayName}",
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = PrimaryColor,
-            fontFamily = FontFamily(Font(Res.font.Inter)),
-            modifier = Modifier.padding(bottom = 32.dp),
         )
 
         // Email Field
@@ -209,7 +196,7 @@ fun LoginScreen(
             RoundCornerButton(
                 text = "Log in",
                 onClick = { 
-                    authViewModel.signIn(email, password)
+                    onLoginClick(email, password)
                 },
                 width = 145,
                 backgroundColor = PrimaryColor,
@@ -257,7 +244,7 @@ fun LoginScreen(
     // Error Dialog
     uiState.errorMessage?.let { errorMessage ->
         AlertDialog(
-            onDismissRequest = { authViewModel.clearError() },
+            onDismissRequest = { onClearError() },
             title = {
                 Text(
                     text = "Login Error",
@@ -273,7 +260,7 @@ fun LoginScreen(
             },
             confirmButton = {
                 TextButton(
-                    onClick = { authViewModel.clearError() }
+                    onClick = { onClearError() }
                 ) {
                     Text(
                         text = "OK",

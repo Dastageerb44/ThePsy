@@ -61,9 +61,9 @@ import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun SignUpScreen(
-    userRole: UserRole,
-    authViewModel: AuthViewModel,
-    onSignUpClick: (String, String, String, String, String) -> Unit,
+    uiState: AuthUiState,
+    onSignUpClick: (String, String, String, String) -> Unit,
+    clearError: () -> Unit,
     onLoginClick: () -> Unit,
 ) {
     var name by remember { mutableStateOf("dastageer") }
@@ -75,8 +75,6 @@ fun SignUpScreen(
     var isConfirmPasswordVisible by remember { mutableStateOf(false) }
     var isTermsAccepted by remember { mutableStateOf(false) }
     
-    // Observe UI state from ViewModel
-    val uiState by authViewModel.uiState.collectAsState()
 
     Column(
         modifier =
@@ -87,16 +85,8 @@ fun SignUpScreen(
                 .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(modifier = Modifier.height(40.dp))
+        Spacer(modifier = Modifier.height(36.dp))
 
-        // Logo
-        Image(
-            painter = painterResource(Res.drawable.logo),
-            contentDescription = "Logo",
-            modifier = Modifier.size(80.dp),
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
 
         // Title
         Text(
@@ -106,17 +96,6 @@ fun SignUpScreen(
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
             textAlign = TextAlign.Center,
-        )
-        
-        // Role Display
-        Text(
-            text = "as ${userRole.displayName}",
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium,
-            color = PrimaryColor,
-            fontFamily = FontFamily(Font(Res.font.Inter)),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 8.dp),
         )
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -376,13 +355,11 @@ fun SignUpScreen(
             RoundCornerButton(
                 text = "Sign Up",
                 onClick = { 
-                    authViewModel.signUp(
-                        email = email,
-                        password = password,
-                        confirmPassword = confirmPassword,
-                        name = name,
-                        phoneNumber = phoneNumber,
-                        role = userRole
+                    onSignUpClick(
+                        email,
+                        password,
+                        name,
+                        phoneNumber,
                     )
                 },
                 width = 145,
@@ -395,7 +372,6 @@ fun SignUpScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Login link
         Row(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
@@ -423,7 +399,7 @@ fun SignUpScreen(
     // Error Dialog
     uiState.errorMessage?.let { errorMessage ->
         AlertDialog(
-            onDismissRequest = { authViewModel.clearError() },
+            onDismissRequest = { clearError() },
             title = {
                 Text(
                     text = "Sign Up Error",
@@ -439,7 +415,7 @@ fun SignUpScreen(
             },
             confirmButton = {
                 TextButton(
-                    onClick = { authViewModel.clearError() }
+                    onClick = { clearError() }
                 ) {
                     Text(
                         text = "OK",
