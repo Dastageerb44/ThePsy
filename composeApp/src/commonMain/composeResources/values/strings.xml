@@ -43,4 +43,36 @@
     <string name="show_password">Show password</string>
     <string name="hide_password">Hide password</string>
     <string name="logo_content_description">ThePsy Logo</string>
+    
+    <!-- Onboarding Screen - Therapist -->
+    <string name="therapist_onboarding_1_title">Stay Connected, Your Way</string>
+    <string name="therapist_onboarding_1_description">Chat, voice, or video — choose how you communicate with clients. Seamless, secure, and flexible support at your fingertips.</string>
+    <string name="therapist_onboarding_2_title">Set your schedule with Ease</string>
+    <string name="therapist_onboarding_2_description">Update your availability effortlessly using our smart calendar. Manage your time the way it works best for you.</string>
+    <string name="therapist_onboarding_3_title">Never Miss What Matters</string>
+    <string name="therapist_onboarding_3_description">Get gentle reminders for upcoming sessions, reschedules, and important updates — all in real time.</string>
+    
+    <!-- Onboarding Screen - Client -->
+    <string name="client_onboarding_1_title">Our Vision</string>
+    <string name="client_onboarding_1_description">Our vision is to make therapy accessible to as many people as possible during challenging times.</string>
+    <string name="client_onboarding_2_title">Your Psyche Companion</string>
+    <string name="client_onboarding_2_description">Discover a safe space to talk, heal, and grow. We\'re here to support your journey—one step at a time.</string>
+    <string name="client_onboarding_3_title">Support for your mental health, right at your fingertips</string>
+    <string name="client_onboarding_3_description">Choose between video, phone, or chat sessions\nResponse from a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients</string>
+    
+    <!-- Sign-up Screen -->
+    <string name="signup_title">Sign Up</string>
+    <string name="name_label">Name</string>
+    <string name="name_placeholder">e.g. John Smith</string>
+    <string name="phone_label">Phone number</string>
+    <string name="phone_placeholder">+49</string>
+    <string name="confirm_password_label">Confirm Password</string>
+    <string name="terms_conditions_text">Agree to terms &amp; conditions</string>
+    <string name="already_have_account_text">Already have an account? </string>
+    <string name="signup_error_title">Sign Up Error</string>
+    
+    <!-- Content Descriptions -->
+    <string name="name_content_description">Name</string>
+    <string name="email_content_description">Email</string>
+    <string name="phone_content_description">Phone</string>
 </resources>

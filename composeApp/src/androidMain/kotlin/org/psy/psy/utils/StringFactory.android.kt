@@ -14,8 +14,8 @@ actual object PlatformStringFactory : StringFactory {
     // For Android, we'll use the existing localizedString function approach
     
     // Intro Screen
-    override fun getIntroTitle(): String = "Welcome to PsyCMp" // Fallback, should use localizedString in composables
-    override fun getIntroSubtitle(): String = "Your mental health companion"
+    override fun getIntroTitle(): String = "Your Psyche Companion" // Fallback, should use localizedString in composables
+    override fun getIntroSubtitle(): String = "Discover a safe space to talk, heal, and grow."
     override fun getGetStartedButton(): String = "Get Started"
     override fun getLanguageSelection(): String = "Language Selection"
     override fun getEnglish(): String = "English"
@@ -47,7 +47,37 @@ actual object PlatformStringFactory : StringFactory {
     override fun getOkButton(): String = "OK"
     override fun getShowPassword(): String = "Show password"
     override fun getHidePassword(): String = "Hide password"
-    override fun getLogoContentDescription(): String = "PsyCMp Logo"
+    override fun getLogoContentDescription(): String = "ThePsy Logo"
+    
+    // Onboarding Screen - Therapist
+    override fun getTherapistOnboarding1Title(): String = "Stay Connected, Your Way"
+    override fun getTherapistOnboarding1Description(): String = "Chat, voice, or video — choose how you communicate with clients. Seamless, secure, and flexible support at your fingertips."
+    override fun getTherapistOnboarding2Title(): String = "Set your schedule with Ease"
+    override fun getTherapistOnboarding2Description(): String = "Update your availability effortlessly using our smart calendar. Manage your time the way it works best for you."
+    override fun getTherapistOnboarding3Title(): String = "Never Miss What Matters"
+    override fun getTherapistOnboarding3Description(): String = "Get gentle reminders for upcoming sessions, reschedules, and important updates — all in real time."
+    
+    // Onboarding Screen - Client
+    override fun getClientOnboarding1Title(): String = "Our Vision"
+    override fun getClientOnboarding1Description(): String = "Our vision is to make therapy accessible to as many people as possible during challenging times."
+    override fun getClientOnboarding2Title(): String = "Your Psyche Companion"
+    override fun getClientOnboarding2Description(): String = "Discover a safe space to talk, heal, and grow. We're here to support your journey—one step at a time."
+    override fun getClientOnboarding3Title(): String = "Support for your mental health, right at your fingertips"
+    override fun getClientOnboarding3Description(): String = "Choose between video, phone, or chat sessions\nResponse from a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients"
+    
+    // Sign-up Screen
+    override fun getSignupTitle(): String = "Sign Up"
+    override fun getNameLabel(): String = "Name"
+    override fun getNamePlaceholder(): String = "e.g. John Smith"
+    override fun getPhoneLabel(): String = "Phone number"
+    override fun getPhonePlaceholder(): String = "+49"
+    override fun getConfirmPasswordLabel(): String = "Confirm Password"
+    override fun getTermsConditionsText(): String = "Agree to terms & conditions"
+    override fun getAlreadyHaveAccountText(): String = "Already have an account? "
+    override fun getSignupErrorTitle(): String = "Sign Up Error"
+    override fun getNameContentDescription(): String = "Name"
+    override fun getEmailContentDescription(): String = "Email"
+    override fun getPhoneContentDescription(): String = "Phone"
 }
 
 /**

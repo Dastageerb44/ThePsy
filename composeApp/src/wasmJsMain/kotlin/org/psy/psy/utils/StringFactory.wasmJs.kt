@@ -8,8 +8,8 @@ actual object PlatformStringFactory : StringFactory {
     
     private val englishStrings = mapOf(
         // Intro Screen
-        "intro_title" to "Welcome to PsyCMp",
-        "intro_subtitle" to "Your mental health companion",
+        "intro_title" to "Your Psyche Companion",
+        "intro_subtitle" to "Discover a safe space to talk, heal, and grow.",
         "get_started_button" to "Get Started",
         "language_selection" to "Language Selection",
         "english" to "English",
@@ -41,13 +41,43 @@ actual object PlatformStringFactory : StringFactory {
         "ok_button" to "OK",
         "show_password" to "Show password",
         "hide_password" to "Hide password",
-        "logo_content_description" to "PsyCMp Logo"
+        "logo_content_description" to "ThePsy Logo",
+        
+        // Onboarding Screen - Therapist
+        "therapist_onboarding_1_title" to "Stay Connected, Your Way",
+        "therapist_onboarding_1_description" to "Chat, voice, or video — choose how you communicate with clients. Seamless, secure, and flexible support at your fingertips.",
+        "therapist_onboarding_2_title" to "Set your schedule with Ease",
+        "therapist_onboarding_2_description" to "Update your availability effortlessly using our smart calendar. Manage your time the way it works best for you.",
+        "therapist_onboarding_3_title" to "Never Miss What Matters",
+        "therapist_onboarding_3_description" to "Get gentle reminders for upcoming sessions, reschedules, and important updates — all in real time.",
+        
+        // Onboarding Screen - Client
+        "client_onboarding_1_title" to "Our Vision",
+        "client_onboarding_1_description" to "Our vision is to make therapy accessible to as many people as possible during challenging times.",
+        "client_onboarding_2_title" to "Your Psyche Companion",
+        "client_onboarding_2_description" to "Discover a safe space to talk, heal, and grow. We're here to support your journey—one step at a time.",
+        "client_onboarding_3_title" to "Support for your mental health, right at your fingertips",
+        "client_onboarding_3_description" to "Choose between video, phone, or chat sessions\nResponse from a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients",
+        
+        // Sign-up Screen
+        "signup_title" to "Sign Up",
+        "name_label" to "Name",
+        "name_placeholder" to "e.g. John Smith",
+        "phone_label" to "Phone number",
+        "phone_placeholder" to "+49",
+        "confirm_password_label" to "Confirm Password",
+        "terms_conditions_text" to "Agree to terms & conditions",
+        "already_have_account_text" to "Already have an account? ",
+        "signup_error_title" to "Sign Up Error",
+        "name_content_description" to "Name",
+        "email_content_description" to "Email",
+        "phone_content_description" to "Phone"
     )
     
     private val germanStrings = mapOf(
         // Intro Screen
-        "intro_title" to "Willkommen bei PsyCMp",
-        "intro_subtitle" to "Ihr Begleiter für psychische Gesundheit",
+        "intro_title" to "Ihr Psyche-Begleiter",
+        "intro_subtitle" to "Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen.",
         "get_started_button" to "Loslegen",
         "language_selection" to "Sprachauswahl",
         "english" to "Englisch",
@@ -79,7 +109,37 @@ actual object PlatformStringFactory : StringFactory {
         "ok_button" to "OK",
         "show_password" to "Passwort anzeigen",
         "hide_password" to "Passwort verbergen",
-        "logo_content_description" to "PsyCMp Logo"
+        "logo_content_description" to "ThePsy Logo",
+        
+        // Onboarding Screen - Therapist
+        "therapist_onboarding_1_title" to "Bleiben Sie auf Ihre Weise verbunden",
+        "therapist_onboarding_1_description" to "Chat, Sprache oder Video — wählen Sie, wie Sie mit Klienten kommunizieren. Nahtlose, sichere und flexible Unterstützung zur Hand.",
+        "therapist_onboarding_2_title" to "Planen Sie Ihren Zeitplan mit Leichtigkeit",
+        "therapist_onboarding_2_description" to "Aktualisieren Sie Ihre Verfügbarkeit mühelos mit unserem intelligenten Kalender. Verwalten Sie Ihre Zeit so, wie es für Sie am besten funktioniert.",
+        "therapist_onboarding_3_title" to "Verpassen Sie nie, was wichtig ist",
+        "therapist_onboarding_3_description" to "Erhalten Sie sanfte Erinnerungen für bevorstehende Sitzungen, Terminverschiebungen und wichtige Updates — alles in Echtzeit.",
+        
+        // Onboarding Screen - Client
+        "client_onboarding_1_title" to "Unsere Vision",
+        "client_onboarding_1_description" to "Unsere Vision ist es, Therapie für so viele Menschen wie möglich in schwierigen Zeiten zugänglich zu machen.",
+        "client_onboarding_2_title" to "Ihr Psyche-Begleiter",
+        "client_onboarding_2_description" to "Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen. Wir sind hier, um Ihre Reise zu unterstützen — einen Schritt nach dem anderen.",
+        "client_onboarding_3_title" to "Unterstützung für Ihre psychische Gesundheit, direkt zur Hand",
+        "client_onboarding_3_description" to "Wählen Sie zwischen Video-, Telefon- oder Chat-Sitzungen\nAntwort von einem Therapeuten innerhalb von 24 Stunden\nRisiko- und emotionale Check-ins vor jeder Sitzung\nSicher und DSGVO-konform\nDrei verschiedene Abonnement-Pläne für verschiedene Klienten",
+        
+        // Sign-up Screen
+        "signup_title" to "Registrieren",
+        "name_label" to "Name",
+        "name_placeholder" to "z.B. Max Mustermann",
+        "phone_label" to "Telefonnummer",
+        "phone_placeholder" to "+49",
+        "confirm_password_label" to "Passwort bestätigen",
+        "terms_conditions_text" to "Allgemeinen Geschäftsbedingungen zustimmen",
+        "already_have_account_text" to "Bereits ein Konto? ",
+        "signup_error_title" to "Registrierungsfehler",
+        "name_content_description" to "Name",
+        "email_content_description" to "E-Mail",
+        "phone_content_description" to "Telefon"
     )
     
     private fun getCurrentLanguage(): String {
@@ -129,4 +189,34 @@ actual object PlatformStringFactory : StringFactory {
     override fun getShowPassword(): String = getString("show_password")
     override fun getHidePassword(): String = getString("hide_password")
     override fun getLogoContentDescription(): String = getString("logo_content_description")
+    
+    // Onboarding Screen - Therapist
+    override fun getTherapistOnboarding1Title(): String = getString("therapist_onboarding_1_title")
+    override fun getTherapistOnboarding1Description(): String = getString("therapist_onboarding_1_description")
+    override fun getTherapistOnboarding2Title(): String = getString("therapist_onboarding_2_title")
+    override fun getTherapistOnboarding2Description(): String = getString("therapist_onboarding_2_description")
+    override fun getTherapistOnboarding3Title(): String = getString("therapist_onboarding_3_title")
+    override fun getTherapistOnboarding3Description(): String = getString("therapist_onboarding_3_description")
+    
+    // Onboarding Screen - Client
+    override fun getClientOnboarding1Title(): String = getString("client_onboarding_1_title")
+    override fun getClientOnboarding1Description(): String = getString("client_onboarding_1_description")
+    override fun getClientOnboarding2Title(): String = getString("client_onboarding_2_title")
+    override fun getClientOnboarding2Description(): String = getString("client_onboarding_2_description")
+    override fun getClientOnboarding3Title(): String = getString("client_onboarding_3_title")
+    override fun getClientOnboarding3Description(): String = getString("client_onboarding_3_description")
+    
+    // Sign-up Screen
+    override fun getSignupTitle(): String = getString("signup_title")
+    override fun getNameLabel(): String = getString("name_label")
+    override fun getNamePlaceholder(): String = getString("name_placeholder")
+    override fun getPhoneLabel(): String = getString("phone_label")
+    override fun getPhonePlaceholder(): String = getString("phone_placeholder")
+    override fun getConfirmPasswordLabel(): String = getString("confirm_password_label")
+    override fun getTermsConditionsText(): String = getString("terms_conditions_text")
+    override fun getAlreadyHaveAccountText(): String = getString("already_have_account_text")
+    override fun getSignupErrorTitle(): String = getString("signup_error_title")
+    override fun getNameContentDescription(): String = getString("name_content_description")
+    override fun getEmailContentDescription(): String = getString("email_content_description")
+    override fun getPhoneContentDescription(): String = getString("phone_content_description")
 }

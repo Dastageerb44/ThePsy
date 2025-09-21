@@ -43,4 +43,36 @@
     <string name="show_password">Passwort anzeigen</string>
     <string name="hide_password">Passwort verbergen</string>
     <string name="logo_content_description">ThePsy Logo</string>
+    
+    <!-- Onboarding Screen - Therapist -->
+    <string name="therapist_onboarding_1_title">Bleiben Sie auf Ihre Weise verbunden</string>
+    <string name="therapist_onboarding_1_description">Chat, Sprache oder Video — wählen Sie, wie Sie mit Klienten kommunizieren. Nahtlose, sichere und flexible Unterstützung zur Hand.</string>
+    <string name="therapist_onboarding_2_title">Planen Sie Ihren Zeitplan mit Leichtigkeit</string>
+    <string name="therapist_onboarding_2_description">Aktualisieren Sie Ihre Verfügbarkeit mühelos mit unserem intelligenten Kalender. Verwalten Sie Ihre Zeit so, wie es für Sie am besten funktioniert.</string>
+    <string name="therapist_onboarding_3_title">Verpassen Sie nie, was wichtig ist</string>
+    <string name="therapist_onboarding_3_description">Erhalten Sie sanfte Erinnerungen für bevorstehende Sitzungen, Terminverschiebungen und wichtige Updates — alles in Echtzeit.</string>
+    
+    <!-- Onboarding Screen - Client -->
+    <string name="client_onboarding_1_title">Unsere Vision</string>
+    <string name="client_onboarding_1_description">Unsere Vision ist es, Therapie für so viele Menschen wie möglich in schwierigen Zeiten zugänglich zu machen.</string>
+    <string name="client_onboarding_2_title">Ihr Psyche-Begleiter</string>
+    <string name="client_onboarding_2_description">Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen. Wir sind hier, um Ihre Reise zu unterstützen — einen Schritt nach dem anderen.</string>
+    <string name="client_onboarding_3_title">Unterstützung für Ihre psychische Gesundheit, direkt zur Hand</string>
+    <string name="client_onboarding_3_description">Wählen Sie zwischen Video-, Telefon- oder Chat-Sitzungen\nAntwort von einem Therapeuten innerhalb von 24 Stunden\nRisiko- und emotionale Check-ins vor jeder Sitzung\nSicher und DSGVO-konform\nDrei verschiedene Abonnement-Pläne für verschiedene Klienten</string>
+    
+    <!-- Sign-up Screen -->
+    <string name="signup_title">Registrieren</string>
+    <string name="name_label">Name</string>
+    <string name="name_placeholder">z.B. Max Mustermann</string>
+    <string name="phone_label">Telefonnummer</string>
+    <string name="phone_placeholder">+49</string>
+    <string name="confirm_password_label">Passwort bestätigen</string>
+    <string name="terms_conditions_text">Allgemeinen Geschäftsbedingungen zustimmen</string>
+    <string name="already_have_account_text">Bereits ein Konto? </string>
+    <string name="signup_error_title">Registrierungsfehler</string>
+    
+    <!-- Content Descriptions -->
+    <string name="name_content_description">Name</string>
+    <string name="email_content_description">E-Mail</string>
+    <string name="phone_content_description">Telefon</string>
 </resources>

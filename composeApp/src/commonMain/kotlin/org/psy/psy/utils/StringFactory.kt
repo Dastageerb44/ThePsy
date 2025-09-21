@@ -40,6 +40,36 @@ interface StringFactory {
     fun getShowPassword(): String
     fun getHidePassword(): String
     fun getLogoContentDescription(): String
+    
+    // Onboarding Screen - Therapist
+    fun getTherapistOnboarding1Title(): String
+    fun getTherapistOnboarding1Description(): String
+    fun getTherapistOnboarding2Title(): String
+    fun getTherapistOnboarding2Description(): String
+    fun getTherapistOnboarding3Title(): String
+    fun getTherapistOnboarding3Description(): String
+    
+    // Onboarding Screen - Client
+    fun getClientOnboarding1Title(): String
+    fun getClientOnboarding1Description(): String
+    fun getClientOnboarding2Title(): String
+    fun getClientOnboarding2Description(): String
+    fun getClientOnboarding3Title(): String
+    fun getClientOnboarding3Description(): String
+    
+    // Sign-up Screen
+    fun getSignupTitle(): String
+    fun getNameLabel(): String
+    fun getNamePlaceholder(): String
+    fun getPhoneLabel(): String
+    fun getPhonePlaceholder(): String
+    fun getConfirmPasswordLabel(): String
+    fun getTermsConditionsText(): String
+    fun getAlreadyHaveAccountText(): String
+    fun getSignupErrorTitle(): String
+    fun getNameContentDescription(): String
+    fun getEmailContentDescription(): String
+    fun getPhoneContentDescription(): String
 }
 
 /**

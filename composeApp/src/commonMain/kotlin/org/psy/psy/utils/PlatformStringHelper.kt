@@ -25,6 +25,30 @@ import psycmp.composeapp.generated.resources.ok_button
 import psycmp.composeapp.generated.resources.show_password
 import psycmp.composeapp.generated.resources.hide_password
 import psycmp.composeapp.generated.resources.logo_content_description
+import psycmp.composeapp.generated.resources.therapist_onboarding_1_title
+import psycmp.composeapp.generated.resources.therapist_onboarding_1_description
+import psycmp.composeapp.generated.resources.therapist_onboarding_2_title
+import psycmp.composeapp.generated.resources.therapist_onboarding_2_description
+import psycmp.composeapp.generated.resources.therapist_onboarding_3_title
+import psycmp.composeapp.generated.resources.therapist_onboarding_3_description
+import psycmp.composeapp.generated.resources.client_onboarding_1_title
+import psycmp.composeapp.generated.resources.client_onboarding_1_description
+import psycmp.composeapp.generated.resources.client_onboarding_2_title
+import psycmp.composeapp.generated.resources.client_onboarding_2_description
+import psycmp.composeapp.generated.resources.client_onboarding_3_title
+import psycmp.composeapp.generated.resources.client_onboarding_3_description
+import psycmp.composeapp.generated.resources.signup_title
+import psycmp.composeapp.generated.resources.name_label
+import psycmp.composeapp.generated.resources.name_placeholder
+import psycmp.composeapp.generated.resources.phone_label
+import psycmp.composeapp.generated.resources.phone_placeholder
+import psycmp.composeapp.generated.resources.confirm_password_label
+import psycmp.composeapp.generated.resources.terms_conditions_text
+import psycmp.composeapp.generated.resources.already_have_account_text
+import psycmp.composeapp.generated.resources.signup_error_title
+import psycmp.composeapp.generated.resources.name_content_description
+import psycmp.composeapp.generated.resources.email_content_description
+import psycmp.composeapp.generated.resources.phone_content_description
 
 /**
  * Platform-agnostic string helper that provides a unified interface
@@ -207,6 +231,201 @@ object PlatformStringHelper {
         return when (getPlatform()) {
             Platform.WEB -> PlatformStringFactory.getLogoContentDescription()
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.logo_content_description)
+        }
+    }
+    
+    // Onboarding Screen - Therapist
+    @Composable
+    fun getTherapistOnboarding1Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding1Title()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_1_title)
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding1Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding1Description()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_1_description)
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding2Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding2Title()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_2_title)
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding2Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding2Description()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_2_description)
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding3Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding3Title()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_3_title)
+        }
+    }
+    
+    @Composable
+    fun getTherapistOnboarding3Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTherapistOnboarding3Description()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_3_description)
+        }
+    }
+    
+    // Onboarding Screen - Client
+    @Composable
+    fun getClientOnboarding1Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getClientOnboarding1Title()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_1_title)
+        }
+    }
+    
+    @Composable
+    fun getClientOnboarding1Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getClientOnboarding1Description()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_1_description)
+        }
+    }
+    
+    @Composable
+    fun getClientOnboarding2Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getClientOnboarding2Title()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_2_title)
+        }
+    }
+    
+    @Composable
+    fun getClientOnboarding2Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getClientOnboarding2Description()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_2_description)
+        }
+    }
+    
+    @Composable
+    fun getClientOnboarding3Title(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getClientOnboarding3Title()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_3_title)
+        }
+    }
+    
+    @Composable
+    fun getClientOnboarding3Description(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getClientOnboarding3Description()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_3_description)
+        }
+    }
+    
+    // Sign-up Screen
+    @Composable
+    fun getSignupTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getSignupTitle()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.signup_title)
+        }
+    }
+    
+    @Composable
+    fun getNameLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getNameLabel()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.name_label)
+        }
+    }
+    
+    @Composable
+    fun getNamePlaceholder(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getNamePlaceholder()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.name_placeholder)
+        }
+    }
+    
+    @Composable
+    fun getPhoneLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getPhoneLabel()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.phone_label)
+        }
+    }
+    
+    @Composable
+    fun getPhonePlaceholder(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getPhonePlaceholder()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.phone_placeholder)
+        }
+    }
+    
+    @Composable
+    fun getConfirmPasswordLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getConfirmPasswordLabel()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.confirm_password_label)
+        }
+    }
+    
+    @Composable
+    fun getTermsConditionsText(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getTermsConditionsText()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.terms_conditions_text)
+        }
+    }
+    
+    @Composable
+    fun getAlreadyHaveAccountText(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getAlreadyHaveAccountText()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.already_have_account_text)
+        }
+    }
+    
+    @Composable
+    fun getSignupErrorTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getSignupErrorTitle()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.signup_error_title)
+        }
+    }
+    
+    @Composable
+    fun getNameContentDescription(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getNameContentDescription()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.name_content_description)
+        }
+    }
+    
+    @Composable
+    fun getEmailContentDescription(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getEmailContentDescription()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.email_content_description)
+        }
+    }
+    
+    @Composable
+    fun getPhoneContentDescription(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getPhoneContentDescription()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.phone_content_description)
         }
     }
 }
