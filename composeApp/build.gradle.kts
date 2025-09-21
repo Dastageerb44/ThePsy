@@ -13,7 +13,7 @@ plugins {
 kotlin {
     androidTarget {
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
 
@@ -117,8 +117,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     lint {
@@ -173,6 +173,11 @@ ktlint {
         exclude("**/generated/**")
         exclude("**/build/**")
     }
+}
+
+// Configure JavaCompile tasks to avoid --release option conflicts with AGP
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(null as Int?)
 }
 
 // Add lint and ktlint checks to build process
