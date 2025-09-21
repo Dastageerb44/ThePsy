@@ -47,6 +47,7 @@ import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.logo
@@ -76,7 +77,7 @@ fun LoginScreen(
         // Logo
         Image(
             painter = painterResource(Res.drawable.logo),
-            contentDescription = "ThePsy Logo",
+            contentDescription = PlatformStringHelper.getLogoContentDescription(),
             modifier =
                 Modifier
                     .size(168.dp, height = 77.dp)
@@ -85,7 +86,7 @@ fun LoginScreen(
 
         // Login Title
         Text(
-            text = "Log in",
+            text = PlatformStringHelper.getLoginTitle(),
             fontSize = 28.sp,
             fontWeight = FontWeight.SemiBold,
             color = SecondaryColor,
@@ -95,7 +96,7 @@ fun LoginScreen(
 
         // Email Field
         Text(
-            text = "Email",
+            text = PlatformStringHelper.getEmailLabel(),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
@@ -111,7 +112,7 @@ fun LoginScreen(
             onValueChange = { email = it },
             placeholder = {
                 Text(
-                    text = "example@gmail.com",
+                    text = PlatformStringHelper.getEmailPlaceholder(),
                     color = Color(0xFF9CA3AF),
                     fontFamily = FontFamily(Font(Res.font.Inter)),
                 )
@@ -134,7 +135,7 @@ fun LoginScreen(
 
 
         Text(
-            text = "Password",
+            text = PlatformStringHelper.getPasswordLabel(),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
@@ -150,7 +151,7 @@ fun LoginScreen(
             onValueChange = { password = it },
             placeholder = {
                 Text(
-                    text = "••••••••••",
+                    text = PlatformStringHelper.getPasswordPlaceholder(),
                     color = Color(0xFF9CA3AF),
                     fontFamily = FontFamily(Font(Res.font.Inter)),
                 )
@@ -173,7 +174,7 @@ fun LoginScreen(
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                     Icon(
                         imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                        contentDescription = if (passwordVisible) "Hide password" else "Show password",
+                        contentDescription = if (passwordVisible) PlatformStringHelper.getHidePassword() else PlatformStringHelper.getShowPassword(),
                         tint = Color(0xFF6B7280),
                     )
                 }
@@ -194,7 +195,7 @@ fun LoginScreen(
             }
         } else {
             RoundCornerButton(
-                text = "Log in",
+                text = PlatformStringHelper.getLoginButton(),
                 onClick = { 
                     onLoginClick(email, password)
                 },
@@ -212,7 +213,7 @@ fun LoginScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "Don't have an account? ",
+                text = PlatformStringHelper.getNoAccountText(),
                 fontSize = 14.sp,
                 color = Color(0xFF827D7D),
                 fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -222,7 +223,7 @@ fun LoginScreen(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
             ) {
                 Text(
-                    text = "Sign up",
+                    text = PlatformStringHelper.getSignupLink(),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xff88A4FF),
@@ -247,7 +248,7 @@ fun LoginScreen(
             onDismissRequest = { onClearError() },
             title = {
                 Text(
-                    text = "Login Error",
+                    text = PlatformStringHelper.getLoginErrorTitle(),
                     fontWeight = FontWeight.Bold,
                     color = SecondaryColor
                 )
@@ -263,7 +264,7 @@ fun LoginScreen(
                     onClick = { onClearError() }
                 ) {
                     Text(
-                        text = "OK",
+                        text = PlatformStringHelper.getOkButton(),
                         color = PrimaryColor,
                         fontWeight = FontWeight.Bold
                     )

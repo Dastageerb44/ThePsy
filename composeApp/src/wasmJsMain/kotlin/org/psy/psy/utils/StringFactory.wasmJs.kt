@@ -26,7 +26,22 @@ actual object PlatformStringFactory : StringFactory {
         "choose_screen_top_illustration" to "Choose screen top illustration",
         "app_logo_description" to "App logo",
         "therapist_illustration" to "Therapist illustration",
-        "client_illustration" to "Client illustration"
+        "client_illustration" to "Client illustration",
+        
+        // Sign-in Screen
+        "login_title" to "Log in",
+        "email_label" to "Email",
+        "email_placeholder" to "example@gmail.com",
+        "password_label" to "Password",
+        "password_placeholder" to "••••••••••",
+        "login_button" to "Log in",
+        "no_account_text" to "Don't have an account? ",
+        "signup_link" to "Sign up",
+        "login_error_title" to "Login Error",
+        "ok_button" to "OK",
+        "show_password" to "Show password",
+        "hide_password" to "Hide password",
+        "logo_content_description" to "PsyCMp Logo"
     )
     
     private val germanStrings = mapOf(
@@ -49,7 +64,22 @@ actual object PlatformStringFactory : StringFactory {
         "choose_screen_top_illustration" to "Bildschirm-Illustration oben auswählen",
         "app_logo_description" to "App-Logo",
         "therapist_illustration" to "Therapeuten-Illustration",
-        "client_illustration" to "Klienten-Illustration"
+        "client_illustration" to "Klienten-Illustration",
+        
+        // Sign-in Screen
+        "login_title" to "Anmelden",
+        "email_label" to "E-Mail",
+        "email_placeholder" to "beispiel@gmail.com",
+        "password_label" to "Passwort",
+        "password_placeholder" to "••••••••••",
+        "login_button" to "Anmelden",
+        "no_account_text" to "Noch kein Konto? ",
+        "signup_link" to "Registrieren",
+        "login_error_title" to "Anmeldefehler",
+        "ok_button" to "OK",
+        "show_password" to "Passwort anzeigen",
+        "hide_password" to "Passwort verbergen",
+        "logo_content_description" to "PsyCMp Logo"
     )
     
     private fun getCurrentLanguage(): String {
@@ -84,4 +114,19 @@ actual object PlatformStringFactory : StringFactory {
     override fun getAppLogoDescription(): String = getString("app_logo_description")
     override fun getTherapistIllustration(): String = getString("therapist_illustration")
     override fun getClientIllustration(): String = getString("client_illustration")
+    
+    // Sign-in Screen
+    override fun getLoginTitle(): String = getString("login_title")
+    override fun getEmailLabel(): String = getString("email_label")
+    override fun getEmailPlaceholder(): String = getString("email_placeholder")
+    override fun getPasswordLabel(): String = getString("password_label")
+    override fun getPasswordPlaceholder(): String = getString("password_placeholder")
+    override fun getLoginButton(): String = getString("login_button")
+    override fun getNoAccountText(): String = getString("no_account_text")
+    override fun getSignupLink(): String = getString("signup_link")
+    override fun getLoginErrorTitle(): String = getString("login_error_title")
+    override fun getOkButton(): String = getString("ok_button")
+    override fun getShowPassword(): String = getString("show_password")
+    override fun getHidePassword(): String = getString("hide_password")
+    override fun getLogoContentDescription(): String = getString("logo_content_description")
 }

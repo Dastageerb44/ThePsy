@@ -25,6 +25,21 @@ interface StringFactory {
     fun getAppLogoDescription(): String
     fun getTherapistIllustration(): String
     fun getClientIllustration(): String
+    
+    // Sign-in Screen
+    fun getLoginTitle(): String
+    fun getEmailLabel(): String
+    fun getEmailPlaceholder(): String
+    fun getPasswordLabel(): String
+    fun getPasswordPlaceholder(): String
+    fun getLoginButton(): String
+    fun getNoAccountText(): String
+    fun getSignupLink(): String
+    fun getLoginErrorTitle(): String
+    fun getOkButton(): String
+    fun getShowPassword(): String
+    fun getHidePassword(): String
+    fun getLogoContentDescription(): String
 }
 
 /**

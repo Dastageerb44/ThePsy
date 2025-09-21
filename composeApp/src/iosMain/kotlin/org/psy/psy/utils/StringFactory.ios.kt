@@ -29,4 +29,19 @@ actual object PlatformStringFactory : StringFactory {
     override fun getAppLogoDescription(): String = "App logo"
     override fun getTherapistIllustration(): String = "Therapist illustration"
     override fun getClientIllustration(): String = "Client illustration"
+    
+    // Sign-in Screen
+    override fun getLoginTitle(): String = "Log in"
+    override fun getEmailLabel(): String = "Email"
+    override fun getEmailPlaceholder(): String = "example@gmail.com"
+    override fun getPasswordLabel(): String = "Password"
+    override fun getPasswordPlaceholder(): String = "••••••••••"
+    override fun getLoginButton(): String = "Log in"
+    override fun getNoAccountText(): String = "Don't have an account? "
+    override fun getSignupLink(): String = "Sign up"
+    override fun getLoginErrorTitle(): String = "Login Error"
+    override fun getOkButton(): String = "OK"
+    override fun getShowPassword(): String = "Show password"
+    override fun getHidePassword(): String = "Hide password"
+    override fun getLogoContentDescription(): String = "PsyCMp Logo"
 }

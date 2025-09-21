@@ -28,4 +28,19 @@
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>
     <string name="app_description">Terminbuchung für psychische Gesundheit</string>
+    
+    <!-- Sign-in Screen -->
+    <string name="login_title">Anmelden</string>
+    <string name="email_label">E-Mail</string>
+    <string name="email_placeholder">beispiel@gmail.com</string>
+    <string name="password_label">Passwort</string>
+    <string name="password_placeholder">••••••••••</string>
+    <string name="login_button">Anmelden</string>
+    <string name="no_account_text">Noch kein Konto? </string>
+    <string name="signup_link">Registrieren</string>
+    <string name="login_error_title">Anmeldefehler</string>
+    <string name="ok_button">OK</string>
+    <string name="show_password">Passwort anzeigen</string>
+    <string name="hide_password">Passwort verbergen</string>
+    <string name="logo_content_description">ThePsy Logo</string>
 </resources>
