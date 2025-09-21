@@ -13,6 +13,7 @@ import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
+import org.psy.psy.session.UserSession
 
 /**
  * ViewModel for authentication operations
@@ -58,6 +59,8 @@ class AuthViewModel(
 
                 if (result.isSuccess && result.user != null) {
                     _currentUser.value = result.user
+                    // Store user data in session
+                    UserSession.setUserData(email, role)
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isSignUpSuccess = true,
@@ -128,6 +131,7 @@ class AuthViewModel(
                 val success = logoutUseCase()
                 if (success) {
                     _currentUser.value = null
+                    UserSession.clearUserData() // Clear session data
                     _uiState.value = AuthUiState() // Reset to initial state
                 }
             } catch (e: Exception) {
