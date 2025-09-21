@@ -6,11 +6,13 @@ package org.psy.psy.navigation
  */
 enum class NavigationScreen(val route: String) {
     // Authentication Screens
+
+    ROLE_SELECTION("role_selection"),
+
     INTRO("intro"),
     LOGIN("login"),
     SIGNUP("signup"),
     EMAIL_VERIFICATION("email_verification"),
-    ROLE_SELECTION("role_selection"),
     
     // Onboarding Screens
     ONBOARDING("onboarding"),
@@ -26,10 +28,35 @@ enum class NavigationScreen(val route: String) {
     SETTINGS("settings");
     
     companion object {
-
+        /**
+         * Creates a route with parameters for screens that require them
+         */
+        fun createRouteWithParams(screen: NavigationScreen, vararg params: String): String {
+            return when (screen) {
+                LOGIN -> "${screen.route}/${params.getOrNull(0) ?: ""}"
+                SIGNUP -> "${screen.route}/${params.getOrNull(0) ?: ""}"
+                EMAIL_VERIFICATION -> "${screen.route}/${params.getOrNull(0) ?: ""}/${params.getOrNull(1) ?: ""}"
+                else -> screen.route
+            }
+        }
+        
+        /**
+         * Gets the base route without parameters
+         */
         fun getBaseRoute(screen: NavigationScreen): String {
             return screen.route
         }
-
+        
+        /**
+         * Creates parameterized route patterns for navigation graph
+         */
+        fun createRoutePattern(screen: NavigationScreen): String {
+            return when (screen) {
+                LOGIN -> "${screen.route}/{role}"
+                SIGNUP -> "${screen.route}/{role}"
+                EMAIL_VERIFICATION -> "${screen.route}/{email}/{role}"
+                else -> screen.route
+            }
+        }
     }
 }

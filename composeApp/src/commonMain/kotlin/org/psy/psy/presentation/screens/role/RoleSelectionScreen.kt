@@ -37,6 +37,7 @@ import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
 import org.psy.psy.utils.PlatformStringHelper
+import org.psy.psy.presentation.components.LanguageDropdown
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
@@ -61,6 +62,15 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
                 .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // Language dropdown at the top
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 16.dp),
+            horizontalArrangement = Arrangement.End
+        ) {
+            LanguageDropdown()
+        }
         Box(modifier = Modifier) {
             Image(
                 contentScale = ContentScale.FillBounds,
