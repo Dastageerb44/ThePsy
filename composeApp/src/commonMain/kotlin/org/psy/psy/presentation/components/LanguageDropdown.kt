@@ -21,8 +21,6 @@ import org.jetbrains.compose.resources.Font
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.utils.Language
 import org.psy.psy.utils.LanguageManager
-import org.psy.psy.utils.localizedString
-import org.psy.psy.utils.LocalizedStrings
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 

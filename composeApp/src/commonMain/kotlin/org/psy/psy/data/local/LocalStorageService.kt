@@ -107,6 +107,8 @@ class LocalStorageService(private val settings: Settings) {
         settings.remove(KEY_IS_LOGGED_IN)
         settings.remove(KEY_USER_EMAIL)
         settings.remove(KEY_USER_UID)
+        // Note: We keep language preference even after logout
+        // settings.remove(KEY_LANGUAGE_PREFERENCE)
     }
     
     // Check if user session is valid
@@ -114,11 +116,12 @@ class LocalStorageService(private val settings: Settings) {
         return isLoggedIn() && getUserToken() != null && getUserData() != null
     }
     
-
+    // Get all stored keys for debugging (not available on all platforms)
     fun getAllKeys(): Set<String> {
         return try {
             settings.keys
         } catch (e: Exception) {
+            // Fallback for platforms that don't support keys property
             emptySet()
         }
     }

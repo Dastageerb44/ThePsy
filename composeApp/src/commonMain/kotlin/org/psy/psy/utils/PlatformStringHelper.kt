@@ -67,6 +67,30 @@ object PlatformStringHelper {
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_role_label)
         }
     }
+    
+    @Composable
+    fun getLanguageSelection(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getLanguageSelection()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.language_selection)
+        }
+    }
+    
+    @Composable
+    fun getEnglish(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getEnglish()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.english)
+        }
+    }
+    
+    @Composable
+    fun getGerman(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getGerman()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.german)
+        }
+    }
 }
 
 enum class Platform {
