@@ -11,6 +11,8 @@ enum class NavigationScreen(val route: String) {
 
     INTRO("intro"),
 
+    GET_TO_KNOW_SCREEN("get_to_know_screen"),
+
     THERAPY_FOR("therapy_for"),
     LOGIN("login"),
     SIGNUP("signup"),

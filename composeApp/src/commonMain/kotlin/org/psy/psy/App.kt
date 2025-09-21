@@ -18,14 +18,16 @@ import org.psy.psy.presentation.screens.email_verification.EmailVerificationScre
 import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScreen
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.data.models.UserRole
-import org.psy.psy.data.models.TherapyFor
 import org.psy.psy.presentation.screens.dashboard.AdminDashboard
 import org.psy.psy.presentation.screens.dashboard.ClientDashboard
 import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
 import org.psy.psy.presentation.screens.auth.AuthViewModel
+import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
 import org.psy.psy.session.UserSession
 import org.psy.psy.utils.AppEnvironment
+import org.psy.psy.utils.Platform
+import org.psy.psy.utils.getPlatform
 
 @Composable
 fun App() {
@@ -45,7 +47,7 @@ fun App() {
 
                         UserRole.PATIENT -> {
                             UserSession.userRole.value = UserRole.PATIENT
-                            navController.navigate(NavigationScreen.THERAPY_FOR.route) { // NavigationScreen.THERAPY_FOR.route
+                            navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) { // NavigationScreen.THERAPY_FOR.route
                                 popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
                         }
@@ -63,7 +65,7 @@ fun App() {
 
             NavHost(
                 navController = navController,
-                startDestination = NavigationScreen.INTRO.route
+                startDestination = NavigationScreen.THERAPY_FOR.route
             ) {
                 composable(NavigationScreen.INTRO.route) {
                     IntroScreen(
@@ -75,11 +77,26 @@ fun App() {
                     )
                 }
 
+                composable(NavigationScreen.GET_TO_KNOW_SCREEN.route) {
+                    GetToKnowScreen(
+                        onGetStartedClick = {
+                            navController.navigate(NavigationScreen.THERAPY_FOR.route) {
+                                launchSingleTop = true
+                            }
+                        },
+                    )
+                }
+
                 composable(NavigationScreen.ROLE_SELECTION.route) {
                     RoleSelectionScreen(
                         onSelectRole = { role ->
                             UserSession.userRole.value = role
-                            navController.navigate(NavigationScreen.ONBOARDING.route) {
+                            val route = if (getPlatform() != Platform.WEB) {
+                                NavigationScreen.ONBOARDING.route
+                            } else {
+                                NavigationScreen.LOGIN.route
+                            }
+                            navController.navigate(route) {
                                 launchSingleTop = true
                             }
                         },

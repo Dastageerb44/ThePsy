@@ -62,16 +62,9 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
                 .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Language dropdown at the top
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
-            horizontalArrangement = Arrangement.End
-        ) {
-            LanguageDropdown()
-        }
+
         Box(modifier = Modifier) {
+            LanguageDropdown(modifier = Modifier.align(Alignment.TopEnd))
             Image(
                 contentScale = ContentScale.FillBounds,
                 painter = painterResource(Res.drawable.top_image),

@@ -428,12 +428,14 @@ fun DropdownQuestion(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(0.85f)
+                .background(color = Color.White)
                 .heightIn(max = 200.dp)
         ) {
             options.forEach { option ->
                 val localizedText = getLocalizedOptionText(option)
                 DropdownMenuItem(
+                    modifier = Modifier.background(color = Color.White),
                     text = {
                         Text(
                             text = localizedText,

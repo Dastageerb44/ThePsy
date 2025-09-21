@@ -14,7 +14,7 @@
     <string name="client_role_label">Patient</string>
     
     <!-- Therapy For Screen -->
-    <string name="therapy_for_title">Therapy for</string>
+    <string name="therapy_for_title">Who is the Therapy For?</string>
     <string name="individual_therapy_label">Individual Therapy</string>
     <string name="couple_therapy_label">Couple Therapy</string>
     

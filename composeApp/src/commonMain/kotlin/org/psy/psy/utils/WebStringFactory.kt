@@ -108,7 +108,7 @@ object WebStringFactory {
         Res.string.client_role_label to "Client",
         
         // Therapy For Screen
-        Res.string.therapy_for_title to "Therapy for",
+        Res.string.therapy_for_title to "Who is the Therapy For?",
         Res.string.individual_therapy_label to "Individual Therapy",
         Res.string.couple_therapy_label to "Couple Therapy",
         

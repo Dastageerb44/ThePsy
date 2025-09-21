@@ -2,6 +2,7 @@ package org.psy.psy.presentation.screens.therapy
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,10 +13,12 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -43,9 +46,7 @@ import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.back_vect
-import psycmp.composeapp.generated.resources.femal_illustration
 import psycmp.composeapp.generated.resources.logo
-import psycmp.composeapp.generated.resources.male_illustration
 import psycmp.composeapp.generated.resources.top_image
 
 @Composable
@@ -59,16 +60,7 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
                 .padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Language dropdown at the top
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
-            horizontalArrangement = Arrangement.End
-        ) {
-            LanguageDropdown()
-        }
-        
+
         Box(modifier = Modifier) {
             Image(
                 contentScale = ContentScale.FillBounds,
@@ -103,11 +95,15 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
         ) {
             TherapyForCard(
                 therapyText = PlatformStringHelper.getIndividualTherapyLabel(),
+                subHeading = "For myself & other",
                 illustrationRes = PlatformStringHelper.getIndividualTherapyIllustration(),
                 onClick = { onSelectTherapyFor(TherapyFor.INDIVIDUAL) },
             )
+
+
             TherapyForCard(
                 therapyText = PlatformStringHelper.getCoupleTherapyLabel(),
+                subHeading = "For me and my partner" ,
                 illustrationRes = PlatformStringHelper.getCoupleTherapyIllustration(),
                 onClick = { onSelectTherapyFor(TherapyFor.COUPLE) },
             )
@@ -120,75 +116,93 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
 @Composable
 fun TherapyForCard(
     therapyText: String,
+    subHeading: String = "",
     illustrationRes: DrawableResource,
     onClick: () -> Unit,
 ) {
-    Card(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(100.dp)
-                .clickable { onClick() },
-        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
-        colors = CardDefaults.cardColors(containerColor = WhiteColor),
-    ) {
-        Box(
+   Box(modifier = Modifier
+
+       .fillMaxWidth().wrapContentHeight()) {
+        Card(
             modifier =
                 Modifier
-                    .fillMaxSize()
+                    .clickable { onClick() }
+                    .fillMaxWidth()
+                    .height(100.dp)
+                    ,
+            elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
+            colors = CardDefaults.cardColors(containerColor = WhiteColor),
         ) {
-
-            Row(
-                modifier = Modifier
-                    .padding(4.dp)
-                    .fillMaxHeight()
-                    .fillMaxWidth(0.65f)
-                    .clip(RoundedCornerShape(10))
-                    .background(Color(0xFFF5F5DC))
-                    .align(Alignment.CenterStart),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxSize()
             ) {
 
-                Spacer(modifier = Modifier.width(12.dp))
-                Text(
-                    text = therapyText,
-                    fontSize = 20.sp,
-                    fontFamily = FontFamily(Font(Res.font.Inter)),
-                    fontWeight = FontWeight.Medium,
-                    color = SecondaryColor,
-                )
-
-                Spacer(modifier = Modifier.width(12.dp))
-
-                Box(
-                    modifier =
-                        Modifier
-                            .size(30.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(PrimaryColor),
-                    contentAlignment = Alignment.Center,
+                Row(
+                    modifier = Modifier
+                        .padding(4.dp)
+                        .fillMaxHeight()
+                        .fillMaxWidth(0.65f)
+                        .clip(RoundedCornerShape(10))
+                        .background(Color(0xFFF5F5DC))
+                        .align(Alignment.CenterStart),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Image(
-                        painterResource(Res.drawable.back_vect),
-                        contentDescription = "$therapyText illustration",
-                        modifier = Modifier.size(16.dp, 15.dp),
-                    )
+
+                    Spacer(modifier = Modifier.width(12.dp))
+
+                    Column {
+                        Text(
+                            text = therapyText,
+                            fontSize = 20.sp,
+                            fontFamily = FontFamily(Font(Res.font.Inter)),
+                            fontWeight = FontWeight.Medium,
+                            color = SecondaryColor,
+                        )
+
+                        Text(
+                            text = subHeading,
+                            fontSize = 14.sp,
+                            fontFamily = FontFamily(Font(Res.font.Inter)),
+                            fontWeight = FontWeight.Normal,
+                            color = Color(0xff817777),
+                        )
+
+                    }
+
+                    Spacer(modifier = Modifier.width(12.dp))
+
+                    Box(
+                        modifier =
+                            Modifier
+                                .size(30.dp)
+                                .border(1.dp, WhiteColor, RoundedCornerShape(50))
+                                .clip(RoundedCornerShape(50))
+                                .background(PrimaryColor),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(
+                            painterResource(Res.drawable.back_vect),
+                            contentDescription = "$therapyText illustration",
+                            modifier = Modifier.size(16.dp, 15.dp),
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(24.dp))
+
                 }
 
-                Spacer(modifier = Modifier.width(24.dp))
-            }
-
-            Box(modifier = Modifier
-                .fillMaxHeight()
-                .width(112.dp)
-                .align(alignment = Alignment.CenterEnd)) {
-                Image(
-                    painter = painterResource(illustrationRes),
-                    contentDescription = "$therapyText illustration",
-                    modifier = Modifier.fillMaxSize(),
-                )
             }
         }
+       Image(
+           painter = painterResource(illustrationRes),
+           contentDescription = "$therapyText illustration",
+           modifier = Modifier
+               .offset(y = (-30).dp)
+               .align(Alignment.TopEnd)
+               .size(134.dp, 150.dp),
+       )
     }
 }

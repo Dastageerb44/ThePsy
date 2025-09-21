@@ -202,24 +202,6 @@ private fun QuestionnaireHeader(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Logo placeholder (you can replace this with actual logo)
-        Box(
-            modifier = Modifier.fillMaxWidth(),
-            contentAlignment = Alignment.Center
-        ) {
-            // Logo image
-            Image(
-                painter = painterResource(Res.drawable.logo),
-                contentDescription = "PsyCMp Logo",
-                modifier = Modifier.size(60.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Main title
         Text(
             text = PlatformStringHelper.getQuestionnaireTitle(),
             fontSize = 24.sp,
@@ -232,7 +214,6 @@ private fun QuestionnaireHeader(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Progress bar with updated styling
         LinearProgressIndicator(
             progress = { progress },
             modifier = Modifier
@@ -244,14 +225,13 @@ private fun QuestionnaireHeader(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Question counter
         Text(
             text = PlatformStringHelper.getQuestionCounter(currentStep, totalSteps),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
-            color = SecondaryColor,
+            color = Color(0xff999393),
             fontFamily = FontFamily(Font(Res.font.Inter)),
-            textAlign = TextAlign.Center,
+            textAlign = TextAlign.Start,
             modifier = Modifier.fillMaxWidth()
         )
     }
@@ -275,7 +255,7 @@ private fun QuestionContent(
             text = getLocalizedQuestionText(question),
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
-            color = SecondaryColor,
+            color = Color(0xff827D7D),
             fontFamily = FontFamily(Font(Res.font.Inter)),
             modifier = Modifier.padding(bottom = 24.dp)
         )
@@ -364,7 +344,7 @@ private fun QuestionContent(
         // Submit button below options
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.End
+            horizontalArrangement = Arrangement.Center
         ) {
             Button(
                 onClick = onNext,
