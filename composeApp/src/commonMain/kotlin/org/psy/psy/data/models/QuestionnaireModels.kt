@@ -80,8 +80,7 @@ object QuestionnaireData {
             options = listOf(
                 QuestionOption("female", "Female", textResourceKey = "option_female"),
                 QuestionOption("male", "Male", textResourceKey = "option_male"),
-                QuestionOption("diverse", "Diverse", textResourceKey = "option_diverse"),
-                QuestionOption("specify", "Please Specify", hasSpecifyField = true, textResourceKey = "option_specify")
+                QuestionOption("diverse", "Diverse", hasSpecifyField = true, textResourceKey = "option_specify")
             )
         ),
         Question(
@@ -96,7 +95,7 @@ object QuestionnaireData {
                 QuestionOption("divorced", "Divorced", textResourceKey = "option_divorced"),
                 QuestionOption("widowed", "Widowed", textResourceKey = "option_widowed"),
                 QuestionOption("complicated", "It's Complicated", textResourceKey = "option_complicated"),
-                QuestionOption("specify", "Please Specify", hasSpecifyField = true, textResourceKey = "option_specify")
+              //  QuestionOption("specify", "Please Specify", hasSpecifyField = true, textResourceKey = "option_specify")
             )
         ),
         Question(

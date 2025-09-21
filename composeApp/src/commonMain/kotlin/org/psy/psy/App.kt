@@ -65,7 +65,7 @@ fun App() {
 
             NavHost(
                 navController = navController,
-                startDestination = NavigationScreen.THERAPY_FOR.route
+                startDestination = NavigationScreen.INTRO.route
             ) {
                 composable(NavigationScreen.INTRO.route) {
                     IntroScreen(

@@ -1,5 +1,6 @@
 package org.psy.psy.presentation.screens.questionnaire
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -26,10 +27,14 @@ import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.style.TextAlign
+import org.jetbrains.compose.resources.painterResource
+import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.dropdown_content_description
+import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun getLocalizedOptionText(option: QuestionOption): String {
@@ -85,7 +90,7 @@ fun SingleChoiceQuestion(
                         1.dp,
                         Color(0xFFE5E7EB)
                     ),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(50)
                 ) {
                     Row(
                         modifier = Modifier
@@ -183,7 +188,7 @@ fun MultiChoiceQuestion(
                         1.dp,
                         Color(0xFFE5E7EB)
                     ),
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(50)
                 ) {
                     Row(
                         modifier = Modifier
@@ -465,49 +470,47 @@ fun CompletionScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = "🎉",
-            fontSize = 64.sp
-        )
+
         
         Spacer(modifier = Modifier.height(24.dp))
-        
+
+        Image(
+            painter = painterResource(Res.drawable.logo),
+            contentDescription = "Logo",
+            modifier =
+                Modifier
+                    .size(width = 165.dp, height = 132.dp),
+        )
         Text(
-            text = "Thank you for completing the questionnaire!",
+            text = " That’s it! You’ve Completed the Questionarie",
             fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Normal,
             color = SecondaryColor,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(0.5f),
             fontFamily = FontFamily(Font(Res.font.Inter))
         )
         
         Spacer(modifier = Modifier.height(16.dp))
-        
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        RoundCornerButton(
+            text = "Finish & Get Matched",
+            onClick = {  },
+            width = 250,
+            backgroundColor = PrimaryColor,
+        )
+
         Text(
-            text = "We'll use this information to find the perfect therapist match for you.",
-            fontSize = 14.sp,
-            color = Color(0xFF6B7280),
+            text = "Redo Questionnaire",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Normal,
+            color = Color(0xff827D7D),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(0.5f),
             fontFamily = FontFamily(Font(Res.font.Inter))
         )
-        
-        Spacer(modifier = Modifier.height(32.dp))
-        
-        Button(
-            onClick = onComplete,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = PrimaryColor,
-                contentColor = WhiteColor
-            ),
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(48.dp)
-        ) {
-            Text(
-                text = "Continue to Dashboard",
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = FontFamily(Font(Res.font.Inter))
-            )
-        }
+
     }
 }

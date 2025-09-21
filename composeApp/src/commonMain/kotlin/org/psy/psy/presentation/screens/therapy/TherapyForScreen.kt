@@ -200,7 +200,7 @@ fun TherapyForCard(
            painter = painterResource(illustrationRes),
            contentDescription = "$therapyText illustration",
            modifier = Modifier
-               .offset(y = (-30).dp)
+               .offset(y = (-40).dp)
                .align(Alignment.TopEnd)
                .size(134.dp, 150.dp),
        )

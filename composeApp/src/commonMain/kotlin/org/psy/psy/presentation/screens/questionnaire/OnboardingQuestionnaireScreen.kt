@@ -126,8 +126,6 @@ fun OnboardingQuestionnaireScreen(
                 )
 
                 Spacer(modifier = Modifier.height(32.dp))
-
-                // Question content with animation
                 AnimatedContent(
                     targetState = currentQuestion,
                     transitionSpec = {
@@ -205,7 +203,7 @@ private fun QuestionnaireHeader(
         Text(
             text = PlatformStringHelper.getQuestionnaireTitle(),
             fontSize = 24.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Medium,
             color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
             textAlign = TextAlign.Center,
@@ -256,8 +254,11 @@ private fun QuestionContent(
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xff827D7D),
+            textAlign = TextAlign.Start,
             fontFamily = FontFamily(Font(Res.font.Inter)),
-            modifier = Modifier.padding(bottom = 24.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 24.dp)
         )
 
         when (question.type) {
@@ -377,6 +378,9 @@ private fun QuestionContent(
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
     }
 }
 

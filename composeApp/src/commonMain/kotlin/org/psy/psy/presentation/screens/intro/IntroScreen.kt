@@ -101,6 +101,7 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Top,
                         ) {
+
                             Image(
                                 painter = painterResource(Res.drawable.logo),
                                 contentDescription = "Logo",
