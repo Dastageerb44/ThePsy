@@ -120,18 +120,17 @@ fun App() {
                 }
 
                 SignUpScreen(
-                    userRole = UserSession.userRole.value,
-                    authViewModel = authViewModel,
-                    onSignUpClick = { name, email, phone, password, confirmPassword ->
+                    uiState = uiState,
+                    onSignUpClick = { name, email, phone, password ->
                         authViewModel.signUp(
                             name = name,
                             email = email,
                             phoneNumber = phone.takeIf { it.isNotBlank() },
                             password = password,
-                            confirmPassword = confirmPassword,
                             role = UserSession.userRole.value
                         )
                     },
+                    clearError = authViewModel::clearError,
                     onLoginClick = {
                         navController.navigate("login") {
                             launchSingleTop = true
