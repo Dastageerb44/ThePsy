@@ -75,4 +75,55 @@
     <string name="name_content_description">Name</string>
     <string name="email_content_description">E-Mail</string>
     <string name="phone_content_description">Telefon</string>
+    
+    <!-- Questionnaire Screen -->
+    <string name="questionnaire_title">Lassen Sie uns den richtigen Therapeuten für Sie finden</string>
+    <string name="question_counter">Frage %1$d von %2$d</string>
+    <string name="back_button">Zurück</string>
+    <string name="submit_button">Absenden</string>
+    <string name="next_button">Weiter</string>
+    <string name="complete_button">Abschließen</string>
+    <string name="completion_title">Vielen Dank!</string>
+    <string name="completion_message">Ihre Antworten wurden aufgezeichnet. Wir werden diese Informationen verwenden, um Sie mit dem richtigen Therapeuten zu verbinden.</string>
+    <string name="get_started_questionnaire">Loslegen</string>
+    
+    <!-- Questionnaire Questions -->
+    <string name="question_gender">Mit welchem Geschlecht identifizieren Sie sich?</string>
+    <string name="question_relationship_status">Wie ist Ihr Beziehungsstatus?</string>
+    <string name="question_medications">Nehmen Sie Medikamente ein?</string>
+    <string name="question_age">Wie alt sind Sie?</string>
+    <string name="question_therapy_experience">Haben Sie schon einmal eine Therapie gemacht?</string>
+    <string name="question_chronic_pain">Leiden Sie unter chronischen Schmerzen?</string>
+    <string name="question_last_therapy_attempt">Wann haben Sie das letzte Mal versucht, sich selbst zu verletzen?</string>
+    <string name="question_thinking_factors">Was hat Sie dazu gebracht, über eine Therapie nachzudenken?</string>
+    
+    <!-- Questionnaire Options -->
+    <string name="option_female">Weiblich</string>
+    <string name="option_male">Männlich</string>
+    <string name="option_diverse">Divers</string>
+    <string name="option_please_specify">Bitte angeben</string>
+    <string name="option_single">Single</string>
+    <string name="option_in_relationship">In einer Beziehung</string>
+    <string name="option_married">Verheiratet</string>
+    <string name="option_divorced">Geschieden</string>
+    <string name="option_widowed">Verwitwet</string>
+    <string name="option_complicated">Es ist kompliziert</string>
+    <string name="option_yes">Ja</string>
+    <string name="option_no">Nein</string>
+    <string name="option_24_hours">Weniger als 24 Stunden</string>
+    <string name="option_week">Vor einer Woche</string>
+    <string name="option_month">Vor einem Monat</string>
+    <string name="option_never">Niemals</string>
+    <string name="option_feeling_depressed">Ich fühle mich schon lange deprimiert</string>
+    <string name="option_anxious_worried">Ich fühle mich sehr ängstlich und besorgt</string>
+    <string name="option_panic_attacks">Ich habe Panikattacken</string>
+    <string name="option_trouble_focusing">Ich habe Probleme mich zu konzentrieren und Entscheidungen zu treffen</string>
+    <string name="option_conflict_relationships">Konflikt mit Partner/Ehepartner</string>
+    <string name="option_self_discovery">Selbstfindung oder Selbstverbesserung</string>
+    <string name="option_other">Andere</string>
+    
+    <!-- Questionnaire Placeholders -->
+    <string name="placeholder_specify">Bitte angeben...</string>
+    <string name="placeholder_select_age">Wählen Sie Ihr Alter</string>
+    <string name="dropdown_content_description">Dropdown</string>
 </resources>

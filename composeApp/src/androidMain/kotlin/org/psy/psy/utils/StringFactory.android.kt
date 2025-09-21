@@ -78,6 +78,50 @@ actual object PlatformStringFactory : StringFactory {
     override fun getNameContentDescription(): String = "Name"
     override fun getEmailContentDescription(): String = "Email"
     override fun getPhoneContentDescription(): String = "Phone"
+    
+    // Questionnaire UI
+    override fun getBackButton(): String = "Back"
+    override fun getQuestionnaireTitle(): String = "Questionnaire"
+    override fun getQuestionCounter(current: Int, total: Int): String = "$current of $total"
+    override fun getPlaceholderSpecify(): String = "Please specify"
+    override fun getPlaceholderSelectAge(): String = "Select your age"
+    override fun getDropdownContentDescription(): String = "Dropdown menu"
+    override fun getSubmitButton(): String = "Submit"
+    
+    // Questionnaire Questions
+    override fun getQuestionGender(): String = "What is your gender?"
+    override fun getQuestionRelationshipStatus(): String = "What is your relationship status?"
+    override fun getQuestionMedications(): String = "Are you currently taking any medications?"
+    override fun getQuestionAge(): String = "What is your age?"
+    override fun getQuestionTherapyExperience(): String = "Have you ever been to therapy before?"
+    override fun getQuestionChronicPain(): String = "Do you experience chronic pain?"
+    override fun getQuestionLastTherapyAttempt(): String = "When was your last therapy attempt?"
+    override fun getQuestionThinkingFactors(): String = "What factors are making you think about therapy?"
+    
+    // Questionnaire Options
+    override fun getOptionFemale(): String = "Female"
+    override fun getOptionMale(): String = "Male"
+    override fun getOptionDiverse(): String = "Diverse"
+    override fun getOptionPleaseSpecify(): String = "Please specify"
+    override fun getOptionSingle(): String = "Single"
+    override fun getOptionInRelationship(): String = "In a relationship"
+    override fun getOptionMarried(): String = "Married"
+    override fun getOptionDivorced(): String = "Divorced"
+    override fun getOptionWidowed(): String = "Widowed"
+    override fun getOptionComplicated(): String = "It's complicated"
+    override fun getOptionYes(): String = "Yes"
+    override fun getOptionNo(): String = "No"
+    override fun getOption24Hours(): String = "24 hours"
+    override fun getOptionWeek(): String = "A week"
+    override fun getOptionMonth(): String = "A month"
+    override fun getOptionNever(): String = "Never"
+    override fun getOptionFeelingDepressed(): String = "Feeling depressed"
+    override fun getOptionAnxiousWorried(): String = "Feeling anxious or worried"
+    override fun getOptionPanicAttacks(): String = "Panic attacks"
+    override fun getOptionTroubleFocusing(): String = "Trouble focusing"
+    override fun getOptionConflictRelationships(): String = "Conflict in relationships"
+    override fun getOptionSelfDiscovery(): String = "Self-discovery"
+    override fun getOptionOther(): String = "Other"
 }
 
 /**

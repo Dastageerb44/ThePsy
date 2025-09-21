@@ -49,6 +49,44 @@ import psycmp.composeapp.generated.resources.signup_error_title
 import psycmp.composeapp.generated.resources.name_content_description
 import psycmp.composeapp.generated.resources.email_content_description
 import psycmp.composeapp.generated.resources.phone_content_description
+import psycmp.composeapp.generated.resources.back_button
+import psycmp.composeapp.generated.resources.questionnaire_title
+import psycmp.composeapp.generated.resources.question_counter
+import psycmp.composeapp.generated.resources.submit_button
+import psycmp.composeapp.generated.resources.placeholder_specify
+import psycmp.composeapp.generated.resources.placeholder_select_age
+import psycmp.composeapp.generated.resources.dropdown_content_description
+import psycmp.composeapp.generated.resources.question_gender
+import psycmp.composeapp.generated.resources.question_relationship_status
+import psycmp.composeapp.generated.resources.question_medications
+import psycmp.composeapp.generated.resources.question_age
+import psycmp.composeapp.generated.resources.question_therapy_experience
+import psycmp.composeapp.generated.resources.question_chronic_pain
+import psycmp.composeapp.generated.resources.question_last_therapy_attempt
+import psycmp.composeapp.generated.resources.question_thinking_factors
+import psycmp.composeapp.generated.resources.option_female
+import psycmp.composeapp.generated.resources.option_male
+import psycmp.composeapp.generated.resources.option_diverse
+import psycmp.composeapp.generated.resources.option_please_specify
+import psycmp.composeapp.generated.resources.option_single
+import psycmp.composeapp.generated.resources.option_in_relationship
+import psycmp.composeapp.generated.resources.option_married
+import psycmp.composeapp.generated.resources.option_divorced
+import psycmp.composeapp.generated.resources.option_widowed
+import psycmp.composeapp.generated.resources.option_complicated
+import psycmp.composeapp.generated.resources.option_yes
+import psycmp.composeapp.generated.resources.option_no
+import psycmp.composeapp.generated.resources.option_24_hours
+import psycmp.composeapp.generated.resources.option_week
+import psycmp.composeapp.generated.resources.option_month
+import psycmp.composeapp.generated.resources.option_never
+import psycmp.composeapp.generated.resources.option_feeling_depressed
+import psycmp.composeapp.generated.resources.option_anxious_worried
+import psycmp.composeapp.generated.resources.option_panic_attacks
+import psycmp.composeapp.generated.resources.option_trouble_focusing
+import psycmp.composeapp.generated.resources.option_conflict_relationships
+import psycmp.composeapp.generated.resources.option_self_discovery
+import psycmp.composeapp.generated.resources.option_other
 
 /**
  * Platform-agnostic string helper that provides a unified interface
@@ -426,6 +464,313 @@ object PlatformStringHelper {
         return when (getPlatform()) {
             Platform.WEB -> PlatformStringFactory.getPhoneContentDescription()
             Platform.ANDROID, Platform.IOS -> stringResource(Res.string.phone_content_description)
+        }
+    }
+    
+    // Questionnaire UI
+    @Composable
+    fun getBackButton(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getBackButton()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.back_button)
+        }
+    }
+    
+    @Composable
+    fun getQuestionnaireTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionnaireTitle()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.questionnaire_title)
+        }
+    }
+    
+    @Composable
+    fun getQuestionCounter(current: Int, total: Int): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionCounter(current, total)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_counter, current, total)
+        }
+    }
+
+    @Composable
+    fun getSubmitButton(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getSubmitButton()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.submit_button)
+        }
+    }
+
+    @Composable
+    fun getPlaceholderSpecify(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getPlaceholderSpecify()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.placeholder_specify)
+        }
+    }
+    
+    @Composable
+    fun getPlaceholderSelectAge(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getPlaceholderSelectAge()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.placeholder_select_age)
+        }
+    }
+    
+    @Composable
+    fun getDropdownContentDescription(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getDropdownContentDescription()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.dropdown_content_description)
+        }
+    }
+    
+    // Questionnaire Questions
+    @Composable
+    fun getQuestionGender(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionGender()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_gender)
+        }
+    }
+    
+    @Composable
+    fun getQuestionRelationshipStatus(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionRelationshipStatus()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_relationship_status)
+        }
+    }
+    
+    @Composable
+    fun getQuestionMedications(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionMedications()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_medications)
+        }
+    }
+    
+    @Composable
+    fun getQuestionAge(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionAge()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_age)
+        }
+    }
+    
+    @Composable
+    fun getQuestionTherapyExperience(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionTherapyExperience()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_therapy_experience)
+        }
+    }
+    
+    @Composable
+    fun getQuestionChronicPain(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionChronicPain()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_chronic_pain)
+        }
+    }
+    
+    @Composable
+    fun getQuestionLastTherapyAttempt(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionLastTherapyAttempt()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_last_therapy_attempt)
+        }
+    }
+    
+    @Composable
+    fun getQuestionThinkingFactors(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getQuestionThinkingFactors()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_thinking_factors)
+        }
+    }
+    
+    // Questionnaire Options
+    @Composable
+    fun getOptionFemale(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionFemale()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_female)
+        }
+    }
+    
+    @Composable
+    fun getOptionMale(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionMale()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_male)
+        }
+    }
+    
+    @Composable
+    fun getOptionDiverse(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionDiverse()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_diverse)
+        }
+    }
+    
+    @Composable
+    fun getOptionPleaseSpecify(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionPleaseSpecify()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_please_specify)
+        }
+    }
+    
+    @Composable
+    fun getOptionSingle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionSingle()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_single)
+        }
+    }
+    
+    @Composable
+    fun getOptionInRelationship(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionInRelationship()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_in_relationship)
+        }
+    }
+    
+    @Composable
+    fun getOptionMarried(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionMarried()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_married)
+        }
+    }
+    
+    @Composable
+    fun getOptionDivorced(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionDivorced()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_divorced)
+        }
+    }
+    
+    @Composable
+    fun getOptionWidowed(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionWidowed()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_widowed)
+        }
+    }
+    
+    @Composable
+    fun getOptionComplicated(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionComplicated()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_complicated)
+        }
+    }
+    
+    @Composable
+    fun getOptionYes(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionYes()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_yes)
+        }
+    }
+    
+    @Composable
+    fun getOptionNo(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionNo()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_no)
+        }
+    }
+    
+    @Composable
+    fun getOption24Hours(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOption24Hours()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_24_hours)
+        }
+    }
+    
+    @Composable
+    fun getOptionWeek(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionWeek()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_week)
+        }
+    }
+    
+    @Composable
+    fun getOptionMonth(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionMonth()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_month)
+        }
+    }
+    
+    @Composable
+    fun getOptionNever(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionNever()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_never)
+        }
+    }
+    
+    @Composable
+    fun getOptionFeelingDepressed(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionFeelingDepressed()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_feeling_depressed)
+        }
+    }
+    
+    @Composable
+    fun getOptionAnxiousWorried(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionAnxiousWorried()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_anxious_worried)
+        }
+    }
+    
+    @Composable
+    fun getOptionPanicAttacks(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionPanicAttacks()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_panic_attacks)
+        }
+    }
+    
+    @Composable
+    fun getOptionTroubleFocusing(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionTroubleFocusing()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_trouble_focusing)
+        }
+    }
+    
+    @Composable
+    fun getOptionConflictRelationships(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionConflictRelationships()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_conflict_relationships)
+        }
+    }
+    
+    @Composable
+    fun getOptionSelfDiscovery(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionSelfDiscovery()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_self_discovery)
+        }
+    }
+    
+    @Composable
+    fun getOptionOther(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> PlatformStringFactory.getOptionOther()
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.option_other)
         }
     }
 }

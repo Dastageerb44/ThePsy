@@ -75,4 +75,55 @@
     <string name="name_content_description">Name</string>
     <string name="email_content_description">Email</string>
     <string name="phone_content_description">Phone</string>
+    
+    <!-- Questionnaire Screen -->
+    <string name="questionnaire_title">Let us find the right therapist for you</string>
+    <string name="question_counter">Question %1$d of %2$d</string>
+    <string name="back_button">Back</string>
+    <string name="submit_button">Submit</string>
+    <string name="next_button">Next</string>
+    <string name="complete_button">Complete</string>
+    <string name="completion_title">Thank you!</string>
+    <string name="completion_message">Your responses have been recorded. We\'ll use this information to match you with the right therapist.</string>
+    <string name="get_started_questionnaire">Get Started</string>
+    
+    <!-- Questionnaire Questions -->
+    <string name="question_gender">Which gender do you identify with?</string>
+    <string name="question_relationship_status">What is your relationship status?</string>
+    <string name="question_medications">Do you take any medications?</string>
+    <string name="question_age">How old are you?</string>
+    <string name="question_therapy_experience">Have you ever taken therapy before?</string>
+    <string name="question_chronic_pain">Do you experience chronic pain?</string>
+    <string name="question_last_therapy_attempt">When was the last time you attempted to harm yourself?</string>
+    <string name="question_thinking_factors">What prompted you to think about therapy?</string>
+    
+    <!-- Questionnaire Options -->
+    <string name="option_female">Female</string>
+    <string name="option_male">Male</string>
+    <string name="option_diverse">Diverse</string>
+    <string name="option_please_specify">Please Specify</string>
+    <string name="option_single">Single</string>
+    <string name="option_in_relationship">In a relationship</string>
+    <string name="option_married">Married</string>
+    <string name="option_divorced">Divorced</string>
+    <string name="option_widowed">Widowed</string>
+    <string name="option_complicated">It\'s Complicated</string>
+    <string name="option_yes">Yes</string>
+    <string name="option_no">No</string>
+    <string name="option_24_hours">Less than 24 hours</string>
+    <string name="option_week">A week ago</string>
+    <string name="option_month">One month ago</string>
+    <string name="option_never">Never</string>
+    <string name="option_feeling_depressed">I have been feeling depressed for long</string>
+    <string name="option_anxious_worried">I feel very anxious and worried</string>
+    <string name="option_panic_attacks">I feel facing panic attacks</string>
+    <string name="option_trouble_focusing">I\'m having trouble focusing and making decisions</string>
+    <string name="option_conflict_relationships">Conflict with partner/spouse</string>
+    <string name="option_self_discovery">Self discovery or self improvement</string>
+    <string name="option_other">Other</string>
+    
+    <!-- Questionnaire Placeholders -->
+    <string name="placeholder_specify">Please specify...</string>
+    <string name="placeholder_select_age">Select your age</string>
+    <string name="dropdown_content_description">Dropdown</string>
 </resources>

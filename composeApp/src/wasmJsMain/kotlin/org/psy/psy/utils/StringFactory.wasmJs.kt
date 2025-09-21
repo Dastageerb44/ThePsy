@@ -71,7 +71,51 @@ actual object PlatformStringFactory : StringFactory {
         "signup_error_title" to "Sign Up Error",
         "name_content_description" to "Name",
         "email_content_description" to "Email",
-        "phone_content_description" to "Phone"
+        "phone_content_description" to "Phone",
+        
+        // Questionnaire UI
+        "back_button" to "Back",
+        "questionnaire_title" to "Let us find the right therapist for you",
+        "question_counter" to "Question %1\$d of %2\$d",
+        "placeholder_specify" to "Please specify",
+        "placeholder_select_age" to "Select your age",
+        "dropdown_content_description" to "Dropdown",
+        "submit_button" to "Submit",
+        
+        // Questionnaire Questions
+        "question_gender" to "What is your gender?",
+        "question_relationship_status" to "What is your relationship status?",
+        "question_medications" to "Are you currently taking any medications?",
+        "question_age" to "What is your age?",
+        "question_therapy_experience" to "Have you ever been to therapy before?",
+        "question_chronic_pain" to "Do you experience chronic pain?",
+        "question_last_therapy_attempt" to "When was your last therapy attempt?",
+        "question_thinking_factors" to "What factors are making you think about therapy?",
+        
+        // Questionnaire Options
+        "option_female" to "Female",
+        "option_male" to "Male",
+        "option_diverse" to "Diverse",
+        "option_please_specify" to "Please specify",
+        "option_single" to "Single",
+        "option_in_relationship" to "In a relationship",
+        "option_married" to "Married",
+        "option_divorced" to "Divorced",
+        "option_widowed" to "Widowed",
+        "option_complicated" to "It's complicated",
+        "option_yes" to "Yes",
+        "option_no" to "No",
+        "option_24_hours" to "24 hours",
+        "option_week" to "A week",
+        "option_month" to "A month",
+        "option_never" to "Never",
+        "option_feeling_depressed" to "Feeling depressed",
+        "option_anxious_worried" to "Feeling anxious or worried",
+        "option_panic_attacks" to "Panic attacks",
+        "option_trouble_focusing" to "Trouble focusing",
+        "option_conflict_relationships" to "Conflict in relationships",
+        "option_self_discovery" to "Self-discovery",
+        "option_other" to "Other"
     )
     
     private val germanStrings = mapOf(
@@ -139,7 +183,51 @@ actual object PlatformStringFactory : StringFactory {
         "signup_error_title" to "Registrierungsfehler",
         "name_content_description" to "Name",
         "email_content_description" to "E-Mail",
-        "phone_content_description" to "Telefon"
+        "phone_content_description" to "Telefon",
+        
+        // Questionnaire UI
+        "back_button" to "Zurück",
+        "questionnaire_title" to "Lassen Sie uns den richtigen Therapeuten für Sie finden",
+        "question_counter" to "Frage %1\$d von %2\$d",
+        "placeholder_specify" to "Bitte angeben",
+        "placeholder_select_age" to "Wählen Sie Ihr Alter",
+        "dropdown_content_description" to "Dropdown",
+        "submit_button" to "Absenden",
+        
+        // Questionnaire Questions
+        "question_gender" to "Welches Geschlecht haben Sie?",
+        "question_relationship_status" to "Wie ist Ihr Beziehungsstatus?",
+        "question_medications" to "Nehmen Sie derzeit Medikamente ein?",
+        "question_age" to "Wie alt sind Sie?",
+        "question_therapy_experience" to "Waren Sie schon einmal in Therapie?",
+        "question_chronic_pain" to "Leiden Sie unter chronischen Schmerzen?",
+        "question_last_therapy_attempt" to "Wann war Ihr letzter Therapieversuch?",
+        "question_thinking_factors" to "Welche Faktoren bringen Sie dazu, über eine Therapie nachzudenken?",
+        
+        // Questionnaire Options
+        "option_female" to "Weiblich",
+        "option_male" to "Männlich",
+        "option_diverse" to "Divers",
+        "option_please_specify" to "Bitte angeben",
+        "option_single" to "Single",
+        "option_in_relationship" to "In einer Beziehung",
+        "option_married" to "Verheiratet",
+        "option_divorced" to "Geschieden",
+        "option_widowed" to "Verwitwet",
+        "option_complicated" to "Es ist kompliziert",
+        "option_yes" to "Ja",
+        "option_no" to "Nein",
+        "option_24_hours" to "24 Stunden",
+        "option_week" to "Eine Woche",
+        "option_month" to "Ein Monat",
+        "option_never" to "Nie",
+        "option_feeling_depressed" to "Sich deprimiert fühlen",
+        "option_anxious_worried" to "Sich ängstlich oder besorgt fühlen",
+        "option_panic_attacks" to "Panikattacken",
+        "option_trouble_focusing" to "Konzentrationsschwierigkeiten",
+        "option_conflict_relationships" to "Konflikte in Beziehungen",
+        "option_self_discovery" to "Selbstfindung",
+        "option_other" to "Andere"
     )
     
     private fun getCurrentLanguage(): String {
@@ -219,4 +307,48 @@ actual object PlatformStringFactory : StringFactory {
     override fun getNameContentDescription(): String = getString("name_content_description")
     override fun getEmailContentDescription(): String = getString("email_content_description")
     override fun getPhoneContentDescription(): String = getString("phone_content_description")
+    
+    // Questionnaire UI
+    override fun getBackButton(): String = getString("back_button")
+    override fun getQuestionnaireTitle(): String = getString("questionnaire_title")
+    override fun getQuestionCounter(current: Int, total: Int): String = getString("question_counter").replace("%1\$d", current.toString()).replace("%2\$d", total.toString())
+    override fun getPlaceholderSpecify(): String = getString("placeholder_specify")
+    override fun getPlaceholderSelectAge(): String = getString("placeholder_select_age")
+    override fun getDropdownContentDescription(): String = getString("dropdown_content_description")
+    override fun getSubmitButton(): String = getString("submit_button")
+    
+    // Questionnaire Questions
+    override fun getQuestionGender(): String = getString("question_gender")
+    override fun getQuestionRelationshipStatus(): String = getString("question_relationship_status")
+    override fun getQuestionMedications(): String = getString("question_medications")
+    override fun getQuestionAge(): String = getString("question_age")
+    override fun getQuestionTherapyExperience(): String = getString("question_therapy_experience")
+    override fun getQuestionChronicPain(): String = getString("question_chronic_pain")
+    override fun getQuestionLastTherapyAttempt(): String = getString("question_last_therapy_attempt")
+    override fun getQuestionThinkingFactors(): String = getString("question_thinking_factors")
+    
+    // Questionnaire Options
+    override fun getOptionFemale(): String = getString("option_female")
+    override fun getOptionMale(): String = getString("option_male")
+    override fun getOptionDiverse(): String = getString("option_diverse")
+    override fun getOptionPleaseSpecify(): String = getString("option_please_specify")
+    override fun getOptionSingle(): String = getString("option_single")
+    override fun getOptionInRelationship(): String = getString("option_in_relationship")
+    override fun getOptionMarried(): String = getString("option_married")
+    override fun getOptionDivorced(): String = getString("option_divorced")
+    override fun getOptionWidowed(): String = getString("option_widowed")
+    override fun getOptionComplicated(): String = getString("option_complicated")
+    override fun getOptionYes(): String = getString("option_yes")
+    override fun getOptionNo(): String = getString("option_no")
+    override fun getOption24Hours(): String = getString("option_24_hours")
+    override fun getOptionWeek(): String = getString("option_week")
+    override fun getOptionMonth(): String = getString("option_month")
+    override fun getOptionNever(): String = getString("option_never")
+    override fun getOptionFeelingDepressed(): String = getString("option_feeling_depressed")
+    override fun getOptionAnxiousWorried(): String = getString("option_anxious_worried")
+    override fun getOptionPanicAttacks(): String = getString("option_panic_attacks")
+    override fun getOptionTroubleFocusing(): String = getString("option_trouble_focusing")
+    override fun getOptionConflictRelationships(): String = getString("option_conflict_relationships")
+    override fun getOptionSelfDiscovery(): String = getString("option_self_discovery")
+    override fun getOptionOther(): String = getString("option_other")
 }

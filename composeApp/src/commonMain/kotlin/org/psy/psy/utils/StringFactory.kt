@@ -70,6 +70,50 @@ interface StringFactory {
     fun getNameContentDescription(): String
     fun getEmailContentDescription(): String
     fun getPhoneContentDescription(): String
+    
+    // Questionnaire UI
+    fun getBackButton(): String
+    fun getQuestionnaireTitle(): String
+    fun getQuestionCounter(current: Int, total: Int): String
+    fun getPlaceholderSpecify(): String
+    fun getPlaceholderSelectAge(): String
+    fun getDropdownContentDescription(): String
+    fun getSubmitButton(): String
+    
+    // Questionnaire Questions
+    fun getQuestionGender(): String
+    fun getQuestionRelationshipStatus(): String
+    fun getQuestionMedications(): String
+    fun getQuestionAge(): String
+    fun getQuestionTherapyExperience(): String
+    fun getQuestionChronicPain(): String
+    fun getQuestionLastTherapyAttempt(): String
+    fun getQuestionThinkingFactors(): String
+    
+    // Questionnaire Options
+    fun getOptionFemale(): String
+    fun getOptionMale(): String
+    fun getOptionDiverse(): String
+    fun getOptionPleaseSpecify(): String
+    fun getOptionSingle(): String
+    fun getOptionInRelationship(): String
+    fun getOptionMarried(): String
+    fun getOptionDivorced(): String
+    fun getOptionWidowed(): String
+    fun getOptionComplicated(): String
+    fun getOptionYes(): String
+    fun getOptionNo(): String
+    fun getOption24Hours(): String
+    fun getOptionWeek(): String
+    fun getOptionMonth(): String
+    fun getOptionNever(): String
+    fun getOptionFeelingDepressed(): String
+    fun getOptionAnxiousWorried(): String
+    fun getOptionPanicAttacks(): String
+    fun getOptionTroubleFocusing(): String
+    fun getOptionConflictRelationships(): String
+    fun getOptionSelfDiscovery(): String
+    fun getOptionOther(): String
 }
 
 /**

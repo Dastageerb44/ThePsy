@@ -4,8 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -25,8 +24,31 @@ import org.psy.psy.data.models.QuestionOption
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
+import androidx.compose.runtime.Composable
+import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
+
+@Composable
+fun getLocalizedOptionText(option: QuestionOption): String {
+    return when (option.textResourceKey) {
+        "option_female" -> PlatformStringHelper.getOptionFemale()
+        "option_male" -> PlatformStringHelper.getOptionMale()
+        "option_diverse" -> PlatformStringHelper.getOptionDiverse()
+        "option_specify" -> PlatformStringHelper.getOptionPleaseSpecify()
+        "option_single" -> PlatformStringHelper.getOptionSingle()
+        "option_relationship" -> PlatformStringHelper.getOptionInRelationship()
+        "option_married" -> PlatformStringHelper.getOptionMarried()
+        "option_divorced" -> PlatformStringHelper.getOptionDivorced()
+        "option_widowed" -> PlatformStringHelper.getOptionWidowed()
+        "option_complicated" -> PlatformStringHelper.getOptionComplicated()
+        "option_yes" -> PlatformStringHelper.getOptionYes()
+        "option_no" -> PlatformStringHelper.getOptionNo()
+        "option_never" -> PlatformStringHelper.getOptionNever()
+        "option_other" -> PlatformStringHelper.getOptionOther()
+        else -> option.text
+    }
+}
 
 @Composable
 fun SingleChoiceQuestion(
@@ -71,7 +93,7 @@ fun SingleChoiceQuestion(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = option.text,
+                            text = getLocalizedOptionText(option),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
@@ -100,7 +122,7 @@ fun SingleChoiceQuestion(
                         },
                         placeholder = {
                             Text(
-                                text = "Please specify...",
+                                text = PlatformStringHelper.getPlaceholderSpecify(),
                                 color = Color(0xFF9CA3AF),
                                 fontFamily = FontFamily(Font(Res.font.Inter))
                             )
@@ -169,7 +191,7 @@ fun MultiChoiceQuestion(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = option.text,
+                            text = getLocalizedOptionText(option),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
@@ -198,7 +220,7 @@ fun MultiChoiceQuestion(
                         },
                         placeholder = {
                             Text(
-                                text = "Please specify...",
+                                text = PlatformStringHelper.getPlaceholderSpecify(),
                                 color = Color(0xFF9CA3AF),
                                 fontFamily = FontFamily(Font(Res.font.Inter))
                             )
@@ -261,7 +283,7 @@ fun YesNoQuestion(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = option.text,
+                            text = getLocalizedOptionText(option),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
@@ -319,7 +341,7 @@ fun YesNoSpecifyQuestion(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = option.text,
+                            text = getLocalizedOptionText(option),
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium,
                             color = if (isSelected) WhiteColor else SecondaryColor,
@@ -341,7 +363,7 @@ fun YesNoSpecifyQuestion(
                 },
                 placeholder = {
                     Text(
-                        text = "Please specify...",
+                        text = PlatformStringHelper.getPlaceholderSpecify(),
                         color = Color(0xFF9CA3AF),
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
@@ -385,7 +407,7 @@ fun DropdownQuestion(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = selectedValue ?: "Select your age",
+                    text = selectedValue ?: PlatformStringHelper.getPlaceholderSelectAge(),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (selectedValue != null) SecondaryColor else Color(0xFF9CA3AF),
@@ -394,7 +416,7 @@ fun DropdownQuestion(
                 
                 Icon(
                     imageVector = Icons.Default.ArrowDropDown,
-                    contentDescription = "Dropdown",
+                    contentDescription = PlatformStringHelper.getDropdownContentDescription(),
                     tint = SecondaryColor
                 )
             }
@@ -407,22 +429,21 @@ fun DropdownQuestion(
                 .fillMaxWidth()
                 .heightIn(max = 200.dp)
         ) {
-            LazyColumn {
-                items(options) { option ->
-                    DropdownMenuItem(
-                        text = {
-                            Text(
-                                text = option.text,
-                                fontSize = 14.sp,
-                                fontFamily = FontFamily(Font(Res.font.Inter))
-                            )
-                        },
-                        onClick = {
-                            onSelectionChanged(option.text)
-                            expanded = false
-                        }
-                    )
-                }
+            options.forEach { option ->
+                val localizedText = getLocalizedOptionText(option)
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = localizedText,
+                            fontSize = 14.sp,
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                    },
+                    onClick = {
+                        onSelectionChanged(localizedText)
+                        expanded = false
+                    }
+                )
             }
         }
     }

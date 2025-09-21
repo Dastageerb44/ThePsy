@@ -41,11 +41,29 @@ import org.psy.psy.ui.theme.BackgroundColor
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
+import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Bold
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.logo
+
+@Composable
+fun getLocalizedQuestionText(question: Question): String {
+    return when (question.textResourceKey) {
+        "question_gender" -> PlatformStringHelper.getQuestionGender()
+        "question_relationship" -> PlatformStringHelper.getQuestionRelationshipStatus()
+        "question_medications" -> PlatformStringHelper.getQuestionMedications()
+        "question_age" -> PlatformStringHelper.getQuestionAge()
+        "question_therapy_experience" -> PlatformStringHelper.getQuestionTherapyExperience()
+        "question_chronic_pain" -> PlatformStringHelper.getQuestionChronicPain()
+        "question_last_therapy_attempt" -> PlatformStringHelper.getQuestionLastTherapyAttempt()
+        "question_thinking_factors" -> PlatformStringHelper.getQuestionThinkingFactors()
+        else -> question.text
+    }
+}
+
+
 
 @Composable
 fun OnboardingQuestionnaireScreen(
@@ -176,7 +194,7 @@ private fun QuestionnaireHeader(
             IconButton(onClick = onBack) {
                 Icon(
                     imageVector = Icons.Default.ArrowBackIosNew,
-                    contentDescription = "Back",
+                    contentDescription = PlatformStringHelper.getBackButton(),
                     tint = SecondaryColor
                 )
             }
@@ -201,7 +219,7 @@ private fun QuestionnaireHeader(
 
         // Main title
         Text(
-            text = "Let us find the right therapist for you",
+            text = PlatformStringHelper.getQuestionnaireTitle(),
             fontSize = 24.sp,
             fontWeight = FontWeight.SemiBold,
             color = SecondaryColor,
@@ -226,7 +244,7 @@ private fun QuestionnaireHeader(
 
         // Question counter
         Text(
-            text = "Question $currentStep of $totalSteps",
+            text = PlatformStringHelper.getQuestionCounter(currentStep, totalSteps),
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
@@ -252,7 +270,7 @@ private fun QuestionContent(
             .verticalScroll(rememberScrollState())
     ) {
         Text(
-            text = question.text,
+            text = getLocalizedQuestionText(question),
             fontSize = 20.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
@@ -370,7 +388,7 @@ private fun QuestionContent(
                     )
             ) {
                 Text(
-                    text = "Submit",
+                    text = PlatformStringHelper.getSubmitButton(),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     fontFamily = FontFamily(Font(Res.font.Inter))
