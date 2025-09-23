@@ -634,8 +634,8 @@ object PlatformStringHelper {
     @Composable
     fun getClientOnboarding3Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Book sessions, track progress, and begin your journey to better mental health."
-            Platform.ANDROID, Platform.IOS -> "Book sessions, track progress, and begin your journey to better mental health."
+            Platform.WEB ->  WebStringFactory.getString(Res.string.client_onboarding_3_description)
+            Platform.ANDROID, Platform.IOS -> stringResource( Res.string.client_onboarding_3_description)
         }
     }
     
@@ -686,7 +686,7 @@ object PlatformStringHelper {
             Platform.ANDROID, Platform.IOS -> "Manage appointments, conduct sessions, and make a difference in people's lives."
         }
     }
-    
+
     @Composable
     fun getPhonePlaceholder(): String {
         return when (getPlatform()) {

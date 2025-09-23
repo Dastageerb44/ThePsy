@@ -144,7 +144,7 @@ fun App() {
                         UserSession.userEmail.value
                     ) {
                         if (uiState.showEmailVerificationMessage && UserSession.userEmail.value.isNotEmpty()) {
-                            navController.navigate(NavigationScreen.EMAIL_VERIFICATION)
+                            navController.navigate(NavigationScreen.EMAIL_VERIFICATION.route)
                             {
                                 launchSingleTop = true
                             }
@@ -180,11 +180,10 @@ fun App() {
                         userEmail = UserSession.userEmail.value ?: "",
                         onOkClick = {
                             authViewModel.dismissEmailVerificationMessage()
-                            navController.navigate(NavigationScreen.LOGIN.route)
-                            {
-                                popUpTo(
-                                    NavigationScreen.SIGNUP
-                                ) { inclusive = true }
+                            navController.navigate(NavigationScreen.LOGIN.route) {
+                                {
+                                    launchSingleTop = true
+                                }
                             }
                         }
                     )

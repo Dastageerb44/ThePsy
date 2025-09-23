@@ -362,13 +362,13 @@ fun SignUpScreen(
                 text = PlatformStringHelper.getSignupTitle(),
                 onClick = { 
                     onSignUpClick(
+                        name,
                         email,
                         password,
-                        name,
                         phoneNumber,
                     )
                 },
-                width = 145,
+                width = 185,
                 backgroundColor = PrimaryColor,
                 isEnabled = !uiState.isLoading && isTermsAccepted && name.isNotBlank() && email.isNotBlank() && 
                            phoneNumber.isNotBlank() && password.isNotBlank() && 

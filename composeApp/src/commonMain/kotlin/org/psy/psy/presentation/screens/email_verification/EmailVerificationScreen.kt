@@ -32,7 +32,7 @@ fun EmailVerificationScreen(
     PsyCMpTheme {
         Surface(
             modifier = modifier.fillMaxSize(),
-            color = Color(0xffAAD7D9)
+            color = Color.White
         ) {
             Column(
                 modifier = Modifier
@@ -66,7 +66,7 @@ fun EmailVerificationScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
+                        containerColor = Color.White
                     )
                 ) {
                     Column(
