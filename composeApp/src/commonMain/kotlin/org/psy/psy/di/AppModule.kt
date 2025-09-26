@@ -14,6 +14,7 @@ import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
+import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 
 val appModule = module {
@@ -57,9 +58,10 @@ val appModule = module {
     single<SignInUseCase> { SignInUseCase(get()) }
     single<GetCurrentUserUseCase> { GetCurrentUserUseCase(get()) }
     single<LogoutUseCase> { LogoutUseCase(get()) }
+    single<UpdateUserQuestionnaireAnswersUseCase> { UpdateUserQuestionnaireAnswersUseCase(get()) }
     
     // Presentation Layer
-    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get()) }
+    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get()) }
 
 
 }

@@ -17,6 +17,8 @@ data class User(
     val phoneNumber: String? = null,
     val gender: String? = null,
     val genderOther: String? = null, // For when "Other" is selected
+    val therapyType: String? = null, // "individual" or "couple"
+    val questionnaireAnswers: QuestionnaireAnswers? = null, // Completed questionnaire answers
     val isEmailVerified: Boolean = false,
     val createdAt: Long = TimeProvider.currentTimeMillis(),
 )
@@ -44,5 +46,26 @@ data class RegisterUserData(
     val phoneNumber: String?,
     val gender: String?,
     val genderOther: String?,
+    val therapyType: String? = null, // "individual" or "couple"
     val role: UserRole
+)
+
+/**
+ * Represents a questionnaire answer pair (optionId, customValue)
+ * - optionId: The ID of the selected option (for localization)
+ * - customValue: Custom text for "specify" fields, null for regular options
+ */
+@Serializable
+data class QuestionnaireAnswerPair(
+    val optionId: String,
+    val customValue: String? = null
+)
+
+/**
+ * Represents questionnaire answers in array format
+ * Each question can have multiple answers (for multi-choice questions)
+ */
+@Serializable
+data class QuestionnaireAnswers(
+    val answers: List<QuestionnaireAnswerPair>
 )

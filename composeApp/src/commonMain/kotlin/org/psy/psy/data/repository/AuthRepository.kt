@@ -1,10 +1,12 @@
 package org.psy.psy.data.repository
 
+import kotlinx.serialization.json.Json
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.data.remote.FirebaseApiService
 import org.psy.psy.data.remote.dto.*
 import org.psy.psy.domain.model.AuthResult
+import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.domain.model.User
 import org.psy.psy.domain.repository.AuthRepository as DomainAuthRepository
@@ -37,6 +39,7 @@ class AuthRepositoryImpl(
                     phoneNumber = userData.phoneNumber,
                     gender = userData.gender,
                     genderOther = userData.genderOther,
+                    therapyType = userData.therapyType,
                     isEmailVerified = false
                 )
                 
@@ -207,6 +210,22 @@ class AuthRepositoryImpl(
         }
     }
     
+    override suspend fun updateUserQuestionnaireAnswers(uid: String, answers: QuestionnaireAnswers): Boolean {
+        return try {
+            val user = currentUser ?: return false
+            val updatedUser = user.copy(questionnaireAnswers = answers)
+            val firestoreUser = createFirestoreUserDocument(updatedUser)
+            val success = firebaseApiService.saveUserToFirestore(uid, firestoreUser)
+            if (success) {
+                currentUser = updatedUser
+                localStorageService.saveUserData(updatedUser)
+            }
+            success
+        } catch (e: Exception) {
+            false
+        }
+    }
+    
     private fun createFirestoreUserDocument(user: User): FirestoreUserDocument {
         return FirestoreUserDocument(
             fields = FirestoreUserFields(
@@ -215,6 +234,12 @@ class AuthRepositoryImpl(
                 displayName = FirestoreStringValue(user.displayName),
                 role = FirestoreStringValue(user.role.name),
                 phoneNumber = user.phoneNumber?.let { FirestoreStringValue(it) },
+                gender = user.gender?.let { FirestoreStringValue(it) },
+                genderOther = user.genderOther?.let { FirestoreStringValue(it) },
+                therapyType = user.therapyType?.let { FirestoreStringValue(it) },
+                questionnaireAnswers = user.questionnaireAnswers?.let { 
+                    FirestoreStringValue(Json.encodeToString(QuestionnaireAnswers.serializer(), it))
+                },
                 isEmailVerified = FirestoreBooleanValue(user.isEmailVerified),
                 createdAt = FirestoreIntegerValue(user.createdAt.toString())
             )
@@ -229,6 +254,16 @@ class AuthRepositoryImpl(
             displayName = fields.displayName.stringValue,
             role = UserRole.valueOf(fields.role.stringValue),
             phoneNumber = fields.phoneNumber?.stringValue,
+            gender = fields.gender?.stringValue,
+            genderOther = fields.genderOther?.stringValue,
+            therapyType = fields.therapyType?.stringValue,
+            questionnaireAnswers = fields.questionnaireAnswers?.stringValue?.let { jsonString ->
+                try {
+                    Json.decodeFromString(QuestionnaireAnswers.serializer(), jsonString)
+                } catch (e: Exception) {
+                    null
+                }
+            },
             isEmailVerified = fields.isEmailVerified.booleanValue,
             createdAt = fields.createdAt.integerValue.toLong()
         )

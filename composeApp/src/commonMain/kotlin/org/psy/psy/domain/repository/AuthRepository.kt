@@ -1,6 +1,7 @@
 package org.psy.psy.domain.repository
 
 import org.psy.psy.domain.model.AuthResult
+import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.domain.model.User
 
@@ -17,4 +18,5 @@ interface AuthRepository {
     suspend fun refreshToken(refreshToken: String): AuthResult
     suspend fun saveUserToFirestore(user: User): Boolean
     suspend fun getUserFromFirestore(uid: String): User?
+    suspend fun updateUserQuestionnaireAnswers(uid: String, answers: QuestionnaireAnswers): Boolean
 }

@@ -21,6 +21,12 @@ import org.psy.psy.data.models.UserRole
 import org.psy.psy.presentation.screens.dashboard.AdminDashboard
 import org.psy.psy.presentation.screens.dashboard.ClientDashboard
 import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
+import org.psy.psy.data.models.QuestionnaireData
+import org.psy.psy.data.models.Question
+import org.psy.psy.data.models.QuestionAnswer
+import org.psy.psy.data.models.QuestionType
+import org.psy.psy.domain.model.QuestionnaireAnswerPair
+import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
@@ -47,8 +53,17 @@ fun App() {
 
                         UserRole.PATIENT -> {
                             UserSession.userRole.value = UserRole.PATIENT
-                            navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) { // NavigationScreen.THERAPY_FOR.route
-                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            // Check if user has completed questionnaire
+                            if (currentUser!!.questionnaireAnswers != null) {
+                                // User has completed questionnaire, go to dashboard
+                                navController.navigate(NavigationScreen.CLIENT_DASHBOARD.route) {
+                                    popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                                }
+                            } else {
+                                // User hasn't completed questionnaire, start the flow
+                                navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) {
+                                    popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                                }
                             }
                         }
 
@@ -162,6 +177,7 @@ fun App() {
                                 password = password,
                                 gender = gender,
                                 genderOther = genderOther,
+                                therapyType = UserSession.therapyFor.value?.name?.lowercase(),
                                 role = UserSession.userRole.value
                             )
                         },
@@ -195,6 +211,17 @@ fun App() {
 
                     OnboardingQuestionnaireScreen(
                         onComplete = { answers ->
+                            // Convert answers to array format and save to user profile
+                            val arrayFormatAnswers = convertAnswersToArrayFormat(answers, QuestionnaireData.questions)
+                            val currentUser = authViewModel.currentUser.value
+                            if (currentUser != null) {
+                                // Save questionnaire answers to user profile
+                                println("Saving questionnaire answers: ${arrayFormatAnswers.answers}")
+                                
+                                // Call the repository to update user with questionnaire answers
+                                authViewModel.updateUserQuestionnaireAnswers(currentUser.uid, arrayFormatAnswers)
+                            }
+                            
                             navController.navigate(NavigationScreen.CLIENT_DASHBOARD.route) {
                                 popUpTo(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
                                     inclusive = true
@@ -256,4 +283,71 @@ fun App() {
             }
         }
     }
+}
+
+/**
+ * Converts questionnaire answers to array format with pairs (optionId, customValue)
+ * - optionId: The ID of the selected option (for localization)
+ * - customValue: Custom text for "specify" fields, null for regular options
+ * - Multiple answers for multi-choice questions are stored as separate pairs
+ */
+private fun convertAnswersToArrayFormat(answers: Map<String, QuestionAnswer>, questions: List<Question>): QuestionnaireAnswers {
+    val answerPairs = mutableListOf<QuestionnaireAnswerPair>()
+    
+    questions.forEach { question ->
+        val answer = answers[question.id]
+        if (answer != null) {
+            when (question.type) {
+                QuestionType.SINGLE_CHOICE, QuestionType.YES_NO -> {
+                    // For single choice, store option ID and custom value if any
+                    val selectedOptionId = answer.selectedOptionIds.firstOrNull()
+                    if (selectedOptionId != null) {
+                        val option = question.options.find { it.id == selectedOptionId }
+                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                            answer.specifyText
+                        } else {
+                            null
+                        }
+                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                    }
+                }
+                QuestionType.MULTI_CHOICE, QuestionType.MULTI_CHOICE_SPECIFY -> {
+                    // For multi-choice, add each selected option as separate pair
+                    answer.selectedOptionIds.forEach { selectedOptionId ->
+                        val option = question.options.find { it.id == selectedOptionId }
+                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                            answer.specifyText
+                        } else {
+                            null
+                        }
+                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                    }
+                }
+                QuestionType.DROPDOWN -> {
+                    // For dropdown, find option by value and store its ID
+                    answer.dropdownValue?.let { value ->
+                        val option = question.options.find { it.text == value }
+                        if (option != null) {
+                            answerPairs.add(QuestionnaireAnswerPair(option.id, null))
+                        }
+                    }
+                }
+                QuestionType.YES_NO_SPECIFY -> {
+                    // For yes/no with specify
+                    val selectedOptionId = answer.selectedOptionIds.firstOrNull()
+                    if (selectedOptionId != null) {
+                        val option = question.options.find { it.id == selectedOptionId }
+                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                            answer.specifyText
+                        } else {
+                            null
+                        }
+                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                    }
+                }
+            }
+        }
+    }
+    
+    return QuestionnaireAnswers(answerPairs)
 }

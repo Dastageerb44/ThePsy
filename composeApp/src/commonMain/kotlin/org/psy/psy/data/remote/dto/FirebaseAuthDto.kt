@@ -69,6 +69,10 @@ data class FirestoreUserFields(
     val displayName: FirestoreStringValue,
     val role: FirestoreStringValue,
     val phoneNumber: FirestoreStringValue? = null,
+    val gender: FirestoreStringValue? = null,
+    val genderOther: FirestoreStringValue? = null,
+    val therapyType: FirestoreStringValue? = null,
+    val questionnaireAnswers: FirestoreStringValue? = null, // JSON string of questionnaire answers
     val isEmailVerified: FirestoreBooleanValue,
     val createdAt: FirestoreIntegerValue
 )

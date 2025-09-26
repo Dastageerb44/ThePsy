@@ -38,6 +38,8 @@ import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.data.models.*
+import org.psy.psy.domain.model.QuestionnaireAnswerPair
+import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.ui.theme.BackgroundColor
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
@@ -96,7 +98,21 @@ fun OnboardingQuestionnaireScreen(
         if (questionnaireState.isCompleted) {
             CompletionScreen(
                 answers = questionnaireState.answers,
-                onComplete = { onComplete(questionnaireState.answers) }
+                onComplete = { 
+                    val arrayFormatAnswers = convertAnswersToArrayFormat(questionnaireState.answers, questionnaireState.questions)
+                    onComplete(questionnaireState.answers)
+                    // Save questionnaire answers to user profile
+                    // This will be handled by the parent component that has access to AuthViewModel
+                    println("Questionnaire answers in array format: ${arrayFormatAnswers.answers}")
+                },
+                onRedo = {
+                    questionnaireState = QuestionnaireState(
+                        questions = QuestionnaireData.questions,
+                        answers = emptyMap(),
+                        currentQuestionIndex = 0,
+                        isCompleted = false
+                    )
+                }
             )
         } else {
             Column(
@@ -431,7 +447,20 @@ private fun isLastVisibleQuestion(
 private fun canProceedToNext(question: Question?, answer: QuestionAnswer?): Boolean {
     return when (question?.type) {
         QuestionType.SINGLE_CHOICE, QuestionType.MULTI_CHOICE, QuestionType.MULTI_CHOICE_SPECIFY -> {
-            answer?.selectedOptionIds?.isNotEmpty() == true
+            val hasSelection = answer?.selectedOptionIds?.isNotEmpty() == true
+            if (hasSelection && question.type == QuestionType.MULTI_CHOICE_SPECIFY) {
+                // Check if any selected option requires specify text and if it's filled
+                val hasSpecifyOption = question.options.any { option ->
+                    option.hasSpecifyField && option.id in (answer.selectedOptionIds ?: emptyList())
+                }
+                if (hasSpecifyOption) {
+                    answer.specifyText?.isNotBlank() == true
+                } else {
+                    true
+                }
+            } else {
+                hasSelection
+            }
         }
         QuestionType.YES_NO -> {
             answer?.selectedOptionIds?.isNotEmpty() == true
@@ -440,8 +469,86 @@ private fun canProceedToNext(question: Question?, answer: QuestionAnswer?): Bool
             answer?.dropdownValue?.isNotBlank() == true
         }
         QuestionType.YES_NO_SPECIFY -> {
-            answer?.selectedOptionIds?.isNotEmpty() == true
+            val hasSelection = answer?.selectedOptionIds?.isNotEmpty() == true
+            if (hasSelection) {
+                // Check if the selected option requires specify text and if it's filled
+                val selectedOption = question.options.find { it.id in (answer.selectedOptionIds ?: emptyList()) }
+                if (selectedOption?.hasSpecifyField == true) {
+                    answer.specifyText?.isNotBlank() == true
+                } else {
+                    true
+                }
+            } else {
+                false
+            }
         }
         null -> false
     }
+}
+
+/**
+ * Converts questionnaire answers to array format with pairs (optionId, customValue)
+ * - optionId: The ID of the selected option (for localization)
+ * - customValue: Custom text for "specify" fields, null for regular options
+ * - Multiple answers for multi-choice questions are stored as separate pairs
+ */
+private fun convertAnswersToArrayFormat(answers: Map<String, QuestionAnswer>, questions: List<Question>): QuestionnaireAnswers {
+    val answerPairs = mutableListOf<QuestionnaireAnswerPair>()
+    
+    questions.forEach { question ->
+        val answer = answers[question.id]
+        if (answer != null) {
+            when (question.type) {
+                QuestionType.SINGLE_CHOICE, QuestionType.YES_NO -> {
+                    // For single choice, store option ID and custom value if any
+                    val selectedOptionId = answer.selectedOptionIds.firstOrNull()
+                    if (selectedOptionId != null) {
+                        val option = question.options.find { it.id == selectedOptionId }
+                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                            answer.specifyText
+                        } else {
+                            null
+                        }
+                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                    }
+                }
+                QuestionType.MULTI_CHOICE, QuestionType.MULTI_CHOICE_SPECIFY -> {
+                    // For multi-choice, add each selected option as separate pair
+                    answer.selectedOptionIds.forEach { selectedOptionId ->
+                        val option = question.options.find { it.id == selectedOptionId }
+                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                            answer.specifyText
+                        } else {
+                            null
+                        }
+                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                    }
+                }
+                QuestionType.DROPDOWN -> {
+                    // For dropdown, find option by value and store its ID
+                    answer.dropdownValue?.let { value ->
+                        val option = question.options.find { it.text == value }
+                        if (option != null) {
+                            answerPairs.add(QuestionnaireAnswerPair(option.id, null))
+                        }
+                    }
+                }
+                QuestionType.YES_NO_SPECIFY -> {
+                    // For yes/no with specify
+                    val selectedOptionId = answer.selectedOptionIds.firstOrNull()
+                    if (selectedOptionId != null) {
+                        val option = question.options.find { it.id == selectedOptionId }
+                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                            answer.specifyText
+                        } else {
+                            null
+                        }
+                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                    }
+                }
+            }
+        }
+    }
+    
+    return QuestionnaireAnswers(answerPairs)
 }

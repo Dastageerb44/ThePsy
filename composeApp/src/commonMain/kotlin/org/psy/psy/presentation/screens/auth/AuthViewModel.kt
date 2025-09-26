@@ -9,10 +9,12 @@ import kotlinx.coroutines.launch
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.domain.model.User
+import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
+import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
 import org.psy.psy.session.UserSession
 
 /**
@@ -23,7 +25,8 @@ class AuthViewModel(
     private val signUpUseCase: SignUpUseCase,
     private val signInUseCase: SignInUseCase,
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
-    private val logoutUseCase: LogoutUseCase
+    private val logoutUseCase: LogoutUseCase,
+    private val updateUserQuestionnaireAnswersUseCase: UpdateUserQuestionnaireAnswersUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AuthUiState())
@@ -43,6 +46,7 @@ class AuthViewModel(
         password: String,
         gender: String?,
         genderOther: String?,
+        therapyType: String?,
         role: UserRole
     ) {
         viewModelScope.launch {
@@ -56,6 +60,7 @@ class AuthViewModel(
                     password = password,
                     gender = gender,
                     genderOther = genderOther,
+                    therapyType = therapyType,
                     role = role
                 )
 
@@ -142,6 +147,26 @@ class AuthViewModel(
                 _uiState.value = _uiState.value.copy(
                     errorMessage = "Logout failed: ${e.message}"
                 )
+            }
+        }
+    }
+
+    fun updateUserQuestionnaireAnswers(uid: String, answers: QuestionnaireAnswers) {
+        viewModelScope.launch {
+            try {
+                val success = updateUserQuestionnaireAnswersUseCase(uid, answers)
+                if (success) {
+                    // Update the current user with the new questionnaire answers
+                    val currentUser = _currentUser.value
+                    if (currentUser != null) {
+                        _currentUser.value = currentUser.copy(questionnaireAnswers = answers)
+                    }
+                    println("Questionnaire answers saved successfully!")
+                } else {
+                    println("Failed to save questionnaire answers")
+                }
+            } catch (e: Exception) {
+                println("Error saving questionnaire answers: ${e.message}")
             }
         }
     }

@@ -167,7 +167,7 @@ fun MultiChoiceQuestion(
             val isSelected = option.id in selectedOptionIds
             
             Column {
-                Card(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable {
@@ -180,40 +180,39 @@ fun MultiChoiceQuestion(
                                 newSelectedIds,
                                 if (option.hasSpecifyField && !isSelected) currentSpecifyText else specifyText
                             )
-                        },
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected) PrimaryColor else WhiteColor
-                    ),
-                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
-                        1.dp,
-                        Color(0xFFE5E7EB)
-                    ),
-                    shape = RoundedCornerShape(50)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Text(
-                            text = getLocalizedOptionText(option),
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = if (isSelected) WhiteColor else SecondaryColor,
-                            fontFamily = FontFamily(Font(Res.font.Inter))
-                        )
-                        
-                        if (isSelected) {
-                            Icon(
-                                imageVector = Icons.Default.Check,
-                                contentDescription = "Selected",
-                                tint = WhiteColor,
-                                modifier = Modifier.size(20.dp)
-                            )
                         }
-                    }
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked = isSelected,
+                        onCheckedChange = {
+                            val newSelectedIds = if (isSelected) {
+                                selectedOptionIds - option.id
+                            } else {
+                                selectedOptionIds + option.id
+                            }
+                            onSelectionChanged(
+                                newSelectedIds,
+                                if (option.hasSpecifyField && !isSelected) currentSpecifyText else specifyText
+                            )
+                        },
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = PrimaryColor,
+                            uncheckedColor = Color(0xFF6B7280)
+                        )
+                    )
+                    
+                    Spacer(modifier = Modifier.width(12.dp))
+                    
+                    Text(
+                        text = getLocalizedOptionText(option),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = SecondaryColor,
+                        fontFamily = FontFamily(Font(Res.font.Inter)),
+                        modifier = Modifier.weight(1f)
+                    )
                 }
                 
                 // Specify field for selected option with specify field
@@ -461,7 +460,8 @@ fun DropdownQuestion(
 @Composable
 fun CompletionScreen(
     answers: Map<String, org.psy.psy.data.models.QuestionAnswer>,
-    onComplete: () -> Unit
+    onComplete: () -> Unit,
+    onRedo: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -497,10 +497,12 @@ fun CompletionScreen(
 
         RoundCornerButton(
             text = "Finish & Get Matched",
-            onClick = {  },
+            onClick = { onComplete() },
             width = 250,
             backgroundColor = PrimaryColor,
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         Text(
             text = "Redo Questionnaire",
@@ -508,7 +510,9 @@ fun CompletionScreen(
             fontWeight = FontWeight.Normal,
             color = Color(0xff827D7D),
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(0.5f),
+            modifier = Modifier
+                .fillMaxWidth(0.5f)
+                .clickable { onRedo() },
             fontFamily = FontFamily(Font(Res.font.Inter))
         )
 
