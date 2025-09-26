@@ -129,7 +129,11 @@ object QuestionnaireData {
             id = "self_harm_thoughts",
             text = "Do you have thoughts of wanting to harm yourself?",
             type = QuestionType.YES_NO,
-            textResourceKey = "question_self_harm_thoughts"
+            textResourceKey = "question_self_harm_thoughts",
+            options = listOf(
+                QuestionOption("yes", "Yes", textResourceKey = "option_yes"),
+                QuestionOption("no", "No", textResourceKey = "option_no")
+            )
         ),
         Question(
             id = "last_therapy_attempt",
