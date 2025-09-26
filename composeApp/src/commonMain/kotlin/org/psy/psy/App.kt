@@ -1,9 +1,22 @@
 package org.psy.psy
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -17,6 +30,7 @@ import org.psy.psy.presentation.screens.therapy.TherapyForScreen
 import org.psy.psy.presentation.screens.email_verification.EmailVerificationScreen
 import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScreen
 import org.psy.psy.ui.theme.PsyCMpTheme
+import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.presentation.screens.dashboard.AdminDashboard
 import org.psy.psy.presentation.screens.dashboard.ClientDashboard
@@ -44,11 +58,53 @@ fun App() {
             val uiState by authViewModel.uiState.collectAsState()
             val currentUser by authViewModel.currentUser.collectAsState()
 
+            // Handle initial user check on app startup
+            LaunchedEffect(currentUser, uiState.isInitializing) {
+                if (!uiState.isInitializing && currentUser != null && !uiState.isSignInSuccess) {
+                    // User is already logged in from previous session
+                    when (currentUser!!.role) {
+                        UserRole.THERAPIST -> {
+                            UserSession.userRole.value = UserRole.THERAPIST
+                            navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
+                        }
+
+                        UserRole.PATIENT -> {
+                            UserSession.userRole.value = UserRole.PATIENT
+                            // Check if user has completed questionnaire
+                            if (currentUser!!.questionnaireAnswers != null) {
+                                // User has completed questionnaire, go to dashboard
+                                navController.navigate(NavigationScreen.CLIENT_DASHBOARD.route) {
+                                    popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                                }
+                            } else {
+                                // User hasn't completed questionnaire, start the flow
+                                navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) {
+                                    popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                                }
+                            }
+                        }
+
+                        UserRole.ADMIN -> {
+                            UserSession.userRole.value = UserRole.ADMIN
+                            navController.navigate(NavigationScreen.ADMIN_DASHBOARD.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Handle new sign in success
             LaunchedEffect(uiState.isSignInSuccess, currentUser) {
                 if (uiState.isSignInSuccess && currentUser != null) {
                     when (currentUser!!.role) {
-                        UserRole.THERAPIST -> navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
-                            popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                        UserRole.THERAPIST -> {
+                            UserSession.userRole.value = UserRole.THERAPIST
+                            navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
                         }
 
                         UserRole.PATIENT -> {
@@ -78,10 +134,32 @@ fun App() {
                 }
             }
 
-            NavHost(
-                navController = navController,
-                startDestination = NavigationScreen.INTRO.route
-            ) {
+            // Show loading screen while checking for existing user
+            if (uiState.isInitializing) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(40.dp),
+                            color = PrimaryColor
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            text = "Loading...",
+                            fontSize = 16.sp,
+                            color = Color(0xFF6B7280)
+                        )
+                    }
+                }
+            } else {
+                NavHost(
+                    navController = navController,
+                    startDestination = NavigationScreen.INTRO.route
+                ) {
                 composable(NavigationScreen.INTRO.route) {
                     IntroScreen(
                         onGetStartedClick = {
@@ -211,16 +289,8 @@ fun App() {
 
                     OnboardingQuestionnaireScreen(
                         onComplete = { answers ->
-                            // Convert answers to array format and save to user profile
-                            val arrayFormatAnswers = convertAnswersToArrayFormat(answers, QuestionnaireData.questions)
-                            val currentUser = authViewModel.currentUser.value
-                            if (currentUser != null) {
-                                // Save questionnaire answers to user profile
-                                println("Saving questionnaire answers: ${arrayFormatAnswers.answers}")
-                                
-                                // Call the repository to update user with questionnaire answers
-                                authViewModel.updateUserQuestionnaireAnswers(currentUser.uid, arrayFormatAnswers)
-                            }
+                            // Complete questionnaire and save to user profile
+                            authViewModel.completeQuestionnaire(answers)
                             
                             navController.navigate(NavigationScreen.CLIENT_DASHBOARD.route) {
                                 popUpTo(NavigationScreen.ONBOARDING_QUESTIONNAIRE.route) {
@@ -283,71 +353,4 @@ fun App() {
             }
         }
     }
-}
-
-/**
- * Converts questionnaire answers to array format with pairs (optionId, customValue)
- * - optionId: The ID of the selected option (for localization)
- * - customValue: Custom text for "specify" fields, null for regular options
- * - Multiple answers for multi-choice questions are stored as separate pairs
- */
-private fun convertAnswersToArrayFormat(answers: Map<String, QuestionAnswer>, questions: List<Question>): QuestionnaireAnswers {
-    val answerPairs = mutableListOf<QuestionnaireAnswerPair>()
-    
-    questions.forEach { question ->
-        val answer = answers[question.id]
-        if (answer != null) {
-            when (question.type) {
-                QuestionType.SINGLE_CHOICE, QuestionType.YES_NO -> {
-                    // For single choice, store option ID and custom value if any
-                    val selectedOptionId = answer.selectedOptionIds.firstOrNull()
-                    if (selectedOptionId != null) {
-                        val option = question.options.find { it.id == selectedOptionId }
-                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
-                            answer.specifyText
-                        } else {
-                            null
-                        }
-                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
-                    }
-                }
-                QuestionType.MULTI_CHOICE, QuestionType.MULTI_CHOICE_SPECIFY -> {
-                    // For multi-choice, add each selected option as separate pair
-                    answer.selectedOptionIds.forEach { selectedOptionId ->
-                        val option = question.options.find { it.id == selectedOptionId }
-                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
-                            answer.specifyText
-                        } else {
-                            null
-                        }
-                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
-                    }
-                }
-                QuestionType.DROPDOWN -> {
-                    // For dropdown, find option by value and store its ID
-                    answer.dropdownValue?.let { value ->
-                        val option = question.options.find { it.text == value }
-                        if (option != null) {
-                            answerPairs.add(QuestionnaireAnswerPair(option.id, null))
-                        }
-                    }
-                }
-                QuestionType.YES_NO_SPECIFY -> {
-                    // For yes/no with specify
-                    val selectedOptionId = answer.selectedOptionIds.firstOrNull()
-                    if (selectedOptionId != null) {
-                        val option = question.options.find { it.id == selectedOptionId }
-                        val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
-                            answer.specifyText
-                        } else {
-                            null
-                        }
-                        answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
-                    }
-                }
-            }
-        }
-    }
-    
-    return QuestionnaireAnswers(answerPairs)
-}
+}}

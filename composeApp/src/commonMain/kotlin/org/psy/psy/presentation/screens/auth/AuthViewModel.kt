@@ -7,9 +7,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.data.models.QuestionnaireData
+import org.psy.psy.data.models.Question
+import org.psy.psy.data.models.QuestionAnswer
+import org.psy.psy.data.models.QuestionType
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.domain.model.User
 import org.psy.psy.domain.model.QuestionnaireAnswers
+import org.psy.psy.domain.model.QuestionnaireAnswerPair
 import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
@@ -171,6 +176,29 @@ class AuthViewModel(
         }
     }
 
+    fun completeQuestionnaire(answers: Map<String, QuestionAnswer>) {
+        viewModelScope.launch {
+            try {
+                val currentUser = _currentUser.value
+                if (currentUser != null) {
+                    val arrayFormatAnswers = convertAnswersToArrayFormat(answers, QuestionnaireData.questions)
+                    val success = updateUserQuestionnaireAnswersUseCase(currentUser.uid, arrayFormatAnswers)
+                    if (success) {
+                        // Update the current user with the new questionnaire answers
+                        _currentUser.value = currentUser.copy(questionnaireAnswers = arrayFormatAnswers)
+                        println("Questionnaire completed and saved successfully!")
+                    } else {
+                        println("Failed to save questionnaire answers")
+                    }
+                } else {
+                    println("No current user found")
+                }
+            } catch (e: Exception) {
+                println("Error completing questionnaire: ${e.message}")
+            }
+        }
+    }
+
     private fun checkCurrentUser() {
         viewModelScope.launch {
             try {
@@ -178,8 +206,78 @@ class AuthViewModel(
                 _currentUser.value = user
             } catch (e: Exception) {
                 // Handle error silently for now
+            } finally {
+                // Set initializing to false after checking for current user
+                _uiState.value = _uiState.value.copy(isInitializing = false)
             }
         }
+    }
+
+    /**
+     * Converts questionnaire answers to array format with pairs (optionId, customValue)
+     * - optionId: The ID of the selected option (for localization)
+     * - customValue: Custom text for "specify" fields, null for regular options
+     * - Multiple answers for multi-choice questions are stored as separate pairs
+     */
+    private fun convertAnswersToArrayFormat(answers: Map<String, QuestionAnswer>, questions: List<Question>): QuestionnaireAnswers {
+        val answerPairs = mutableListOf<QuestionnaireAnswerPair>()
+        
+        questions.forEach { question ->
+            val answer = answers[question.id]
+            if (answer != null) {
+                when (question.type) {
+                    QuestionType.SINGLE_CHOICE, QuestionType.YES_NO -> {
+                        // For single choice, store option ID and custom value if any
+                        val selectedOptionId = answer.selectedOptionIds.firstOrNull()
+                        if (selectedOptionId != null) {
+                            val option = question.options.find { it.id == selectedOptionId }
+                            val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                                answer.specifyText
+                            } else {
+                                null
+                            }
+                            answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                        }
+                    }
+                    QuestionType.MULTI_CHOICE, QuestionType.MULTI_CHOICE_SPECIFY -> {
+                        // For multi-choice, add each selected option as separate pair
+                        answer.selectedOptionIds.forEach { selectedOptionId ->
+                            val option = question.options.find { it.id == selectedOptionId }
+                            val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                                answer.specifyText
+                            } else {
+                                null
+                            }
+                            answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                        }
+                    }
+                    QuestionType.DROPDOWN -> {
+                        // For dropdown, find option by value and store its ID
+                        answer.dropdownValue?.let { value ->
+                            val option = question.options.find { it.text == value }
+                            if (option != null) {
+                                answerPairs.add(QuestionnaireAnswerPair(option.id, null))
+                            }
+                        }
+                    }
+                    QuestionType.YES_NO_SPECIFY -> {
+                        // For yes/no with specify
+                        val selectedOptionId = answer.selectedOptionIds.firstOrNull()
+                        if (selectedOptionId != null) {
+                            val option = question.options.find { it.id == selectedOptionId }
+                            val customValue = if (option?.hasSpecifyField == true && answer.specifyText?.isNotBlank() == true) {
+                                answer.specifyText
+                            } else {
+                                null
+                            }
+                            answerPairs.add(QuestionnaireAnswerPair(selectedOptionId, customValue))
+                        }
+                    }
+                }
+            }
+        }
+        
+        return QuestionnaireAnswers(answerPairs)
     }
 }
 
@@ -188,6 +286,7 @@ class AuthViewModel(
  */
 data class AuthUiState(
     val isLoading: Boolean = false,
+    val isInitializing: Boolean = true, // Track if app is checking for existing user
     val isSignUpSuccess: Boolean = false,
     val isSignInSuccess: Boolean = false,
     val showEmailVerificationMessage: Boolean = false,

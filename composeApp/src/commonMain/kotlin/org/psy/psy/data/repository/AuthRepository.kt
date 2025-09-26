@@ -174,7 +174,25 @@ class AuthRepositoryImpl(
     }
     
     override suspend fun getCurrentUser(): User? {
-        return currentUser
+        // First try to get from memory
+        if (currentUser != null) {
+            return currentUser
+        }
+        
+        // If not in memory, try to load from local storage
+        return try {
+            val storedUser = localStorageService.getUserData()
+            if (storedUser != null) {
+                // Update in-memory cache
+                currentUser = storedUser
+                storedUser
+            } else {
+                null
+            }
+        } catch (e: Exception) {
+            println("Error loading user from storage: ${e.message}")
+            null
+        }
     }
     
     override suspend fun refreshToken(refreshToken: String): AuthResult {
