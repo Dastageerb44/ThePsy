@@ -78,6 +78,12 @@
     <string name="name_placeholder">z.B. Max Mustermann</string>
     <string name="phone_label">Telefonnummer</string>
     <string name="phone_placeholder">+49</string>
+    <string name="gender_label">Geschlecht</string>
+    <string name="gender_male">Männlich</string>
+    <string name="gender_female">Weiblich</string>
+    <string name="gender_other">Andere</string>
+    <string name="gender_other_specify">Bitte angeben</string>
+    <string name="gender_other_placeholder">Bitte geben Sie Ihr Geschlecht an</string>
     <string name="confirm_password_label">Passwort bestätigen</string>
     <string name="terms_conditions_text">Allgemeinen Geschäftsbedingungen zustimmen</string>
     <string name="already_have_account_text">Bereits ein Konto? </string>
@@ -106,6 +112,7 @@
     <string name="question_age">Wie alt sind Sie?</string>
     <string name="question_therapy_experience">Haben Sie schon einmal eine Therapie gemacht?</string>
     <string name="question_chronic_pain">Leiden Sie unter chronischen Schmerzen?</string>
+    <string name="question_self_harm_thoughts">Haben Sie Gedanken, sich selbst verletzen zu wollen?</string>
     <string name="question_last_therapy_attempt">Wann haben Sie das letzte Mal versucht, sich selbst zu verletzen?</string>
     <string name="question_thinking_factors">Was hat Sie dazu gebracht, über eine Therapie nachzudenken?</string>
     

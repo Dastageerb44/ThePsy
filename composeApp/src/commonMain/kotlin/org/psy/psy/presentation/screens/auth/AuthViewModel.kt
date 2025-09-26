@@ -41,6 +41,8 @@ class AuthViewModel(
         email: String,
         phoneNumber: String?,
         password: String,
+        gender: String?,
+        genderOther: String?,
         role: UserRole
     ) {
         viewModelScope.launch {
@@ -52,6 +54,8 @@ class AuthViewModel(
                     email = email,
                     phoneNumber = phoneNumber,
                     password = password,
+                    gender = gender,
+                    genderOther = genderOther,
                     role = role
                 )
 

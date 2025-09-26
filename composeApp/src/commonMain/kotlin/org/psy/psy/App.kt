@@ -153,13 +153,15 @@ fun App() {
 
                     SignUpScreen(
                         uiState = uiState,
-                        onSignUpClick = { name, email, phone, password ->
+                        onSignUpClick = { name, email, phone, password, gender, genderOther ->
                             UserSession.userEmail.value = email
                             authViewModel.signUp(
                                 name = name,
                                 email = email,
                                 phoneNumber = phone.takeIf { it.isNotBlank() },
                                 password = password,
+                                gender = gender,
+                                genderOther = genderOther,
                                 role = UserSession.userRole.value
                             )
                         },

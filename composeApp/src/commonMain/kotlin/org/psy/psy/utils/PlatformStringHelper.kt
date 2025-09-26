@@ -414,6 +414,14 @@ object PlatformStringHelper {
     }
     
     @Composable
+    fun getQuestionSelfHarmThoughts(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.question_self_harm_thoughts)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.question_self_harm_thoughts)
+        }
+    }
+    
+    @Composable
     fun getQuestionLastTherapyAttempt(): String {
         return when (getPlatform()) {
             Platform.WEB -> WebStringFactory.getString(Res.string.question_last_therapy_attempt)
@@ -789,6 +797,55 @@ object PlatformStringHelper {
         return when (getPlatform()) {
             Platform.WEB -> "Enter your full name"
             Platform.ANDROID, Platform.IOS -> "Enter your full name"
+        }
+    }
+    
+    // Gender Selection
+    @Composable
+    fun getGenderLabel(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.gender_label)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.gender_label)
+        }
+    }
+    
+    @Composable
+    fun getGenderMale(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.gender_male)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.gender_male)
+        }
+    }
+    
+    @Composable
+    fun getGenderFemale(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.gender_female)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.gender_female)
+        }
+    }
+    
+    @Composable
+    fun getGenderOther(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.gender_other)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.gender_other)
+        }
+    }
+    
+    @Composable
+    fun getGenderOtherSpecify(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.gender_other_specify)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.gender_other_specify)
+        }
+    }
+    
+    @Composable
+    fun getGenderOtherPlaceholder(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.gender_other_placeholder)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.gender_other_placeholder)
         }
     }
 }

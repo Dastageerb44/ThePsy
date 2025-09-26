@@ -21,20 +21,31 @@ import psycmp.composeapp.generated.resources.completion_message
 import psycmp.composeapp.generated.resources.completion_title
 import psycmp.composeapp.generated.resources.confirm_password_label
 import psycmp.composeapp.generated.resources.couple_therapy_label
+import psycmp.composeapp.generated.resources.couple_therapy_subheading
 import psycmp.composeapp.generated.resources.dropdown_content_description
 import psycmp.composeapp.generated.resources.email_content_description
 import psycmp.composeapp.generated.resources.email_label
 import psycmp.composeapp.generated.resources.email_placeholder
 import psycmp.composeapp.generated.resources.english
+import psycmp.composeapp.generated.resources.gender_female
+import psycmp.composeapp.generated.resources.gender_label
+import psycmp.composeapp.generated.resources.gender_male
+import psycmp.composeapp.generated.resources.gender_other
+import psycmp.composeapp.generated.resources.gender_other_placeholder
+import psycmp.composeapp.generated.resources.gender_other_specify
 import psycmp.composeapp.generated.resources.german
 import psycmp.composeapp.generated.resources.get_started_button
 import psycmp.composeapp.generated.resources.get_started_questionnaire
+import psycmp.composeapp.generated.resources.get_to_know_description
+import psycmp.composeapp.generated.resources.get_to_know_title
 import psycmp.composeapp.generated.resources.hide_password
 import psycmp.composeapp.generated.resources.individual_therapy_label
+import psycmp.composeapp.generated.resources.individual_therapy_subheading
 import psycmp.composeapp.generated.resources.intro_illustration_description
 import psycmp.composeapp.generated.resources.intro_subtitle
 import psycmp.composeapp.generated.resources.intro_title
 import psycmp.composeapp.generated.resources.language_selection
+import psycmp.composeapp.generated.resources.lets_begin_button
 import psycmp.composeapp.generated.resources.login_button
 import psycmp.composeapp.generated.resources.login_error_title
 import psycmp.composeapp.generated.resources.login_title
@@ -79,6 +90,7 @@ import psycmp.composeapp.generated.resources.question_gender
 import psycmp.composeapp.generated.resources.question_last_therapy_attempt
 import psycmp.composeapp.generated.resources.question_medications
 import psycmp.composeapp.generated.resources.question_relationship_status
+import psycmp.composeapp.generated.resources.question_self_harm_thoughts
 import psycmp.composeapp.generated.resources.question_therapy_experience
 import psycmp.composeapp.generated.resources.question_thinking_factors
 import psycmp.composeapp.generated.resources.questionnaire_title
@@ -177,6 +189,12 @@ object WebStringFactory {
         Res.string.email_content_description to "Email",
         Res.string.phone_label to "Phone number",
         Res.string.phone_content_description to "Phone",
+        Res.string.gender_label to "Gender",
+        Res.string.gender_male to "Male",
+        Res.string.gender_female to "Female",
+        Res.string.gender_other to "Other",
+        Res.string.gender_other_specify to "Please specify",
+        Res.string.gender_other_placeholder to "Please specify your gender",
         Res.string.confirm_password_label to "Confirm Password",
         Res.string.signup_title to "Sign up",
         Res.string.signup_error_title to "Signup Error",
@@ -206,6 +224,7 @@ object WebStringFactory {
         Res.string.question_age to "How old are you?",
         Res.string.question_therapy_experience to "Have you ever taken therapy before?",
         Res.string.question_chronic_pain to "Do you experience chronic pain?",
+        Res.string.question_self_harm_thoughts to "Do you have thoughts of wanting to harm yourself?",
         Res.string.question_last_therapy_attempt to "When was the last time you attempted to harm yourself?",
         Res.string.question_thinking_factors to "What prompted you to think about therapy?",
         
@@ -311,6 +330,12 @@ object WebStringFactory {
         Res.string.email_content_description to "E-Mail",
         Res.string.phone_label to "Telefonnummer",
         Res.string.phone_content_description to "Telefon",
+        Res.string.gender_label to "Geschlecht",
+        Res.string.gender_male to "Männlich",
+        Res.string.gender_female to "Weiblich",
+        Res.string.gender_other to "Andere",
+        Res.string.gender_other_specify to "Bitte angeben",
+        Res.string.gender_other_placeholder to "Bitte geben Sie Ihr Geschlecht an",
         Res.string.confirm_password_label to "Passwort bestätigen",
         Res.string.signup_title to "Registrieren",
         Res.string.signup_error_title to "Registrierungsfehler",
@@ -339,6 +364,7 @@ object WebStringFactory {
         Res.string.question_age to "Wie alt sind Sie?",
         Res.string.question_therapy_experience to "Haben Sie schon einmal eine Therapie gemacht?",
         Res.string.question_chronic_pain to "Leiden Sie unter chronischen Schmerzen?",
+        Res.string.question_self_harm_thoughts to "Haben Sie Gedanken, sich selbst verletzen zu wollen?",
         Res.string.question_last_therapy_attempt to "Wann haben Sie das letzte Mal versucht, sich selbst zu verletzen?",
         Res.string.question_thinking_factors to "Was hat Sie dazu gebracht, über eine Therapie nachzudenken?",
         

@@ -73,17 +73,6 @@ data class QuestionnaireState(
 object QuestionnaireData {
     val questions = listOf(
         Question(
-            id = "gender",
-            text = "Which gender do you identify with?",
-            type = QuestionType.SINGLE_CHOICE,
-            textResourceKey = "question_gender",
-            options = listOf(
-                QuestionOption("female", "Female", textResourceKey = "option_female"),
-                QuestionOption("male", "Male", textResourceKey = "option_male"),
-                QuestionOption("diverse", "Diverse", hasSpecifyField = true, textResourceKey = "option_specify")
-            )
-        ),
-        Question(
             id = "relationship_status",
             text = "What is your relationship status?",
             type = QuestionType.SINGLE_CHOICE,
@@ -137,17 +126,24 @@ object QuestionnaireData {
             )
         ),
         Question(
+            id = "self_harm_thoughts",
+            text = "Do you have thoughts of wanting to harm yourself?",
+            type = QuestionType.YES_NO,
+            textResourceKey = "question_self_harm_thoughts"
+        ),
+        Question(
             id = "last_therapy_attempt",
             text = "When was the last time you attempted to harm yourself?",
             type = QuestionType.SINGLE_CHOICE,
+            textResourceKey = "question_last_therapy_attempt",
             options = listOf(
-                QuestionOption("24_hours", "Less than 24 hours"),
-                QuestionOption("week", "A week ago"),
-                QuestionOption("month", "One month ago"),
-                QuestionOption("never", "Never")
+                QuestionOption("24_hours", "Less than 24 hours", textResourceKey = "option_24_hours"),
+                QuestionOption("week", "A week ago", textResourceKey = "option_week"),
+                QuestionOption("month", "One month ago", textResourceKey = "option_month"),
+                QuestionOption("never", "Never", textResourceKey = "option_never")
             ),
             conditionalLogic = ConditionalLogic(
-                dependsOnQuestionId = "therapy_experience",
+                dependsOnQuestionId = "self_harm_thoughts",
                 dependsOnAnswerIds = listOf("yes")
             )
         ),

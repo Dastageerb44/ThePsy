@@ -2,6 +2,7 @@ package org.psy.psy.presentation.screens.auth
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -30,6 +32,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -68,7 +72,7 @@ import psycmp.composeapp.generated.resources.phone_label
 @Composable
 fun SignUpScreen(
     uiState: AuthUiState,
-    onSignUpClick: (String, String, String, String) -> Unit,
+    onSignUpClick: (String, String, String, String, String?, String?) -> Unit,
     clearError: () -> Unit,
     onLoginClick: () -> Unit,
 ) {
@@ -80,6 +84,10 @@ fun SignUpScreen(
     var isPasswordVisible by remember { mutableStateOf(false) }
     var isConfirmPasswordVisible by remember { mutableStateOf(false) }
     var isTermsAccepted by remember { mutableStateOf(false) }
+    
+    // Gender selection
+    var selectedGender by remember { mutableStateOf("") }
+    var genderOtherText by remember { mutableStateOf("") }
     
 
     Column(
@@ -231,6 +239,113 @@ fun SignUpScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Gender Selection
+        Text(
+            text = PlatformStringHelper.getGenderLabel(),
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Medium,
+            color = Color(0xFF374151),
+            fontFamily = FontFamily(Font(Res.font.Inter)),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        
+        // Gender Radio Buttons
+        Row(modifier = Modifier.fillMaxWidth()) {
+            // Male
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { selectedGender = "male" }
+            ) {
+                RadioButton(
+                    selected = selectedGender == "male",
+                    onClick = { selectedGender = "male" },
+                    colors = RadioButtonDefaults.colors(
+                        selectedColor = PrimaryColor,
+                        unselectedColor = Color(0xFF6B7280)
+                    )
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = PlatformStringHelper.getGenderMale(),
+                    fontSize = 14.sp,
+                    color = Color(0xFF374151),
+                    fontFamily = FontFamily(Font(Res.font.Inter))
+                )
+            }
+            
+            // Female
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { selectedGender = "female" }
+            ) {
+                RadioButton(
+                    selected = selectedGender == "female",
+                    onClick = { selectedGender = "female" },
+                    colors = RadioButtonDefaults.colors(
+                        selectedColor = PrimaryColor,
+                        unselectedColor = Color(0xFF6B7280)
+                    )
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = PlatformStringHelper.getGenderFemale(),
+                    fontSize = 14.sp,
+                    color = Color(0xFF374151),
+                    fontFamily = FontFamily(Font(Res.font.Inter))
+                )
+            }
+            
+            // Other
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable { selectedGender = "other" }
+            ) {
+                RadioButton(
+                    selected = selectedGender == "other",
+                    onClick = { selectedGender = "other" },
+                    colors = RadioButtonDefaults.colors(
+                        selectedColor = PrimaryColor,
+                        unselectedColor = Color(0xFF6B7280)
+                    )
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = PlatformStringHelper.getGenderOther(),
+                    fontSize = 14.sp,
+                    color = Color(0xFF374151),
+                    fontFamily = FontFamily(Font(Res.font.Inter))
+                )
+            }
+        }
+        
+        // Other Gender Text Field (shown when Other is selected)
+        if (selectedGender == "other") {
+            Spacer(modifier = Modifier.height(8.dp))
+            OutlinedTextField(
+                value = genderOtherText,
+                onValueChange = { genderOtherText = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = {
+                    Text(
+                        text = PlatformStringHelper.getGenderOtherPlaceholder(),
+                        color = Color(0xFF9CA3AF),
+                        fontSize = 14.sp,
+                        fontFamily = FontFamily(Font(Res.font.Inter)),
+                    )
+                },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = PrimaryColor,
+                    unfocusedBorderColor = Color(0xFFE5E7EB),
+                    focusedLabelColor = PrimaryColor,
+                ),
+                shape = RoundedCornerShape(12.dp),
+                singleLine = true,
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         // Password Field
         Text(
             text = "Password",
@@ -366,13 +481,25 @@ fun SignUpScreen(
                         email,
                         password,
                         phoneNumber,
+                        selectedGender,
+                        if (selectedGender == "other") genderOtherText else null
                     )
                 },
                 width = 185,
-                backgroundColor = PrimaryColor,
+                backgroundColor = if (isTermsAccepted && name.isNotBlank() && email.isNotBlank() && 
+                                    phoneNumber.isNotBlank() && password.isNotBlank() && 
+                                    confirmPassword.isNotBlank() && password == confirmPassword &&
+                                    selectedGender.isNotBlank() && 
+                                    (selectedGender != "other" || genderOtherText.isNotBlank())) {
+                    PrimaryColor
+                } else {
+                    Color(0xFFD1D5DB) // Light gray when disabled
+                },
                 isEnabled = !uiState.isLoading && isTermsAccepted && name.isNotBlank() && email.isNotBlank() && 
                            phoneNumber.isNotBlank() && password.isNotBlank() && 
-                           confirmPassword.isNotBlank() && password == confirmPassword,
+                           confirmPassword.isNotBlank() && password == confirmPassword &&
+                           selectedGender.isNotBlank() && 
+                           (selectedGender != "other" || genderOtherText.isNotBlank()),
             )
         }
 

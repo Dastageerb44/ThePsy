@@ -35,6 +35,8 @@ class AuthRepositoryImpl(
                     displayName = userData.name,
                     role = userData.role,
                     phoneNumber = userData.phoneNumber,
+                    gender = userData.gender,
+                    genderOther = userData.genderOther,
                     isEmailVerified = false
                 )
                 

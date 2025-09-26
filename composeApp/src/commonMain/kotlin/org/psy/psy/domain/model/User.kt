@@ -15,6 +15,8 @@ data class User(
     val displayName: String,
     val role: UserRole,
     val phoneNumber: String? = null,
+    val gender: String? = null,
+    val genderOther: String? = null, // For when "Other" is selected
     val isEmailVerified: Boolean = false,
     val createdAt: Long = TimeProvider.currentTimeMillis(),
 )
@@ -40,5 +42,7 @@ data class RegisterUserData(
     val email: String,
     val password: String,
     val phoneNumber: String?,
+    val gender: String?,
+    val genderOther: String?,
     val role: UserRole
 )

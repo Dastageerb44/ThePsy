@@ -77,6 +77,12 @@
     <string name="name_placeholder">e.g. John Smith</string>
     <string name="phone_label">Phone number</string>
     <string name="phone_placeholder">+49</string>
+    <string name="gender_label">Gender</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_other">Other</string>
+    <string name="gender_other_specify">Please specify</string>
+    <string name="gender_other_placeholder">Please specify your gender</string>
     <string name="confirm_password_label">Confirm Password</string>
     <string name="terms_conditions_text">Agree to terms &amp; conditions</string>
     <string name="already_have_account_text">Already have an account? </string>
@@ -105,6 +111,7 @@
     <string name="question_age">How old are you?</string>
     <string name="question_therapy_experience">Have you ever taken therapy before?</string>
     <string name="question_chronic_pain">Do you experience chronic pain?</string>
+    <string name="question_self_harm_thoughts">Do you have thoughts of wanting to harm yourself?</string>
     <string name="question_last_therapy_attempt">When was the last time you attempted to harm yourself?</string>
     <string name="question_thinking_factors">What prompted you to think about therapy?</string>
     
