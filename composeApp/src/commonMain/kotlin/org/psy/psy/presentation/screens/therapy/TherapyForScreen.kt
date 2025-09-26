@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
@@ -95,7 +96,7 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
         ) {
             TherapyForCard(
                 therapyText = PlatformStringHelper.getIndividualTherapyLabel(),
-                subHeading = "For myself & other",
+                subHeading = PlatformStringHelper.getIndividualTherapySubheading(),
                 illustrationRes = PlatformStringHelper.getIndividualTherapyIllustration(),
                 onClick = { onSelectTherapyFor(TherapyFor.INDIVIDUAL) },
             )
@@ -103,7 +104,7 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
 
             TherapyForCard(
                 therapyText = PlatformStringHelper.getCoupleTherapyLabel(),
-                subHeading = "For me and my partner" ,
+                subHeading = PlatformStringHelper.getCoupleTherapySubheading(),
                 illustrationRes = PlatformStringHelper.getCoupleTherapyIllustration(),
                 onClick = { onSelectTherapyFor(TherapyFor.COUPLE) },
             )

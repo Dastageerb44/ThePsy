@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
@@ -75,7 +76,7 @@ fun GetToKnowScreen(onGetStartedClick: () -> Unit) {
                         .padding(bottom = 242.dp),
             )
             Text(
-                text = "Let’s Get to Know You ",
+                text = PlatformStringHelper.getGetToKnowTitle(),
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Normal,
                 color = SecondaryColor,
@@ -84,7 +85,7 @@ fun GetToKnowScreen(onGetStartedClick: () -> Unit) {
                 modifier = Modifier.padding(bottom = 8.dp),
             )
             Text(
-                text = "We’ll ask you a few quick questions to understand you better. Your answers will help us personalize the therapist.",
+                text = PlatformStringHelper.getGetToKnowDescription(),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Normal,
                 color = Color(0xff827D7D),
@@ -94,7 +95,7 @@ fun GetToKnowScreen(onGetStartedClick: () -> Unit) {
             )
             // Get Started Button
             RoundCornerButton(
-                text = "Let's Begin",
+                text = PlatformStringHelper.getLetsBeginButton(),
                 onClick = onGetStartedClick,
                 width = 145,
                 backgroundColor = PrimaryColor,

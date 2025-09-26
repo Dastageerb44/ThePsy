@@ -123,6 +123,13 @@ object WebStringFactory {
         Res.string.therapy_for_title to "Who is the Therapy For?",
         Res.string.individual_therapy_label to "Individual Therapy",
         Res.string.couple_therapy_label to "Couple Therapy",
+        Res.string.individual_therapy_subheading to "For myself & other",
+        Res.string.couple_therapy_subheading to "For me and my partner",
+        
+        // Get To Know Screen
+        Res.string.get_to_know_title to "Let's Get to Know You",
+        Res.string.get_to_know_description to "We'll ask you a few quick questions to understand you better. Your answers will help us personalize the therapist.",
+        Res.string.lets_begin_button to "Let's Begin",
         
         // Onboarding Screen - Client
         Res.string.client_onboarding_1_title to "Our Vision",
@@ -250,6 +257,13 @@ object WebStringFactory {
         Res.string.therapy_for_title to "Therapie für",
         Res.string.individual_therapy_label to "Einzeltherapie",
         Res.string.couple_therapy_label to "Paartherapie",
+        Res.string.individual_therapy_subheading to "Für mich & andere",
+        Res.string.couple_therapy_subheading to "Für mich und meinen Partner",
+        
+        // Get To Know Screen
+        Res.string.get_to_know_title to "Lernen wir uns kennen",
+        Res.string.get_to_know_description to "Wir stellen Ihnen ein paar schnelle Fragen, um Sie besser zu verstehen. Ihre Antworten helfen uns, den Therapeuten zu personalisieren.",
+        Res.string.lets_begin_button to "Los geht's",
         
         // Onboarding Screen - Client
         Res.string.client_onboarding_1_title to "Unsere Vision",

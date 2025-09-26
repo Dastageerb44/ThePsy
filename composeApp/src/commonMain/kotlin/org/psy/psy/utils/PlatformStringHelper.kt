@@ -123,6 +123,47 @@ object PlatformStringHelper {
         }
     }
     
+    @Composable
+    fun getIndividualTherapySubheading(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.individual_therapy_subheading)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.individual_therapy_subheading)
+        }
+    }
+    
+    @Composable
+    fun getCoupleTherapySubheading(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.couple_therapy_subheading)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.couple_therapy_subheading)
+        }
+    }
+    
+    // Get To Know Screen
+    @Composable
+    fun getGetToKnowTitle(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.get_to_know_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.get_to_know_title)
+        }
+    }
+    
+    @Composable
+    fun getGetToKnowDescription(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.get_to_know_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.get_to_know_description)
+        }
+    }
+    
+    @Composable
+    fun getLetsBeginButton(): String {
+        return when (getPlatform()) {
+            Platform.WEB -> WebStringFactory.getString(Res.string.lets_begin_button)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.lets_begin_button)
+        }
+    }
+    
     // Drawable resources - these remain the same for all platforms
     @Composable
     fun getIndividualTherapyIllustration(): org.jetbrains.compose.resources.DrawableResource {

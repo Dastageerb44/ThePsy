@@ -17,6 +17,13 @@
     <string name="therapy_for_title">Who is the Therapy For?</string>
     <string name="individual_therapy_label">Individual Therapy</string>
     <string name="couple_therapy_label">Couple Therapy</string>
+    <string name="individual_therapy_subheading">For myself &amp; other</string>
+    <string name="couple_therapy_subheading">For me and my partner</string>
+    
+    <!-- Get To Know Screen -->
+    <string name="get_to_know_title">Let\'s Get to Know You</string>
+    <string name="get_to_know_description">We\'ll ask you a few quick questions to understand you better. Your answers will help us personalize the therapist.</string>
+    <string name="lets_begin_button">Let\'s Begin</string>
     
     <!-- Content Descriptions -->
     <string name="logo_description">Logo</string>
@@ -25,6 +32,9 @@
     <string name="app_logo_description">App logo</string>
     <string name="therapist_illustration">Therapist illustration</string>
     <string name="client_illustration">Patient illustration</string>
+    <string name="individual_therapy_illustration">Individual therapy illustration</string>
+    <string name="couple_therapy_illustration">Couple therapy illustration</string>
+    <string name="get_to_know_illustration">Get to know illustration</string>
 
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>
