@@ -1,15 +1,17 @@
 package org.psy.psy.utils
 
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
+/**
+ * External JavaScript function to get current timestamp
+ */
+@JsModule("./dateUtils.js")
+external fun getCurrentTimeMillis(): Double
 
 /**
  * Web (WASM-JS) implementation of TimeProvider
- * Uses JavaScript Date.now() to get current timestamp
+ * Uses external JavaScript function to get current timestamp
  */
 actual object TimeProvider {
-    @OptIn(ExperimentalTime::class)
     actual fun currentTimeMillis(): Long {
-        return (Clock.System.now() as Double).toLong()
+        return getCurrentTimeMillis().toLong()
     }
 }

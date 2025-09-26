@@ -9,6 +9,12 @@ import psycmp.composeapp.generated.resources.app_name
 import psycmp.composeapp.generated.resources.back_button
 import psycmp.composeapp.generated.resources.choose_screen_top_illustration
 import psycmp.composeapp.generated.resources.client_illustration
+import psycmp.composeapp.generated.resources.client_onboarding_1_description
+import psycmp.composeapp.generated.resources.client_onboarding_1_title
+import psycmp.composeapp.generated.resources.client_onboarding_2_description
+import psycmp.composeapp.generated.resources.client_onboarding_2_title
+import psycmp.composeapp.generated.resources.client_onboarding_3_description
+import psycmp.composeapp.generated.resources.client_onboarding_3_title
 import psycmp.composeapp.generated.resources.client_role_label
 import psycmp.composeapp.generated.resources.complete_button
 import psycmp.composeapp.generated.resources.completion_message
@@ -84,6 +90,12 @@ import psycmp.composeapp.generated.resources.signup_title
 import psycmp.composeapp.generated.resources.submit_button
 import psycmp.composeapp.generated.resources.terms_conditions_text
 import psycmp.composeapp.generated.resources.therapist_illustration
+import psycmp.composeapp.generated.resources.therapist_onboarding_1_description
+import psycmp.composeapp.generated.resources.therapist_onboarding_1_title
+import psycmp.composeapp.generated.resources.therapist_onboarding_2_description
+import psycmp.composeapp.generated.resources.therapist_onboarding_2_title
+import psycmp.composeapp.generated.resources.therapist_onboarding_3_description
+import psycmp.composeapp.generated.resources.therapist_onboarding_3_title
 import psycmp.composeapp.generated.resources.therapist_role_label
 import psycmp.composeapp.generated.resources.therapy_for_title
 
@@ -111,6 +123,22 @@ object WebStringFactory {
         Res.string.therapy_for_title to "Who is the Therapy For?",
         Res.string.individual_therapy_label to "Individual Therapy",
         Res.string.couple_therapy_label to "Couple Therapy",
+        
+        // Onboarding Screen - Client
+        Res.string.client_onboarding_1_title to "Our Vision",
+        Res.string.client_onboarding_1_description to "Our vision is to make therapy accessible to as many people as possible during challenging times.",
+        Res.string.client_onboarding_2_title to "Your Psyche Companion",
+        Res.string.client_onboarding_2_description to "Discover a safe space to talk, heal, and grow. We're here to support your journey—one step at a time.",
+        Res.string.client_onboarding_3_title to "Support for your mental health, right at your fingertips",
+        Res.string.client_onboarding_3_description to "Choose between video, phone, or chat sessions\nResponse from a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients.",
+        
+        // Onboarding Screen - Therapist
+        Res.string.therapist_onboarding_1_title to "Stay Connected, Your Way",
+        Res.string.therapist_onboarding_1_description to "Chat, voice, or video — choose how you communicate with clients. Seamless, secure, and flexible support at your fingertips.",
+        Res.string.therapist_onboarding_2_title to "Your convenience matters",
+        Res.string.therapist_onboarding_2_description to "Update your availability effortlessly using our smart calendar. Manage your time the way it works best for you.",
+        Res.string.therapist_onboarding_3_title to "Never miss what matters",
+        Res.string.therapist_onboarding_3_description to "Get gentle reminders for upcoming sessions, reschedules, and important updates — all in real time.",
         
         // Content Descriptions
         Res.string.logo_description to "PsyCMp Logo",
@@ -222,6 +250,22 @@ object WebStringFactory {
         Res.string.therapy_for_title to "Therapie für",
         Res.string.individual_therapy_label to "Einzeltherapie",
         Res.string.couple_therapy_label to "Paartherapie",
+        
+        // Onboarding Screen - Client
+        Res.string.client_onboarding_1_title to "Unsere Vision",
+        Res.string.client_onboarding_1_description to "Unsere Vision ist es, Therapie für so viele Menschen wie möglich in schwierigen Zeiten zugänglich zu machen.",
+        Res.string.client_onboarding_2_title to "Ihr Psyche-Begleiter",
+        Res.string.client_onboarding_2_description to "Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen. Wir sind hier, um Ihre Reise zu unterstützen — einen Schritt nach dem anderen.",
+        Res.string.client_onboarding_3_title to "Unterstützung für Ihre psychische Gesundheit, direkt zur Hand",
+        Res.string.client_onboarding_3_description to "Wählen Sie zwischen Video-, Telefon- oder Chat-Sitzungen\nAntwort von einem Therapeuten innerhalb von 24 Stunden\nRisiko- und emotionale Check-ins vor jeder Sitzung\nSicher und DSGVO-konform\nDrei verschiedene Abonnement-Pläne für verschiedene Klienten.",
+        
+        // Onboarding Screen - Therapist
+        Res.string.therapist_onboarding_1_title to "Bleiben Sie auf Ihre Weise verbunden",
+        Res.string.therapist_onboarding_1_description to "Chat, Sprache oder Video — wählen Sie, wie Sie mit Klienten kommunizieren. Nahtlose, sichere und flexible Unterstützung zur Hand.",
+        Res.string.therapist_onboarding_2_title to "Ihre Bequemlichkeit ist wichtig",
+        Res.string.therapist_onboarding_2_description to "Aktualisieren Sie Ihre Verfügbarkeit mühelos mit unserem intelligenten Kalender. Verwalten Sie Ihre Zeit so, wie es für Sie am besten funktioniert.",
+        Res.string.therapist_onboarding_3_title to "Verpassen Sie nie, was wichtig ist",
+        Res.string.therapist_onboarding_3_description to "Erhalten Sie sanfte Erinnerungen für bevorstehende Sitzungen, Terminverschiebungen und wichtige Updates — alles in Echtzeit.",
         
         // Content Descriptions
         Res.string.logo_description to "Logo",

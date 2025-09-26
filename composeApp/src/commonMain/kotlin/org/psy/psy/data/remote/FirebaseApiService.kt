@@ -74,27 +74,30 @@ class FirebaseApiService(
     
     suspend fun saveUserToFirestore(uid: String, userData: FirestoreUserDocument): Boolean {
         return try {
-            val response = httpClient.patch("${FirebaseConfig.FIRESTORE_BASE_URL}/users/$uid") {
+            val response = httpClient.patch("${FirebaseConfig.FIRESTORE_BASE_URL}/users/$uid?key=${FirebaseConfig.API_KEY}") {
                 contentType(ContentType.Application.Json)
                 setBody(userData)
             }
             
             response.status.isSuccess()
         } catch (e: Exception) {
+            println("Error saving user to Firestore: ${e.message}")
             false
         }
     }
     
     suspend fun getUserFromFirestore(uid: String): FirestoreUserDocument? {
         return try {
-            val response = httpClient.get("${FirebaseConfig.FIRESTORE_BASE_URL}/users/$uid")
+            val response = httpClient.get("${FirebaseConfig.FIRESTORE_BASE_URL}/users/$uid?key=${FirebaseConfig.API_KEY}")
             
             if (response.status.isSuccess()) {
                 response.body<FirestoreUserDocument>()
             } else {
+                println("Failed to get user from Firestore: ${response.status}")
                 null
             }
         } catch (e: Exception) {
+            println("Error getting user from Firestore: ${e.message}")
             null
         }
     }

@@ -26,7 +26,10 @@
     <string name="therapist_illustration">Therapeuten-Illustration</string>
     <string name="client_illustration">Patienten-Illustration</string>
     
-
+    <!-- Navigation and Actions -->
+    <string name="navigate_to_therapist_flow">Zum Therapeuten-Ablauf navigieren</string>
+    <string name="navigate_to_client_flow">Zum Patienten-Ablauf navigieren</string>
+    
     <!-- App Information -->
     <string name="app_name">PsyCMp</string>
     <string name="app_description">Terminbuchung für psychische Gesundheit</string>
@@ -49,7 +52,7 @@
     <!-- Onboarding Screen - Therapist -->
     <string name="therapist_onboarding_1_title">Bleiben Sie auf Ihre Weise verbunden</string>
     <string name="therapist_onboarding_1_description">Chat, Sprache oder Video — wählen Sie, wie Sie mit Klienten kommunizieren. Nahtlose, sichere und flexible Unterstützung zur Hand.</string>
-    <string name="therapist_onboarding_2_title">Planen Sie Ihren Zeitplan mit Leichtigkeit</string>
+    <string name="therapist_onboarding_2_title">Ihre Bequemlichkeit ist wichtig</string>
     <string name="therapist_onboarding_2_description">Aktualisieren Sie Ihre Verfügbarkeit mühelos mit unserem intelligenten Kalender. Verwalten Sie Ihre Zeit so, wie es für Sie am besten funktioniert.</string>
     <string name="therapist_onboarding_3_title">Verpassen Sie nie, was wichtig ist</string>
     <string name="therapist_onboarding_3_description">Erhalten Sie sanfte Erinnerungen für bevorstehende Sitzungen, Terminverschiebungen und wichtige Updates — alles in Echtzeit.</string>
@@ -60,7 +63,7 @@
     <string name="client_onboarding_2_title">Ihr Psyche-Begleiter</string>
     <string name="client_onboarding_2_description">Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen. Wir sind hier, um Ihre Reise zu unterstützen — einen Schritt nach dem anderen.</string>
     <string name="client_onboarding_3_title">Unterstützung für Ihre psychische Gesundheit, direkt zur Hand</string>
-    <string name="client_onboarding_3_description">Wählen Sie zwischen Video-, Telefon- oder Chat-Sitzungen\nAntwort von einem Therapeuten innerhalb von 24 Stunden\nRisiko- und emotionale Check-ins vor jeder Sitzung\nSicher und DSGVO-konform\nDrei verschiedene Abonnement-Pläne für verschiedene Klienten</string>
+    <string name="client_onboarding_3_description">Wählen Sie zwischen Video-, Telefon- oder Chat-Sitzungen\nAntwort von einem Therapeuten innerhalb von 24 Stunden\nRisiko- und emotionale Check-ins vor jeder Sitzung\nSicher und DSGVO-konform\nDrei verschiedene Abonnement-Pläne für verschiedene Klienten.</string>
     
     <!-- Sign-up Screen -->
     <string name="signup_title">Registrieren</string>

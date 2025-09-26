@@ -48,9 +48,9 @@
     <!-- Onboarding Screen - Therapist -->
     <string name="therapist_onboarding_1_title">Stay Connected, Your Way</string>
     <string name="therapist_onboarding_1_description">Chat, voice, or video — choose how you communicate with clients. Seamless, secure, and flexible support at your fingertips.</string>
-    <string name="therapist_onboarding_2_title">Set your schedule with Ease</string>
+    <string name="therapist_onboarding_2_title">Your convenience matters</string>
     <string name="therapist_onboarding_2_description">Update your availability effortlessly using our smart calendar. Manage your time the way it works best for you.</string>
-    <string name="therapist_onboarding_3_title">Never Miss What Matters</string>
+    <string name="therapist_onboarding_3_title">Never miss what matters</string>
     <string name="therapist_onboarding_3_description">Get gentle reminders for upcoming sessions, reschedules, and important updates — all in real time.</string>
     
     <!-- Onboarding Screen - Client -->
@@ -59,7 +59,7 @@
     <string name="client_onboarding_2_title">Your Psyche Companion</string>
     <string name="client_onboarding_2_description">Discover a safe space to talk, heal, and grow. We\'re here to support your journey—one step at a time.</string>
     <string name="client_onboarding_3_title">Support for your mental health, right at your fingertips</string>
-    <string name="client_onboarding_3_description">Choose between video, phone, or chat sessions\nResponse from a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients</string>
+    <string name="client_onboarding_3_description">Choose between video, phone, or chat sessions\nResponse from a therapist within 24 hours\nRisk and emotional check-ins before every session\nSecure and GDPR-compliant\nThree different subscription plans for various clients.</string>
     
     <!-- Sign-up Screen -->
     <string name="signup_title">Sign Up</string>

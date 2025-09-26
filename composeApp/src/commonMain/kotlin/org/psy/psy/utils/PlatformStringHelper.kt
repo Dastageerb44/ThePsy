@@ -594,96 +594,96 @@ object PlatformStringHelper {
     @Composable
     fun getClientOnboarding1Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Welcome to Your Mental Health Journey"
-            Platform.ANDROID, Platform.IOS -> "Welcome to Your Mental Health Journey"
+            Platform.WEB -> WebStringFactory.getString(Res.string.client_onboarding_1_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_1_title)
         }
     }
     
     @Composable
     fun getClientOnboarding1Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Take the first step towards better mental health with personalized therapy sessions."
-            Platform.ANDROID, Platform.IOS -> "Take the first step towards better mental health with personalized therapy sessions."
+            Platform.WEB -> WebStringFactory.getString(Res.string.client_onboarding_1_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_1_description)
         }
     }
     
     @Composable
     fun getClientOnboarding2Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Find Your Perfect Therapist"
-            Platform.ANDROID, Platform.IOS -> "Find Your Perfect Therapist"
+            Platform.WEB -> WebStringFactory.getString(Res.string.client_onboarding_2_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_2_title)
         }
     }
     
     @Composable
     fun getClientOnboarding2Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Answer a few questions to help us match you with the right therapist for your needs."
-            Platform.ANDROID, Platform.IOS -> "Answer a few questions to help us match you with the right therapist for your needs."
+            Platform.WEB -> WebStringFactory.getString(Res.string.client_onboarding_2_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_2_description)
         }
     }
     
     @Composable
     fun getClientOnboarding3Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Start Your Healing Process"
-            Platform.ANDROID, Platform.IOS -> "Start Your Healing Process"
+            Platform.WEB -> WebStringFactory.getString(Res.string.client_onboarding_3_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_3_title)
         }
     }
     
     @Composable
     fun getClientOnboarding3Description(): String {
         return when (getPlatform()) {
-            Platform.WEB ->  WebStringFactory.getString(Res.string.client_onboarding_3_description)
-            Platform.ANDROID, Platform.IOS -> stringResource( Res.string.client_onboarding_3_description)
+            Platform.WEB -> WebStringFactory.getString(Res.string.client_onboarding_3_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.client_onboarding_3_description)
         }
     }
     
     @Composable
     fun getTherapistOnboarding1Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Welcome to Your Practice"
-            Platform.ANDROID, Platform.IOS -> "Welcome to Your Practice"
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapist_onboarding_1_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_1_title)
         }
     }
     
     @Composable
     fun getTherapistOnboarding1Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Join our platform to connect with clients and grow your therapy practice."
-            Platform.ANDROID, Platform.IOS -> "Join our platform to connect with clients and grow your therapy practice."
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapist_onboarding_1_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_1_description)
         }
     }
     
     @Composable
     fun getTherapistOnboarding2Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Set Up Your Profile"
-            Platform.ANDROID, Platform.IOS -> "Set Up Your Profile"
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapist_onboarding_2_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_2_title)
         }
     }
     
     @Composable
     fun getTherapistOnboarding2Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Complete your professional profile to help clients find the right therapist."
-            Platform.ANDROID, Platform.IOS -> "Complete your professional profile to help clients find the right therapist."
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapist_onboarding_2_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_2_description)
         }
     }
     
     @Composable
     fun getTherapistOnboarding3Title(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Start Helping Clients"
-            Platform.ANDROID, Platform.IOS -> "Start Helping Clients"
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapist_onboarding_3_title)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_3_title)
         }
     }
     
     @Composable
     fun getTherapistOnboarding3Description(): String {
         return when (getPlatform()) {
-            Platform.WEB -> "Manage appointments, conduct sessions, and make a difference in people's lives."
-            Platform.ANDROID, Platform.IOS -> "Manage appointments, conduct sessions, and make a difference in people's lives."
+            Platform.WEB -> WebStringFactory.getString(Res.string.therapist_onboarding_3_description)
+            Platform.ANDROID, Platform.IOS -> stringResource(Res.string.therapist_onboarding_3_description)
         }
     }
 
