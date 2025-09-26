@@ -9,13 +9,16 @@ import org.koin.dsl.module
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.data.remote.FirebaseApiService
 import org.psy.psy.data.repository.AuthRepositoryImpl
+import org.psy.psy.data.repository.MoodTrackerRepositoryImpl
 import org.psy.psy.domain.repository.AuthRepository
+import org.psy.psy.domain.repository.MoodTrackerRepository
 import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
 import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
 import org.psy.psy.presentation.screens.auth.AuthViewModel
+import org.psy.psy.presentation.screens.patient.mood_tracker.MoodTrackerViewModel
 
 val appModule = module {
     
@@ -52,6 +55,7 @@ val appModule = module {
     // Data Layer
     single<FirebaseApiService> { FirebaseApiService(get()) }
     single<AuthRepository> { AuthRepositoryImpl(get(), get()) }
+    single<MoodTrackerRepository> { MoodTrackerRepositoryImpl(get()) }
     
     // Domain Layer - Use Cases
     single<SignUpUseCase> { SignUpUseCase(get()) }
@@ -62,6 +66,6 @@ val appModule = module {
     
     // Presentation Layer
     single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get()) }
-
+    single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
 
 }

@@ -102,6 +102,51 @@ class FirebaseApiService(
         }
     }
     
+    suspend fun saveDocumentToFirestore(collection: String, documentId: String, data: Map<String, Any>): Boolean {
+        return try {
+            val firestoreData = data.mapValues { (_, value) ->
+                when (value) {
+                    is String -> mapOf("stringValue" to value)
+                    is Long -> mapOf("integerValue" to value.toString())
+                    is Int -> mapOf("integerValue" to value.toString())
+                    else -> mapOf("stringValue" to value.toString())
+                }
+            }
+
+            val response = httpClient.patch("${FirebaseConfig.FIRESTORE_BASE_URL}/$collection/$documentId?key=${FirebaseConfig.API_KEY}") {
+                contentType(ContentType.Application.Json)
+                setBody(mapOf("fields" to firestoreData))
+            }
+            
+            response.status.isSuccess()
+        } catch (e: Exception) {
+            println("Error saving document to Firestore: ${e.message}")
+            false
+        }
+    }
+    
+    suspend fun getCollectionFromFirestore(collection: String, field: String, value: String): List<Map<String, Any>>? {
+        return try {
+            val response = httpClient.get("${FirebaseConfig.FIRESTORE_BASE_URL}/$collection?key=${FirebaseConfig.API_KEY}") {
+                url {
+                    parameters.append("where", "$field==$value")
+                    parameters.append("orderBy", "timestamp")
+                }
+            }
+            
+            if (response.status.isSuccess()) {
+                val result = response.body<Map<String, Any>>()
+                (result["documents"] as? List<Map<String, Any>>) ?: emptyList()
+            } else {
+                println("Failed to get collection from Firestore: ${response.status}")
+                null
+            }
+        } catch (e: Exception) {
+            println("Error getting collection from Firestore: ${e.message}")
+            null
+        }
+    }
+    
     fun close() {
         httpClient.close()
     }

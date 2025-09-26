@@ -145,4 +145,27 @@
     <string name="placeholder_specify">Bitte angeben...</string>
     <string name="placeholder_select_age">Wählen Sie Ihr Alter</string>
     <string name="dropdown_content_description">Dropdown</string>
+    
+    <!-- Navigation -->
+    <string name="nav_home">Startseite</string>
+    <string name="nav_calendar">Kalender</string>
+    <string name="nav_message">Nachricht</string>
+    <string name="nav_notification">Benachrichtigung</string>
+    <string name="nav_more">Mehr</string>
+    <string name="nav_mood_tracker">Stimmungstracker</string>
+    
+    <!-- Mood Tracker -->
+    <string name="mood_tracker_title">Stimmungstracker</string>
+    <string name="mood_tracker_today">Heutige Stimmung</string>
+    <string name="mood_tracker_weekly">Wochenbericht</string>
+    <string name="mood_tracker_question">Wie ist deine Stimmung heute?</string>
+    <string name="mood_tracker_update">Aktualisieren</string>
+    
+    <!-- More Options -->
+    <string name="more_options_title">Weitere Optionen</string>
+    <string name="more_profile">Profil</string>
+    <string name="more_settings">Einstellungen</string>
+    <string name="more_help">Hilfe &amp; Support</string>
+    <string name="more_about">Über</string>
+    <string name="more_logout">Abmelden</string>
 </resources>
