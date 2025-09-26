@@ -432,15 +432,187 @@ Example: feat(auth): add user login functionality
 - User consent management
 - Data anonymization where possible
 
+### Testing Requirements
+
+#### Unit Testing Standards
+Every screen and component must have comprehensive unit tests covering:
+
+1. **UI Components Testing**
+   - Display of correct content and text
+   - Button states (enabled/disabled)
+   - Input field validation
+   - Navigation callbacks
+   - Loading and error states
+
+2. **ViewModel Testing**
+   - State management
+   - Business logic validation
+   - Use case interactions
+   - Error handling
+   - Success scenarios
+
+3. **Component Testing**
+   - Props handling
+   - Event callbacks
+   - Conditional rendering
+   - User interactions
+
+#### Test Coverage Requirements
+- **Minimum 80% code coverage** for all business logic
+- **100% coverage** for critical user flows
+- **All public methods** must have test cases
+- **Edge cases and error scenarios** must be tested
+
+#### Testing Tools and Libraries
+- **Compose Testing**: `compose.uiTestJUnit4` for UI tests
+- **Mocking**: `mockk` for mocking dependencies
+- **Coroutines Testing**: `kotlinx-coroutines-test` for async testing
+- **Flow Testing**: `turbine` for StateFlow testing
+- **JUnit**: `kotlin-test-junit` for test framework
+
+#### Screen Testing Checklist
+
+**For each screen, ensure tests cover:**
+
+1. **IntroScreen** ✅
+   - [x] Displays welcome content
+   - [x] Shows role selection and login buttons
+   - [x] Displays language dropdown
+   - [x] Shows logo correctly
+
+2. **RoleSelectionScreen** ✅
+   - [x] Displays all role options (Therapist, Client, Admin)
+   - [x] Continue button state management
+   - [x] Role selection functionality
+
+3. **TherapyForScreen** ✅
+   - [x] Displays therapy type options
+   - [x] Individual and Couple therapy cards
+   - [x] Continue button state management
+
+4. **GetToKnowYouScreen** ✅
+   - [x] Displays introduction content
+   - [x] Let's Begin button functionality
+   - [x] Illustration display
+
+5. **AuthViewModel** ✅
+   - [x] Sign up success/error scenarios
+   - [x] Sign in success/error scenarios
+   - [x] Logout functionality
+   - [x] Questionnaire answers update
+   - [x] State management
+
+6. **LoginScreen** ✅
+   - [x] Form field display
+   - [x] Button states
+   - [x] Navigation links
+   - [x] Loading/error states
+
+7. **SignUpScreen** ✅
+   - [x] All form fields display
+   - [x] Gender selection with Other option
+   - [x] Terms and conditions checkbox
+   - [x] Validation states
+   - [x] Button enable/disable logic
+
+8. **OnboardingQuestionnaireScreen** ✅
+   - [x] Question progression
+   - [x] Answer selection
+   - [x] Multi-choice with checkboxes
+   - [x] Specify field validation
+   - [x] Completion screen
+   - [x] Redo functionality
+
+9. **QuestionComponents** ✅
+   - [x] Single choice questions
+   - [x] Multi-choice questions
+   - [x] Yes/No questions
+   - [x] Dropdown questions
+   - [x] Specify field handling
+   - [x] Completion screen
+
+10. **EmailVerificationScreen** ✅
+    - [x] Displays verification content
+    - [x] Shows resend email button
+    - [x] Shows back to login button
+    - [x] Displays email icon
+    - [x] Button click functionality
+    - [x] Instructions and help text
+
+11. **Dashboard Screens** ⏸️
+    - [ ] ClientDashboard content display (SKIPPED - will be changed)
+    - [ ] TherapistDashboard content display (SKIPPED - will be changed)
+    - [ ] AdminDashboard with metrics (SKIPPED - will be changed)
+    - [ ] Logout functionality (SKIPPED - will be changed)
+    - [ ] Navigation elements (SKIPPED - will be changed)
+
+#### Future Screen Testing Requirements
+
+**For every new screen, implement:**
+
+1. **UI Tests** (using `createComposeRule`)
+   - Content display verification
+   - User interaction testing
+   - State change validation
+   - Accessibility testing
+
+2. **Unit Tests** (for ViewModels/Use Cases)
+   - Business logic testing
+   - State management testing
+   - Error handling testing
+   - Success scenario testing
+
+3. **Integration Tests** (for complex flows)
+   - End-to-end user journeys
+   - Data flow validation
+   - Cross-component interactions
+
+#### Testing Best Practices
+
+1. **Test Structure**
+   ```kotlin
+   @Test
+   fun screenName_expectedBehavior_shouldExpectedResult() {
+       // Given
+       // When
+       // Then
+   }
+   ```
+
+2. **Mocking Strategy**
+   - Mock external dependencies
+   - Use `relaxed = true` for simple mocks
+   - Verify interactions when needed
+
+3. **State Testing**
+   - Test initial state
+   - Test state transitions
+   - Test error states
+   - Test loading states
+
+4. **UI Testing**
+   - Test content display
+   - Test user interactions
+   - Test conditional rendering
+   - Test accessibility
+
 ### Current Development Tasks
 
-#### TherapyForScreen Implementation
-- [ ] Create TherapyFor enum with Individual and Couple options
-- [ ] Add Screen navigation enum following MVVM structure  
-- [ ] Create TherapyForScreen composable based on role selection screen
-- [ ] Review and implement localization for intro screen as default for all screens
-- [ ] Update navigation flow to include TherapyForScreen before questionnaire
-- [ ] Add therapy for individual and couple drawable resources
+#### Testing Implementation Status
+- [x] Set up testing infrastructure
+- [x] Create unit tests for all existing screens
+- [x] Create ViewModel tests
+- [x] Create component tests
+- [ ] Update GitHub workflow for testing only
+- [ ] Add integration tests for critical flows
+- [ ] Add UI tests for complex interactions
+
+#### Future Screen Requirements
+- [ ] Every new screen MUST have unit tests
+- [ ] Every new ViewModel MUST have comprehensive tests
+- [ ] Every new component MUST have UI tests
+- [ ] All tests MUST pass before merging
+- [ ] Test coverage MUST be maintained above 80%
 
 ---
 
