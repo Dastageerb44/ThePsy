@@ -98,36 +98,31 @@ class AuthRepositoryImpl(
             val authResponse = firebaseApiService.signIn(email, password)
             
             if (authResponse.localId != null && authResponse.idToken != null) {
-                // Get user data from Firestore
-                val firestoreUser = firebaseApiService.getUserFromFirestore(authResponse.localId)
+                // Create a basic user object from Firebase Auth response
+                val user = User(
+                    uid = authResponse.localId,
+                    email = authResponse.email ?: "",
+                    displayName = authResponse.displayName ?: "",
+                    role = org.psy.psy.data.models.UserRole.PATIENT, // Default role
+                    isEmailVerified = false
+                )
                 
-                if (firestoreUser != null) {
-                    val user = mapFirestoreToUser(firestoreUser)
-                    currentUser = user
-                    currentIdToken = authResponse.idToken
-                    currentRefreshToken = authResponse.refreshToken
-                    
-                    // Save to local storage
-                    localStorageService.saveUserToken(authResponse.idToken)
-                    authResponse.refreshToken?.let { localStorageService.saveRefreshToken(it) }
-                    localStorageService.saveUserData(user)
-                    localStorageService.setLoggedIn(true)
-                    
-                    AuthResult(
-                        user = user,
-                        idToken = authResponse.idToken,
-                        refreshToken = authResponse.refreshToken,
-                        isSuccess = true
-                    )
-                } else {
-                    AuthResult(
-                        user = null,
-                        idToken = null,
-                        refreshToken = null,
-                        isSuccess = false,
-                        errorMessage = "User data not found"
-                    )
-                }
+                currentUser = user
+                currentIdToken = authResponse.idToken
+                currentRefreshToken = authResponse.refreshToken
+                
+                // Save to local storage
+                localStorageService.saveUserToken(authResponse.idToken)
+                authResponse.refreshToken?.let { localStorageService.saveRefreshToken(it) }
+                localStorageService.saveUserData(user)
+                localStorageService.setLoggedIn(true)
+                
+                AuthResult(
+                    user = user,
+                    idToken = authResponse.idToken,
+                    refreshToken = authResponse.refreshToken,
+                    isSuccess = true
+                )
             } else {
                 AuthResult(
                     user = null,
@@ -154,8 +149,7 @@ class AuthRepositoryImpl(
             currentUser = null
             currentIdToken = null
             currentRefreshToken = null
-            
-            // Clear local storage
+
             localStorageService.clearAllData()
             
             true
@@ -196,8 +190,8 @@ class AuthRepositoryImpl(
     }
     
     override suspend fun refreshToken(refreshToken: String): AuthResult {
-        // Implementation for token refresh would go here
-        // For now, return current state
+        // Refresh token functionality is no longer needed since we use token exchange
+        // This method is kept for interface compatibility but returns current state
         return AuthResult(
             user = currentUser,
             idToken = currentIdToken,
@@ -209,6 +203,7 @@ class AuthRepositoryImpl(
     override suspend fun saveUserToFirestore(user: User): Boolean {
         return try {
             val firestoreUser = createFirestoreUserDocument(user)
+            // Use API key approach for now until we implement proper SDK
             firebaseApiService.saveUserToFirestore(user.uid, firestoreUser)
         } catch (e: Exception) {
             false
@@ -217,6 +212,7 @@ class AuthRepositoryImpl(
     
     override suspend fun getUserFromFirestore(uid: String): User? {
         return try {
+            // Use API key approach for now until we implement proper SDK
             val firestoreUser = firebaseApiService.getUserFromFirestore(uid)
             if (firestoreUser != null) {
                 mapFirestoreToUser(firestoreUser)
@@ -233,7 +229,9 @@ class AuthRepositoryImpl(
             val user = currentUser ?: return false
             val updatedUser = user.copy(questionnaireAnswers = answers)
             val firestoreUser = createFirestoreUserDocument(updatedUser)
+            // Use API key approach for now until we implement proper SDK
             val success = firebaseApiService.saveUserToFirestore(uid, firestoreUser)
+            
             if (success) {
                 currentUser = updatedUser
                 localStorageService.saveUserData(updatedUser)

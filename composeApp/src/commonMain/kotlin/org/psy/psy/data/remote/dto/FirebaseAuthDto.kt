@@ -58,6 +58,13 @@ data class EmailVerificationResponse(
 )
 
 @Serializable
+data class TokenExchangeResponse(
+    val access_token: String,
+    val expires_in: Int,
+    val token_type: String
+)
+
+@Serializable
 data class FirestoreUserDocument(
     val fields: FirestoreUserFields
 )

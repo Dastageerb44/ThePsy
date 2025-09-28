@@ -4,9 +4,13 @@ import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.request.*
+import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import org.psy.psy.data.firebase.FirebaseConfig
 import org.psy.psy.data.remote.dto.*
 
@@ -40,16 +44,20 @@ class FirebaseApiService(
         return try {
             val response = httpClient.post(FirebaseConfig.SIGN_IN_URL) {
                 contentType(ContentType.Application.Json)
-                setBody(FirebaseSignInRequest(email, password))
+                setBody(FirebaseSignInRequest(email, password, returnSecureToken = true))
             }
             
             if (response.status.isSuccess()) {
-                response.body<FirebaseAuthResponse>()
+                val authResponse = response.body<FirebaseAuthResponse>()
+                println("Sign in response: $authResponse")
+                authResponse
             } else {
                 val errorResponse = response.body<FirebaseErrorResponse>()
+                println("Sign in error: $errorResponse")
                 throw Exception(errorResponse.error.message)
             }
         } catch (e: Exception) {
+            println("Sign in exception: ${e.message}")
             throw Exception("Sign in failed: ${e.message}")
         }
     }
@@ -72,6 +80,7 @@ class FirebaseApiService(
         }
     }
     
+    
     suspend fun saveUserToFirestore(uid: String, userData: FirestoreUserDocument): Boolean {
         return try {
             val response = httpClient.patch("${FirebaseConfig.FIRESTORE_BASE_URL}/users/$uid?key=${FirebaseConfig.API_KEY}") {
@@ -82,6 +91,36 @@ class FirebaseApiService(
             response.status.isSuccess()
         } catch (e: Exception) {
             println("Error saving user to Firestore: ${e.message}")
+            false
+        }
+    }
+    
+    suspend fun saveUserToFirestoreWithToken(uid: String, userData: FirestoreUserDocument, idToken: String): Boolean {
+        return try {
+            val url = "${FirebaseConfig.FIRESTORE_BASE_URL}/users/$uid?key=${FirebaseConfig.API_KEY}"
+            println("Saving user to Firestore: $url")
+            println("Using Firebase ID token: ${idToken.take(20)}...")
+            
+            val response = httpClient.patch(url) {
+                contentType(ContentType.Application.Json)
+                header("Authorization", "Bearer $idToken")
+                setBody(userData)
+            }
+            
+            println("Save user response status: ${response.status}")
+            
+            if (response.status.isSuccess()) {
+                println("Successfully saved user to Firestore")
+                true
+            } else {
+                val responseBody = response.bodyAsText()
+                println("Failed to save user to Firestore: ${response.status}")
+                println("Response body: $responseBody")
+                false
+            }
+        } catch (e: Exception) {
+            println("Error saving user to Firestore: ${e.message}")
+            e.printStackTrace()
             false
         }
     }
@@ -98,6 +137,36 @@ class FirebaseApiService(
             }
         } catch (e: Exception) {
             println("Error getting user from Firestore: ${e.message}")
+            null
+        }
+    }
+    
+    suspend fun getUserFromFirestoreWithToken(uid: String, idToken: String): FirestoreUserDocument? {
+        return try {
+            // Use Firebase ID token as query parameter instead of header
+            val url = "${FirebaseConfig.FIRESTORE_BASE_URL}/users/$uid?key=${FirebaseConfig.API_KEY}"
+            println("Getting user from Firestore: $url")
+            println("Using Firebase ID token: ${idToken.take(20)}...")
+            
+            val response = httpClient.get(url) {
+                header("Authorization", "Bearer $idToken")
+            }
+            
+            println("Firestore response status: ${response.status}")
+            
+            if (response.status.isSuccess()) {
+                val userDoc = response.body<FirestoreUserDocument>()
+                println("Successfully got user from Firestore: $userDoc")
+                userDoc
+            } else {
+                val responseBody = response.bodyAsText()
+                println("Failed to get user from Firestore: ${response.status}")
+                println("Response body: $responseBody")
+                null
+            }
+        } catch (e: Exception) {
+            println("Error getting user from Firestore: ${e.message}")
+            e.printStackTrace()
             null
         }
     }

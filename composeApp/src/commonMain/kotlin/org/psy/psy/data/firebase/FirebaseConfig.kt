@@ -19,6 +19,5 @@ object FirebaseConfig {
     // Firebase Auth REST API endpoints
     const val SIGN_UP_URL = "$AUTH_BASE_URL/accounts:signUp?key=$API_KEY"
     const val SIGN_IN_URL = "$AUTH_BASE_URL/accounts:signInWithPassword?key=$API_KEY"
-    const val REFRESH_TOKEN_URL = "$AUTH_BASE_URL/token?key=$API_KEY"
     const val SEND_EMAIL_VERIFICATION_URL = "$AUTH_BASE_URL/accounts:sendOobCode?key=$API_KEY"
 }
