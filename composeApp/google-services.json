@@ -7,30 +7,20 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:249536162989:android:4edda1073e6140eed76a24",
+        "mobilesdk_app_id": "1:249536162989:android:6ef6751a7ddb8755d76a24",
         "android_client_info": {
           "package_name": "org.psy.psy"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "249536162989-example.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyD3toBnuEyr1DRu45MXH1v8uGhE9Eoth8Q"
+          "current_key": "AIzaSyDJNrUrou7Ro5NcjisupSFlOy0uLreqBPQ"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "249536162989-example.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

@@ -61,8 +61,8 @@ fun LoginScreen(
     onClearError: () -> Unit,
     onSignUpClick: () -> Unit,
 ) {
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("dastageerb44@gmail.com") }
+    var password by remember { mutableStateOf("12345678") }
     var passwordVisible by remember { mutableStateOf(false) }
     
 

@@ -7,8 +7,8 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinx.serialization)
-    id("org.jlleitschuh.gradle.ktlint") version "12.1.0"
-    id("com.google.gms.google-services") version "4.4.0"
+    id("org.jlleitschuh.gradle.ktlint") version "13.1.0"
+    id("com.google.gms.google-services") version "4.4.3"
 }
 
 kotlin {

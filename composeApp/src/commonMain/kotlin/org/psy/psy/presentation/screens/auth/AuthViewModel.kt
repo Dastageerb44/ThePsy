@@ -60,6 +60,11 @@ class AuthViewModel(
             _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
 
             try {
+                println("🔄 [AuthViewModel] Starting sign up for email: $email")
+                println("🔄 [AuthViewModel] Password : ${password}")
+                println("🔄 [AuthViewModel] Name: $name")
+                println("🔄 [AuthViewModel] Role: $role")
+                
                 val userData = RegisterUserData(
                     name = name,
                     email = email,
@@ -71,7 +76,10 @@ class AuthViewModel(
                     role = role
                 )
 
+                println("🔄 [AuthViewModel] Created RegisterUserData, calling signUpUseCase...")
                 val result = signUpUseCase(userData)
+                println("🔄 [AuthViewModel] Sign up use case result: ${result.isSuccess}")
+                println("🔄 [AuthViewModel] Error message: ${result.errorMessage}")
 
                 if (result.isSuccess && result.user != null) {
                     _currentUser.value = result.user
@@ -81,18 +89,26 @@ class AuthViewModel(
                     
                     // Store user data in session
                     UserSession.setUserData(email, role)
+                    
+                    println("✅ [AuthViewModel] User signed up successfully")
+                    println("✅ [AuthViewModel] User UID: ${result.user.uid}")
+                    println("✅ [AuthViewModel] User email: ${result.user.email}")
+                    
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isSignUpSuccess = true,
                         showEmailVerificationMessage = true
                     )
                 } else {
+                    println("❌ [AuthViewModel] Sign up failed: ${result.errorMessage}")
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         errorMessage = result.errorMessage ?: "Sign up failed"
                     )
                 }
             } catch (e: Exception) {
+                println("❌ [AuthViewModel] Sign up exception: ${e.message}")
+                e.printStackTrace()
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     errorMessage = e.message ?: "An unexpected error occurred"
@@ -106,7 +122,13 @@ class AuthViewModel(
             _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
 
             try {
+                println("🔄 [AuthViewModel] Starting sign in for email: $email")
+                println("🔄 [AuthViewModel] Password length: ${password.length}")
+                
                 val result = signInUseCase(email, password)
+                println("🔄 [AuthViewModel] Sign in use case result: ${result.isSuccess}")
+                println("🔄 [AuthViewModel] Error message: ${result.errorMessage}")
+                println("🔄 [AuthViewModel] User: ${result.user?.uid}")
 
                 if (result.isSuccess && result.user != null) {
                     _currentUser.value = result.user
@@ -115,21 +137,27 @@ class AuthViewModel(
                     localStorageService.saveUserData(result.user)
                     
                     // Log questionnaire and therapy type status
-                    println("✅ Sign-in successful - User data saved to local storage")
-                    println("✅ Questionnaire answers: ${result.user.questionnaireAnswers != null}")
-                    println("✅ Therapy type: ${result.user.therapyType}")
+                    println("✅ [AuthViewModel] Sign-in successful - User data saved to local storage")
+                    println("✅ [AuthViewModel] User UID: ${result.user.uid}")
+                    println("✅ [AuthViewModel] User email: ${result.user.email}")
+                    println("✅ [AuthViewModel] User role: ${result.user.role}")
+                    println("✅ [AuthViewModel] Questionnaire answers: ${result.user.questionnaireAnswers != null}")
+                    println("✅ [AuthViewModel] Therapy type: ${result.user.therapyType}")
                     
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isSignInSuccess = true
                     )
                 } else {
+                    println("❌ [AuthViewModel] Sign in failed: ${result.errorMessage}")
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         errorMessage = result.errorMessage ?: "Sign in failed"
                     )
                 }
             } catch (e: Exception) {
+                println("❌ [AuthViewModel] Sign in exception: ${e.message}")
+                e.printStackTrace()
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     errorMessage = e.message ?: "An unexpected error occurred"
@@ -196,26 +224,49 @@ class AuthViewModel(
             try {
                 val currentUser = _currentUser.value
                 if (currentUser != null) {
+                    // Check if this is a mock user
+                    if (currentUser.uid.startsWith("mock-uid-")) {
+                        println("❌ [AuthViewModel] Cannot complete questionnaire - mock user detected: ${currentUser.uid}")
+                        println("❌ [AuthViewModel] User needs to sign in with a real Firebase account")
+                        return@launch
+                    }
+                    
+                    println("🔄 Starting questionnaire completion for user: ${currentUser.uid}")
+                    println("🔄 Number of answers to save: ${answers.size}")
+                    
                     val arrayFormatAnswers = convertAnswersToArrayFormat(answers, QuestionnaireData.questions)
+                    println("🔄 Converted to array format: ${arrayFormatAnswers.answers.size} answers")
+                    
                     val success = updateUserQuestionnaireAnswersUseCase(currentUser.uid, arrayFormatAnswers)
+                    println("🔄 Update use case result: $success")
+                    
                     if (success) {
-                        // Update the current user with the new questionnaire answers
-                        val updatedUser = currentUser.copy(questionnaireAnswers = arrayFormatAnswers)
+                        // Determine therapy type from UserSession (set during therapy selection)
+                        val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
+                        
+                        // Update the current user with the new questionnaire answers and therapy type
+                        val updatedUser = currentUser.copy(
+                            questionnaireAnswers = arrayFormatAnswers,
+                            therapyType = therapyType
+                        )
                         _currentUser.value = updatedUser
                         
                         // Save updated user data to local storage
                         localStorageService.saveUserData(updatedUser)
                         
-                        println("Questionnaire completed and saved successfully!")
-                        println("User data saved to local storage with questionnaire answers")
+                        println("✅ Questionnaire completed and saved successfully!")
+                        println("✅ User data saved to local storage with questionnaire answers")
+                        println("✅ Updated user questionnaire answers: ${updatedUser.questionnaireAnswers?.answers?.size} answers")
+                        println("✅ Updated user therapy type: ${updatedUser.therapyType}")
                     } else {
-                        println("Failed to save questionnaire answers")
+                        println("❌ Failed to save questionnaire answers to Firebase")
                     }
                 } else {
-                    println("No current user found")
+                    println("❌ No current user found - cannot complete questionnaire")
                 }
             } catch (e: Exception) {
-                println("Error completing questionnaire: ${e.message}")
+                println("❌ Error completing questionnaire: ${e.message}")
+                e.printStackTrace()
             }
         }
     }
@@ -232,8 +283,15 @@ class AuthViewModel(
                     // Try to load user from local storage as fallback
                     val localUser = localStorageService.getUserData()
                     if (localUser != null) {
-                        _currentUser.value = localUser
-                        println("Loaded user from local storage: ${localUser.email}")
+                        // Check if this is a mock user
+                        if (localUser.uid.startsWith("mock-uid-")) {
+                            println("⚠️ [AuthViewModel] Mock user detected in local storage, clearing it...")
+                            localStorageService.clearAllData()
+                            _currentUser.value = null
+                        } else {
+                            _currentUser.value = localUser
+                            println("Loaded user from local storage: ${localUser.email}")
+                        }
                     }
                 }
             } catch (e: Exception) {
@@ -241,8 +299,15 @@ class AuthViewModel(
                 try {
                     val localUser = localStorageService.getUserData()
                     if (localUser != null) {
-                        _currentUser.value = localUser
-                        println("Loaded user from local storage after error: ${localUser.email}")
+                        // Check if this is a mock user
+                        if (localUser.uid.startsWith("mock-uid-")) {
+                            println("⚠️ [AuthViewModel] Mock user detected in local storage after error, clearing it...")
+                            localStorageService.clearAllData()
+                            _currentUser.value = null
+                        } else {
+                            _currentUser.value = localUser
+                            println("Loaded user from local storage after error: ${localUser.email}")
+                        }
                     }
                 } catch (localError: Exception) {
                     println("Error loading user from local storage: ${localError.message}")

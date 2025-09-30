@@ -23,6 +23,7 @@ class AuthRepositoryFirebase(
     override suspend fun signUp(userData: RegisterUserData): AuthResult {
         return try {
             // Create user with Firebase Auth
+            android.util.Log.d("1234", "signUp: "+userData.email+" "+userData.password)
             val authResult = firebaseService.createUser(userData.email, userData.password)
             
             if (authResult.isSuccess && authResult.user != null) {
@@ -154,11 +155,21 @@ class AuthRepositoryFirebase(
     
     override suspend fun updateUserQuestionnaireAnswers(uid: String, answers: org.psy.psy.domain.model.QuestionnaireAnswers): Boolean {
         return try {
-            val user = currentUser ?: return false
+            println("🔄 [AuthRepository] Starting questionnaire update for user: $uid")
+            println("🔄 [AuthRepository] Current user exists: ${currentUser != null}")
+            
+            val user = currentUser ?: run {
+                println("❌ [AuthRepository] No current user found")
+                return false
+            }
+            
             val updatedUser = user.copy(questionnaireAnswers = answers)
+            println("🔄 [AuthRepository] Created updated user with questionnaire answers")
             
             // Use the dedicated questionnaire update method
+            println("🔄 [AuthRepository] Calling firebaseService.updateUserQuestionnaireAnswers...")
             val success = firebaseService.updateUserQuestionnaireAnswers(uid, answers)
+            println("🔄 [AuthRepository] Firebase service returned: $success")
             
             if (success) {
                 currentUser = updatedUser
@@ -170,29 +181,43 @@ class AuthRepositoryFirebase(
             success
         } catch (e: Exception) {
             println("❌ Error updating questionnaire answers: ${e.message}")
+            e.printStackTrace()
             false
         }
     }
     
     override suspend fun getCurrentUser(): User? {
         return currentUser ?: run {
+            println("🔄 [AuthRepository] No current user in memory, checking local storage...")
+            
             // First try to get from local storage to avoid repeated Firebase calls
             val localUser = localStorageService.getUserData()
             if (localUser != null) {
-                // Check if local user has complete data (questionnaire and therapy type)
-                val hasCompleteData = localUser.questionnaireAnswers != null && 
-                                     !localUser.therapyType.isNullOrEmpty()
+                println("🔄 [AuthRepository] Found user in local storage: ${localUser.uid}")
+                println("🔄 [AuthRepository] User email: ${localUser.email}")
                 
-                if (hasCompleteData) {
-                    currentUser = localUser
-                    println("✅ Loaded complete user data from local storage: ${localUser.email}")
-                    return localUser
+                // Check if this is a mock user
+                if (localUser.uid.startsWith("mock-uid-")) {
+                    println("⚠️ [AuthRepository] Mock user detected in local storage, clearing it...")
+                    localStorageService.clearAllData()
+                    currentUser = null
                 } else {
-                    println("⚠️ Local user data incomplete, fetching from Firebase")
+                    // Check if local user has complete data (questionnaire and therapy type)
+                    val hasCompleteData = localUser.questionnaireAnswers != null && 
+                                         !localUser.therapyType.isNullOrEmpty()
+                    
+                    if (hasCompleteData) {
+                        currentUser = localUser
+                        println("✅ Loaded complete user data from local storage: ${localUser.email}")
+                        return localUser
+                    } else {
+                        println("⚠️ Local user data incomplete, fetching from Firebase")
+                    }
                 }
             }
             
             // Fetch complete user data from Firebase
+            println("🔄 [AuthRepository] Fetching user from Firebase...")
             val firebaseUser = firebaseService.getCurrentUser()
             if (firebaseUser != null) {
                 currentUser = firebaseUser
@@ -200,6 +225,8 @@ class AuthRepositoryFirebase(
                 println("✅ Loaded complete user data from Firebase: ${firebaseUser.email}")
                 println("✅ Questionnaire answers: ${firebaseUser.questionnaireAnswers != null}")
                 println("✅ Therapy type: ${firebaseUser.therapyType}")
+            } else {
+                println("❌ [AuthRepository] No user found in Firebase Auth")
             }
             firebaseUser
         }

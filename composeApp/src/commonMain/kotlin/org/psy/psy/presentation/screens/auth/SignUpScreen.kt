@@ -478,8 +478,8 @@ fun SignUpScreen(
                     onSignUpClick(
                         name,
                         email,
-                        password,
                         phoneNumber,
+                        password,
                         selectedGender,
                         if (selectedGender == "other") genderOtherText else null
                     )

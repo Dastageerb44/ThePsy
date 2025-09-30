@@ -49,6 +49,8 @@ import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.back_vect
 import psycmp.composeapp.generated.resources.logo
+import psycmp.composeapp.generated.resources.therapy_couple
+import psycmp.composeapp.generated.resources.therapy_for_individual
 import psycmp.composeapp.generated.resources.top_image
 
 @Composable
@@ -98,7 +100,7 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
             TherapyForCard(
                 therapyText = "Individual Therapy",
                 subHeading = "For myself & other",
-                illustrationRes = Res.drawable.top_image,
+                illustrationRes = Res.drawable.therapy_for_individual,
                 onClick = { onSelectTherapyFor(TherapyFor.INDIVIDUAL) },
             )
 
@@ -106,7 +108,7 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
             TherapyForCard(
                 therapyText = "Couple Therapy",
                 subHeading = "For couples",
-                illustrationRes = Res.drawable.top_image,
+                illustrationRes = Res.drawable.therapy_couple,
                 onClick = { onSelectTherapyFor(TherapyFor.COUPLE) },
             )
         }

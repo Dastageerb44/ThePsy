@@ -1,6 +1,7 @@
 package org.psy.psy.data.firebase
 
 import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.auth.FirebaseAuth
 import dev.gitlive.firebase.auth.auth
 import dev.gitlive.firebase.firestore.firestore
 import org.psy.psy.domain.model.AuthResult
@@ -8,6 +9,7 @@ import org.psy.psy.domain.model.User
 import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.domain.model.QuestionnaireAnswerPair
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.session.UserSession
 import org.psy.psy.utils.TimeProvider
 
 /**
@@ -37,6 +39,9 @@ class FirebaseService {
     // Auth operations - using real Firebase Auth
     suspend fun createUser(email: String, password: String): AuthResult {
         return try {
+            println("🔥 [DEBUG] Attempting to create user with email: $email")
+            println("🔥 [DEBUG] Password length: ${password}")
+            
             val authResult = auth.createUserWithEmailAndPassword(email, password)
             val firebaseUser = authResult.user
             
@@ -52,7 +57,8 @@ class FirebaseService {
                     questionnaireAnswers = null
                 )
                 
-                println("🔥 [REAL] Created user ${user.uid} for email: $email")
+                println("🔥 [REAL] ✅ Successfully created user ${user.uid} for email: $email")
+                println("🔥 [REAL] User email verified: ${user.isEmailVerified}")
                 println("🔥 [REAL] User will be saved to Firestore collection 'users'")
                 
                 AuthResult(
@@ -63,6 +69,7 @@ class FirebaseService {
                     errorMessage = null
                 )
             } else {
+                println("🔥 [ERROR] ❌ No user returned from Firebase after creation")
                 AuthResult(
                     user = null,
                     idToken = null,
@@ -72,7 +79,9 @@ class FirebaseService {
                 )
             }
         } catch (e: Exception) {
-            println("🔥 [ERROR] Failed to create user: ${e.message}")
+            println("🔥 [ERROR] ❌ Failed to create user: ${e.message}")
+            println("🔥 [ERROR] Exception type: ${e.javaClass.simpleName}")
+            e.printStackTrace()
             AuthResult(
                 user = null,
                 idToken = null,
@@ -85,6 +94,9 @@ class FirebaseService {
 
     suspend fun signInUser(email: String, password: String): AuthResult {
         return try {
+            println("🔥 [DEBUG] Attempting to sign in user with email: $email")
+            println("🔥 [DEBUG] Password length: ${password}")
+
             val authResult = auth.signInWithEmailAndPassword(email, password)
             val firebaseUser = authResult.user
             
@@ -139,7 +151,10 @@ class FirebaseService {
                 )
             }
         } catch (e: Exception) {
-            println("🔥 [ERROR] Failed to sign in: ${e.message}")
+            println("🔥 [ERROR] ❌ Failed to sign in: ${e.message}")
+            println("🔥 [ERROR] Exception type: ${e.javaClass.simpleName}")
+            println("🔥 [ERROR] Email: $email")
+            e.printStackTrace()
             AuthResult(
                 user = null,
                 idToken = null,
@@ -167,6 +182,8 @@ class FirebaseService {
             if (currentUser != null) {
                 currentUser.sendEmailVerification()
                 println("🔥 [REAL] Email verification sent to user: ${currentUser.email}")
+                println("🔥 [REAL] User email verification status: ${currentUser.isEmailVerified}")
+                println("🔥 [REAL] User UID: ${currentUser.uid}")
                 true
             } else {
                 println("🔥 [ERROR] No current user to send email verification")
@@ -174,6 +191,7 @@ class FirebaseService {
             }
         } catch (e: Exception) {
             println("🔥 [ERROR] Failed to send email verification: ${e.message}")
+            e.printStackTrace()
             false
         }
     }
@@ -198,6 +216,8 @@ class FirebaseService {
     suspend fun getCurrentUser(): User? {
         return try {
             val firebaseUser = auth.currentUser
+            println("🔥 [DEBUG] Firebase Auth current user: ${firebaseUser?.uid ?: "null"}")
+            
             if (firebaseUser != null) {
                 // Reload user to get latest email verification status
                 firebaseUser.reload()
@@ -364,6 +384,24 @@ class FirebaseService {
 
     suspend fun updateUserQuestionnaireAnswers(userId: String, questionnaireAnswers: QuestionnaireAnswers): Boolean {
         return try {
+            println("🔥 [DEBUG] Starting questionnaire update for user: $userId")
+            println("🔥 [DEBUG] Questionnaire answers count: ${questionnaireAnswers.answers.size}")
+            
+            
+            // Check if user is authenticated
+            val currentFirebaseUser = auth.currentUser
+            if (currentFirebaseUser == null) {
+                println("🔥 [ERROR] No authenticated Firebase user found")
+                return false
+            }
+            
+            if (currentFirebaseUser.uid != userId) {
+                println("🔥 [ERROR] User ID mismatch: authenticated user ${currentFirebaseUser.uid} != requested user $userId")
+                return false
+            }
+            
+            println("🔥 [DEBUG] User is properly authenticated: ${currentFirebaseUser.uid}")
+            
             val answersData = mapOf(
                 "answers" to questionnaireAnswers.answers.map { pair ->
                     mapOf(
@@ -373,14 +411,49 @@ class FirebaseService {
                 }
             )
             
-            firestore.collection("users").document(userId).update(mapOf("questionnaireAnswers" to answersData))
-            println("🔥 [REAL] Updated questionnaire answers in Firestore")
+            // Get therapy type from UserSession
+            val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
+            println("🔥 [DEBUG] Therapy type from UserSession: $therapyType")
+            
+            val updateData = mapOf(
+                "questionnaireAnswers" to answersData,
+                "therapyType" to therapyType
+            )
+            
+            println("🔥 [DEBUG] Prepared update data: $updateData")
+            println("🔥 [DEBUG] Attempting to update Firestore document...")
+            
+            // First check if the document exists
+            val docRef = firestore.collection("users").document(userId)
+            val docSnapshot = docRef.get()
+            
+            if (docSnapshot.exists) {
+                println("🔥 [DEBUG] Document exists, updating questionnaire answers and therapy type...")
+                
+                // Update with both questionnaire answers and therapy type
+                docRef.set(updateData, merge = true)
+            } else {
+                println("🔥 [WARNING] Document does not exist, creating it with questionnaire data...")
+                
+                // Create the document with questionnaire data and therapy type
+                docRef.set(
+                    mapOf(
+                        "uid" to userId,
+                        "questionnaireAnswers" to answersData,
+                        "therapyType" to therapyType
+                    )
+                )
+            }
+            
+            println("🔥 [REAL] ✅ Successfully updated questionnaire answers and therapy type in Firestore")
             println("🔥 [REAL] User ID: $userId")
             println("🔥 [REAL] Number of answers saved: ${questionnaireAnswers.answers.size}")
+            println("🔥 [REAL] Therapy type saved: $therapyType")
             println("🔥 [REAL] Answers data: $answersData")
             true
         } catch (e: Exception) {
-            println("🔥 [ERROR] Error updating questionnaire answers: ${e.message}")
+            println("🔥 [ERROR] ❌ Error updating questionnaire answers: ${e.message}")
+            e.printStackTrace()
             false
         }
     }

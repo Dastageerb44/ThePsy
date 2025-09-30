@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
 
     <application
         android:name=".PsyApplication"
@@ -23,6 +25,35 @@
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
+        
+        <!-- Firebase Authentication configuration -->
+        <meta-data
+            android:name="firebase_auth_web_api_key"
+            android:value="AIzaSyDJNrUrou7Ro5NcjisupSFlOy0uLreqBPQ" />
+        
+        <!-- Enable reCAPTCHA for production authentication -->
+        <meta-data
+            android:name="firebase_auth_use_emulator"
+            android:value="false" />
+        
+        <!-- Allow reCAPTCHA verification -->
+        <meta-data
+            android:name="firebase_auth_disable_recaptcha"
+            android:value="false" />
+            
+        <!-- Enable SafetyNet for reCAPTCHA -->
+        <meta-data
+            android:name="firebase_auth_enable_safetynet"
+            android:value="true" />
+
+        <!-- Authentication token collection -->
+        <meta-data
+            android:name="firebase_authentication_collect_id_token"
+            android:value="true" />
+        <meta-data
+            android:name="firebase_authentication_collect_client_id"
+            android:value="true" />
+
     </application>
 
 </manifest>
