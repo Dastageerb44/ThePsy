@@ -157,14 +157,19 @@ class AuthRepositoryFirebase(
             val user = currentUser ?: return false
             val updatedUser = user.copy(questionnaireAnswers = answers)
             
-            val success = saveUserToFirestore(updatedUser)
+            // Use the dedicated questionnaire update method
+            val success = firebaseService.updateUserQuestionnaireAnswers(uid, answers)
             
             if (success) {
                 currentUser = updatedUser
                 localStorageService.saveUserData(updatedUser)
+                println("✅ Questionnaire answers updated in Firebase and local storage")
+            } else {
+                println("❌ Failed to update questionnaire answers in Firebase")
             }
             success
         } catch (e: Exception) {
+            println("❌ Error updating questionnaire answers: ${e.message}")
             false
         }
     }
@@ -174,15 +179,27 @@ class AuthRepositoryFirebase(
             // First try to get from local storage to avoid repeated Firebase calls
             val localUser = localStorageService.getUserData()
             if (localUser != null) {
-                currentUser = localUser
-                return localUser
+                // Check if local user has complete data (questionnaire and therapy type)
+                val hasCompleteData = localUser.questionnaireAnswers != null && 
+                                     !localUser.therapyType.isNullOrEmpty()
+                
+                if (hasCompleteData) {
+                    currentUser = localUser
+                    println("✅ Loaded complete user data from local storage: ${localUser.email}")
+                    return localUser
+                } else {
+                    println("⚠️ Local user data incomplete, fetching from Firebase")
+                }
             }
             
-            // Only if no local user, try Firebase (this should rarely happen)
+            // Fetch complete user data from Firebase
             val firebaseUser = firebaseService.getCurrentUser()
             if (firebaseUser != null) {
                 currentUser = firebaseUser
                 localStorageService.saveUserData(firebaseUser)
+                println("✅ Loaded complete user data from Firebase: ${firebaseUser.email}")
+                println("✅ Questionnaire answers: ${firebaseUser.questionnaireAnswers != null}")
+                println("✅ Therapy type: ${firebaseUser.therapyType}")
             }
             firebaseUser
         }

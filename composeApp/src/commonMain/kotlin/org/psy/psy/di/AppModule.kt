@@ -73,7 +73,7 @@ val appModule = module {
     single<VerifyEmailStatusUseCase> { VerifyEmailStatusUseCase(get()) }
     
     // Presentation Layer
-    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get()) }
+    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
 
 }

@@ -89,27 +89,46 @@ class FirebaseService {
             val firebaseUser = authResult.user
             
             if (firebaseUser != null) {
-                val user = User(
-                    uid = firebaseUser.uid,
-                    email = firebaseUser.email ?: email,
-                    displayName = firebaseUser.displayName ?: email.substringBefore("@"),
-                    phoneNumber = firebaseUser.phoneNumber,
-                    isEmailVerified = firebaseUser.isEmailVerified,
-                    createdAt = TimeProvider.currentTimeMillis(),
-                    role = UserRole.PATIENT,
-                    questionnaireAnswers = null
-                )
+                // Fetch complete user data from Firestore
+                val completeUser = getUserFromFirestore(firebaseUser.uid)
                 
-                println("🔥 [REAL] Signed in user ${user.uid} for email: $email")
-                println("🔥 [REAL] User authenticated successfully")
-                
-                AuthResult(
-                    user = user,
-                    idToken = null, // GitLive Firebase handles tokens internally
-                    refreshToken = null,
-                    isSuccess = true,
-                    errorMessage = null
-                )
+                if (completeUser != null) {
+                    println("🔥 [REAL] Signed in user ${completeUser.uid} for email: $email")
+                    println("🔥 [REAL] User authenticated successfully")
+                    println("🔥 [REAL] Questionnaire answers loaded: ${completeUser.questionnaireAnswers != null}")
+                    println("🔥 [REAL] Therapy type: ${completeUser.therapyType}")
+                    
+                    AuthResult(
+                        user = completeUser,
+                        idToken = null, // GitLive Firebase handles tokens internally
+                        refreshToken = null,
+                        isSuccess = true,
+                        errorMessage = null
+                    )
+                } else {
+                    // Fallback: create basic user if Firestore data not found
+                    val basicUser = User(
+                        uid = firebaseUser.uid,
+                        email = firebaseUser.email ?: email,
+                        displayName = firebaseUser.displayName ?: email.substringBefore("@"),
+                        phoneNumber = firebaseUser.phoneNumber,
+                        isEmailVerified = firebaseUser.isEmailVerified,
+                        createdAt = TimeProvider.currentTimeMillis(),
+                        role = UserRole.PATIENT,
+                        questionnaireAnswers = null
+                    )
+                    
+                    println("🔥 [WARNING] User data not found in Firestore, using basic user data")
+                    println("🔥 [REAL] Signed in user ${basicUser.uid} for email: $email")
+                    
+                    AuthResult(
+                        user = basicUser,
+                        idToken = null,
+                        refreshToken = null,
+                        isSuccess = true,
+                        errorMessage = null
+                    )
+                }
             } else {
                 AuthResult(
                     user = null,
@@ -219,12 +238,26 @@ class FirebaseService {
                 "therapyType" to (user.therapyType ?: ""),
                 "isEmailVerified" to user.isEmailVerified,
                 "createdAt" to user.createdAt,
-                "role" to user.role.name
+                "role" to user.role.name,
+                "questionnaireAnswers" to (user.questionnaireAnswers?.let {
+                    mapOf(
+                        "answers" to it.answers.map { pair ->
+                            mapOf(
+                                "optionId" to pair.optionId,
+                                "customValue" to pair.customValue
+                            )
+                        }
+                    )
+                } ?: null)
             )
             
             firestore.collection("users").document(user.uid).set(userData)
             println("🔥 [REAL] Saved user to Firestore collection 'users'")
             println("🔥 [REAL] Document ID: ${user.uid}")
+            println("🔥 [REAL] Questionnaire answers included: ${user.questionnaireAnswers != null}")
+            if (user.questionnaireAnswers != null) {
+                println("🔥 [REAL] Number of questionnaire answers: ${user.questionnaireAnswers.answers.size}")
+            }
             true
         } catch (e: Exception) {
             println("🔥 [ERROR] Error saving user to Firestore: ${e.message}")
@@ -343,6 +376,8 @@ class FirebaseService {
             firestore.collection("users").document(userId).update(mapOf("questionnaireAnswers" to answersData))
             println("🔥 [REAL] Updated questionnaire answers in Firestore")
             println("🔥 [REAL] User ID: $userId")
+            println("🔥 [REAL] Number of answers saved: ${questionnaireAnswers.answers.size}")
+            println("🔥 [REAL] Answers data: $answersData")
             true
         } catch (e: Exception) {
             println("🔥 [ERROR] Error updating questionnaire answers: ${e.message}")

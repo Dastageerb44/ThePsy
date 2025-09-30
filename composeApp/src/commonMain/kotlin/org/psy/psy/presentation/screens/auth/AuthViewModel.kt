@@ -20,6 +20,7 @@ import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
 import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
+import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.session.UserSession
 
 /**
@@ -31,7 +32,8 @@ class AuthViewModel(
     private val signInUseCase: SignInUseCase,
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
     private val logoutUseCase: LogoutUseCase,
-    private val updateUserQuestionnaireAnswersUseCase: UpdateUserQuestionnaireAnswersUseCase
+    private val updateUserQuestionnaireAnswersUseCase: UpdateUserQuestionnaireAnswersUseCase,
+    private val localStorageService: LocalStorageService
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AuthUiState())
@@ -73,6 +75,10 @@ class AuthViewModel(
 
                 if (result.isSuccess && result.user != null) {
                     _currentUser.value = result.user
+                    
+                    // Save user data to local storage
+                    localStorageService.saveUserData(result.user)
+                    
                     // Store user data in session
                     UserSession.setUserData(email, role)
                     _uiState.value = _uiState.value.copy(
@@ -104,6 +110,15 @@ class AuthViewModel(
 
                 if (result.isSuccess && result.user != null) {
                     _currentUser.value = result.user
+                    
+                    // Save user data to local storage
+                    localStorageService.saveUserData(result.user)
+                    
+                    // Log questionnaire and therapy type status
+                    println("✅ Sign-in successful - User data saved to local storage")
+                    println("✅ Questionnaire answers: ${result.user.questionnaireAnswers != null}")
+                    println("✅ Therapy type: ${result.user.therapyType}")
+                    
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isSignInSuccess = true
@@ -185,8 +200,14 @@ class AuthViewModel(
                     val success = updateUserQuestionnaireAnswersUseCase(currentUser.uid, arrayFormatAnswers)
                     if (success) {
                         // Update the current user with the new questionnaire answers
-                        _currentUser.value = currentUser.copy(questionnaireAnswers = arrayFormatAnswers)
+                        val updatedUser = currentUser.copy(questionnaireAnswers = arrayFormatAnswers)
+                        _currentUser.value = updatedUser
+                        
+                        // Save updated user data to local storage
+                        localStorageService.saveUserData(updatedUser)
+                        
                         println("Questionnaire completed and saved successfully!")
+                        println("User data saved to local storage with questionnaire answers")
                     } else {
                         println("Failed to save questionnaire answers")
                     }
@@ -203,9 +224,29 @@ class AuthViewModel(
         viewModelScope.launch {
             try {
                 val user = getCurrentUserUseCase()
-                _currentUser.value = user
+                if (user != null) {
+                    _currentUser.value = user
+                    // Save user data to local storage as backup
+                    localStorageService.saveUserData(user)
+                } else {
+                    // Try to load user from local storage as fallback
+                    val localUser = localStorageService.getUserData()
+                    if (localUser != null) {
+                        _currentUser.value = localUser
+                        println("Loaded user from local storage: ${localUser.email}")
+                    }
+                }
             } catch (e: Exception) {
-                // Handle error silently for now
+                // Try to load user from local storage as fallback
+                try {
+                    val localUser = localStorageService.getUserData()
+                    if (localUser != null) {
+                        _currentUser.value = localUser
+                        println("Loaded user from local storage after error: ${localUser.email}")
+                    }
+                } catch (localError: Exception) {
+                    println("Error loading user from local storage: ${localError.message}")
+                }
             } finally {
                 // Set initializing to false after checking for current user
                 _uiState.value = _uiState.value.copy(isInitializing = false)

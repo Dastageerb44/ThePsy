@@ -69,14 +69,17 @@ fun App() {
 
                         UserRole.PATIENT -> {
                             UserSession.userRole.value = UserRole.PATIENT
-                            // Check if user has completed questionnaire
-                            if (currentUser!!.questionnaireAnswers != null) {
-                                // User has completed questionnaire, go to dashboard
+                            // Check if user has completed questionnaire and has therapy type
+                            val hasCompletedQuestionnaire = currentUser!!.questionnaireAnswers != null
+                            val hasTherapyType = !currentUser!!.therapyType.isNullOrEmpty()
+                            
+                            if (hasCompletedQuestionnaire && hasTherapyType) {
+                                // User has completed questionnaire and has therapy type, go to dashboard
                                 navController.navigate(NavigationScreen.CLIENT_DASHBOARD.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
                             } else {
-                                // User hasn't completed questionnaire, start the flow
+                                // User hasn't completed questionnaire or missing therapy type, start the flow
                                 navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
@@ -106,14 +109,17 @@ fun App() {
 
                         UserRole.PATIENT -> {
                             UserSession.userRole.value = UserRole.PATIENT
-                            // Check if user has completed questionnaire
-                            if (currentUser!!.questionnaireAnswers != null) {
-                                // User has completed questionnaire, go to dashboard
+                            // Check if user has completed questionnaire and has therapy type
+                            val hasCompletedQuestionnaire = currentUser!!.questionnaireAnswers != null
+                            val hasTherapyType = !currentUser!!.therapyType.isNullOrEmpty()
+                            
+                            if (hasCompletedQuestionnaire && hasTherapyType) {
+                                // User has completed questionnaire and has therapy type, go to dashboard
                                 navController.navigate(NavigationScreen.CLIENT_DASHBOARD.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
                             } else {
-                                // User hasn't completed questionnaire, start the flow
+                                // User hasn't completed questionnaire or missing therapy type, start the flow
                                 navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
