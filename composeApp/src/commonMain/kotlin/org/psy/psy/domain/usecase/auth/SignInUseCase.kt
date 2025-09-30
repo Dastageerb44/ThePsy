@@ -32,7 +32,32 @@ class SignInUseCase(private val authRepository: AuthRepository) {
         
         // Perform sign-in
         return try {
-            authRepository.signIn(email, password)
+            val result = authRepository.signIn(email, password)
+            
+            // If sign-in successful, check email verification status
+            if (result.isSuccess && result.user != null) {
+                val isEmailVerified = authRepository.isEmailVerified()
+                if (!isEmailVerified) {
+                    println("⚠️ User ${result.user.email} is not email verified")
+                    // Update the user object with current verification status
+                    val updatedUser = result.user.copy(isEmailVerified = false)
+                    return result.copy(
+                        user = updatedUser,
+                        requiresEmailVerification = true,
+                        errorMessage = "Please verify your email address. Check your inbox for a verification email."
+                    )
+                } else {
+                    println("✅ User ${result.user.email} is email verified")
+                    // Update the user object with current verification status
+                    val updatedUser = result.user.copy(isEmailVerified = true)
+                    return result.copy(
+                        user = updatedUser,
+                        requiresEmailVerification = false
+                    )
+                }
+            }
+            
+            result
         } catch (e: Exception) {
             AuthResult(
                 user = null,

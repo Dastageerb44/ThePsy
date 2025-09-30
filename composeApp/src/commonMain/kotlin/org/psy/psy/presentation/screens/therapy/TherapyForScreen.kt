@@ -40,12 +40,13 @@ import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
-import org.psy.psy.utils.PlatformStringHelper
-import org.psy.psy.presentation.components.LanguageDropdown
+import org.jetbrains.compose.resources.stringResource
+// Removed duplicate Res import
+// Removed LanguageDropdown
 import org.psy.psy.data.models.TherapyFor
+import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
-import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.back_vect
 import psycmp.composeapp.generated.resources.logo
 import psycmp.composeapp.generated.resources.top_image
@@ -81,7 +82,7 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
         }
 
         Text(
-            text = PlatformStringHelper.getTherapyForTitle(),
+            text = "Who is the Therapy For?",
             fontSize = 24.sp,
             fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
             fontWeight = FontWeight.Normal,
@@ -95,17 +96,17 @@ fun TherapyForScreen(onSelectTherapyFor: (TherapyFor) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             TherapyForCard(
-                therapyText = PlatformStringHelper.getIndividualTherapyLabel(),
-                subHeading = PlatformStringHelper.getIndividualTherapySubheading(),
-                illustrationRes = PlatformStringHelper.getIndividualTherapyIllustration(),
+                therapyText = "Individual Therapy",
+                subHeading = "For myself & other",
+                illustrationRes = Res.drawable.top_image,
                 onClick = { onSelectTherapyFor(TherapyFor.INDIVIDUAL) },
             )
 
 
             TherapyForCard(
-                therapyText = PlatformStringHelper.getCoupleTherapyLabel(),
-                subHeading = PlatformStringHelper.getCoupleTherapySubheading(),
-                illustrationRes = PlatformStringHelper.getCoupleTherapyIllustration(),
+                therapyText = "Couple Therapy",
+                subHeading = "For couples",
+                illustrationRes = Res.drawable.top_image,
                 onClick = { onSelectTherapyFor(TherapyFor.COUPLE) },
             )
         }

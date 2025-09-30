@@ -44,25 +44,25 @@ import org.psy.psy.ui.theme.BackgroundColor
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
-import org.psy.psy.utils.PlatformStringHelper
+import org.jetbrains.compose.resources.stringResource
+import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Bold
 import psycmp.composeapp.generated.resources.Kalnia_Regular
-import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.back_button
 import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun getLocalizedQuestionText(question: Question): String {
     return when (question.textResourceKey) {
-        "question_gender" -> PlatformStringHelper.getQuestionGender()
-        "question_relationship" -> PlatformStringHelper.getQuestionRelationshipStatus()
-        "question_medications" -> PlatformStringHelper.getQuestionMedications()
-        "question_age" -> PlatformStringHelper.getQuestionAge()
-        "question_therapy_experience" -> PlatformStringHelper.getQuestionTherapyExperience()
-        "question_chronic_pain" -> PlatformStringHelper.getQuestionChronicPain()
-        "question_last_therapy_attempt" -> PlatformStringHelper.getQuestionLastTherapyAttempt()
-        "question_thinking_factors" -> PlatformStringHelper.getQuestionThinkingFactors()
+        "question_gender" -> "What is your gender?"
+        "question_relationship" -> "What is your relationship status?"
+        "question_medications" -> "Are you currently taking any medications?"
+        "question_age" -> "What is your age?"
+        "question_therapy_experience" -> "Have you had therapy before?"
+        "question_chronic_pain" -> "Do you experience chronic pain?"
+        "question_last_therapy_attempt" -> "When was your last therapy session?"
+        "question_thinking_factors" -> "What factors influence your thinking?"
         else -> question.text
     }
 }
@@ -217,7 +217,7 @@ private fun QuestionnaireHeader(
         }
 
         Text(
-            text = PlatformStringHelper.getQuestionnaireTitle(),
+            text = "Tell us about yourself",
             fontSize = 24.sp,
             fontWeight = FontWeight.Medium,
             color = SecondaryColor,
@@ -240,7 +240,7 @@ private fun QuestionnaireHeader(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = PlatformStringHelper.getQuestionCounter(currentStep, totalSteps),
+            text = "Question $currentStep of $totalSteps",
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xff999393),
@@ -387,7 +387,7 @@ private fun QuestionContent(
                     )
             ) {
                 Text(
-                    text = PlatformStringHelper.getSubmitButton(),
+                    text = "Submit",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     fontFamily = FontFamily(Font(Res.font.Inter))

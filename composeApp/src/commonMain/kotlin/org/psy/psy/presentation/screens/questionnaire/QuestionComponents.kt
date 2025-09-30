@@ -20,8 +20,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.stringResource
+import psycmp.composeapp.generated.resources.Res
+import org.jetbrains.compose.resources.Font
 import org.psy.psy.data.models.QuestionOption
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
@@ -30,29 +31,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.presentation.components.RoundCornerButton
-import org.psy.psy.utils.PlatformStringHelper
 import psycmp.composeapp.generated.resources.Inter
-import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.dropdown_content_description
 import psycmp.composeapp.generated.resources.logo
 
 @Composable
 fun getLocalizedOptionText(option: QuestionOption): String {
     return when (option.textResourceKey) {
-        "option_female" -> PlatformStringHelper.getOptionFemale()
-        "option_male" -> PlatformStringHelper.getOptionMale()
-        "option_diverse" -> PlatformStringHelper.getOptionDiverse()
-        "option_specify" -> PlatformStringHelper.getOptionPleaseSpecify()
-        "option_single" -> PlatformStringHelper.getOptionSingle()
-        "option_relationship" -> PlatformStringHelper.getOptionInRelationship()
-        "option_married" -> PlatformStringHelper.getOptionMarried()
-        "option_divorced" -> PlatformStringHelper.getOptionDivorced()
-        "option_widowed" -> PlatformStringHelper.getOptionWidowed()
-        "option_complicated" -> PlatformStringHelper.getOptionComplicated()
-        "option_yes" -> PlatformStringHelper.getOptionYes()
-        "option_no" -> PlatformStringHelper.getOptionNo()
-        "option_never" -> PlatformStringHelper.getOptionNever()
-        "option_other" -> PlatformStringHelper.getOptionOther()
+        "option_female" -> "Female"
+        "option_male" -> "Male"
+        "option_diverse" -> "Diverse"
+        "option_specify" -> "Please specify"
+        "option_single" -> "Single"
+        "option_relationship" -> "In relationship"
+        "option_married" -> "Married"
+        "option_divorced" -> "Divorced"
+        "option_widowed" -> "Widowed"
+        "option_complicated" -> "It's complicated"
+        "option_yes" -> "Yes"
+        "option_no" -> "No"
+        "option_never" -> "Never"
+        "option_other" -> "Other"
         else -> option.text
     }
 }
@@ -129,7 +128,7 @@ fun SingleChoiceQuestion(
                         },
                         placeholder = {
                             Text(
-                                text = PlatformStringHelper.getPlaceholderSpecify(),
+                                text = "Please specify...",
                                 color = Color(0xFF9CA3AF),
                                 fontFamily = FontFamily(Font(Res.font.Inter))
                             )
@@ -226,7 +225,7 @@ fun MultiChoiceQuestion(
                         },
                         placeholder = {
                             Text(
-                                text = PlatformStringHelper.getPlaceholderSpecify(),
+                                text = "Please specify...",
                                 color = Color(0xFF9CA3AF),
                                 fontFamily = FontFamily(Font(Res.font.Inter))
                             )
@@ -369,7 +368,7 @@ fun YesNoSpecifyQuestion(
                 },
                 placeholder = {
                     Text(
-                        text = PlatformStringHelper.getPlaceholderSpecify(),
+                        text = "Please specify...",
                         color = Color(0xFF9CA3AF),
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
@@ -413,7 +412,7 @@ fun DropdownQuestion(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = selectedValue ?: PlatformStringHelper.getPlaceholderSelectAge(),
+                    text = selectedValue ?: "Select your age",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     color = if (selectedValue != null) SecondaryColor else Color(0xFF9CA3AF),

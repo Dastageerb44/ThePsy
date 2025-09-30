@@ -45,14 +45,11 @@ import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
 import org.psy.psy.session.UserSession
-import org.psy.psy.utils.AppEnvironment
-import org.psy.psy.utils.Platform
-import org.psy.psy.utils.getPlatform
+// Removed platform-specific imports - using mobile-only navigation
 
 @Composable
 fun App() {
-    AppEnvironment {
-        PsyCMpTheme {
+    PsyCMpTheme {
             val navController = rememberNavController()
             val authViewModel: AuthViewModel = koinInject()
             val uiState by authViewModel.uiState.collectAsState()
@@ -184,11 +181,7 @@ fun App() {
                     RoleSelectionScreen(
                         onSelectRole = { role ->
                             UserSession.userRole.value = role
-                            val route = if (getPlatform() != Platform.WEB) {
-                                NavigationScreen.ONBOARDING.route
-                            } else {
-                                NavigationScreen.LOGIN.route
-                            }
+                            val route = NavigationScreen.ONBOARDING.route
                             navController.navigate(route) {
                                 launchSingleTop = true
                             }
@@ -352,5 +345,4 @@ fun App() {
                 }
             }
         }
-    }
 }}

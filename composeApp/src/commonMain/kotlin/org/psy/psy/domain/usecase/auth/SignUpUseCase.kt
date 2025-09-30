@@ -4,13 +4,9 @@ import org.psy.psy.domain.model.AuthResult
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.domain.repository.AuthRepository
 
-/**
- * Use case for user registration following Clean Architecture principles
- */
 class SignUpUseCase(private val authRepository: AuthRepository) {
     
     suspend operator fun invoke(userData: RegisterUserData): AuthResult {
-        // Validate input data
         if (!isValidEmail(userData.email)) {
             return AuthResult(
                 user = null,
@@ -44,10 +40,20 @@ class SignUpUseCase(private val authRepository: AuthRepository) {
         // Perform registration
         return try {
             val result = authRepository.signUp(userData)
-            
-            // If registration successful, send email verification
-            if (result.isSuccess && result.idToken != null) {
-                authRepository.sendEmailVerification(result.idToken)
+
+            if (result.isSuccess && result.user != null) {
+                val emailSent = authRepository.sendEmailVerification()
+                if (emailSent) {
+                    println("✅ Email verification sent successfully to ${result.user.email}")
+                } else {
+                    println("⚠️ Failed to send email verification to ${result.user.email}")
+                }
+                
+                // Mark that email verification is required
+                return result.copy(
+                    requiresEmailVerification = true,
+                    errorMessage = "Registration successful! Please check your email to verify your account."
+                )
             }
             
             result

@@ -60,9 +60,8 @@ import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.data.models.UserRole
-import org.psy.psy.utils.PlatformStringHelper
-import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
+import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.logo
 import psycmp.composeapp.generated.resources.name_content_description
 import psycmp.composeapp.generated.resources.email_content_description
@@ -104,7 +103,7 @@ fun SignUpScreen(
 
         // Title
         Text(
-            text = PlatformStringHelper.getSignupTitle(),
+            text = "Create Account",
             fontSize = 24.sp,
             fontWeight = FontWeight.SemiBold,
             color = SecondaryColor,
@@ -116,7 +115,7 @@ fun SignUpScreen(
 
         // Name Field
         Text(
-            text = PlatformStringHelper.getNameLabel(),
+            text = "Name",
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF374151),
@@ -130,7 +129,7 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
                 Text(
-                    text = PlatformStringHelper.getNamePlaceholder(),
+                    text = "Enter your full name",
                     color = Color(0xFF9CA3AF),
                     fontSize = 14.sp,
                     fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -213,7 +212,7 @@ fun SignUpScreen(
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
                 Text(
-                    text = PlatformStringHelper.getPhonePlaceholder(),
+                    text = "Enter your phone number",
                     color = Color(0xFF9CA3AF),
                     fontSize = 14.sp,
                     fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -241,7 +240,7 @@ fun SignUpScreen(
 
         // Gender Selection
         Text(
-            text = PlatformStringHelper.getGenderLabel(),
+            text = "Gender",
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF374151),
@@ -267,7 +266,7 @@ fun SignUpScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = PlatformStringHelper.getGenderMale(),
+                    text = "Male",
                     fontSize = 14.sp,
                     color = Color(0xFF374151),
                     fontFamily = FontFamily(Font(Res.font.Inter))
@@ -289,7 +288,7 @@ fun SignUpScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = PlatformStringHelper.getGenderFemale(),
+                    text = "Female",
                     fontSize = 14.sp,
                     color = Color(0xFF374151),
                     fontFamily = FontFamily(Font(Res.font.Inter))
@@ -311,7 +310,7 @@ fun SignUpScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = PlatformStringHelper.getGenderOther(),
+                    text = "Other",
                     fontSize = 14.sp,
                     color = Color(0xFF374151),
                     fontFamily = FontFamily(Font(Res.font.Inter))
@@ -328,7 +327,7 @@ fun SignUpScreen(
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = {
                     Text(
-                        text = PlatformStringHelper.getGenderOtherPlaceholder(),
+                        text = "Please specify your gender",
                         color = Color(0xFF9CA3AF),
                         fontSize = 14.sp,
                         fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -393,7 +392,7 @@ fun SignUpScreen(
 
         // Confirm Password Field
         Text(
-            text = PlatformStringHelper.getConfirmPasswordLabel(),
+            text = "Confirm Password",
             fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF374151),
@@ -451,7 +450,7 @@ fun SignUpScreen(
                     ),
             )
             Text(
-                text = PlatformStringHelper.getTermsConditionsText(),
+                text = "By signing up, you agree to our Terms and Conditions",
                 fontSize = 14.sp,
                 color = SecondaryColor,
                 fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -474,7 +473,7 @@ fun SignUpScreen(
             }
         } else {
             RoundCornerButton(
-                text = PlatformStringHelper.getSignupTitle(),
+                text = "Create Account",
                 onClick = { 
                     onSignUpClick(
                         name,
@@ -510,7 +509,7 @@ fun SignUpScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = PlatformStringHelper.getAlreadyHaveAccountText(),
+                text = "Already have an account? Sign in",
                 fontSize = 14.sp,
                 color = Color(0xFF6B7280),
                 fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -535,7 +534,7 @@ fun SignUpScreen(
             onDismissRequest = { clearError() },
             title = {
                 Text(
-                    text = PlatformStringHelper.getSignupErrorTitle(),
+                    text = "Signup Error",
                     fontWeight = FontWeight.Bold,
                     color = SecondaryColor
                 )

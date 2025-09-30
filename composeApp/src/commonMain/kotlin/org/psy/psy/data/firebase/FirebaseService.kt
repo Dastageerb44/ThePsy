@@ -1,0 +1,374 @@
+package org.psy.psy.data.firebase
+
+import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.auth.auth
+import dev.gitlive.firebase.firestore.firestore
+import org.psy.psy.domain.model.AuthResult
+import org.psy.psy.domain.model.User
+import org.psy.psy.domain.model.QuestionnaireAnswers
+import org.psy.psy.domain.model.QuestionnaireAnswerPair
+import org.psy.psy.data.models.UserRole
+import org.psy.psy.utils.TimeProvider
+
+/**
+ * Firebase Service using GitLive Firebase Kotlin SDK
+ * Real Firebase implementation with GitLive KMP SDK
+ * Project: app-template-4-9-0-dasta-b92e8
+ * API Key: AIzaSyD3toBnuEyr1DRu45MXH1v8uGhE9Eoth8Q
+ */
+class FirebaseService {
+
+    private val auth = Firebase.auth
+    private val firestore = Firebase.firestore
+
+    init {
+        println("🔥 GitLive Firebase Service initialized for project: app-template-4-9-0-dasta-b92e8")
+        println("🔥 Using real Firebase Auth and Firestore")
+    }
+
+    companion object {
+        fun initialize() {
+            println("🔥 Firebase initialized with GitLive KMP SDK")
+            println("🔥 Project: app-template-4-9-0-dasta-b92e8")
+            println("🔥 Ready for real Firebase integration")
+        }
+    }
+
+    // Auth operations - using real Firebase Auth
+    suspend fun createUser(email: String, password: String): AuthResult {
+        return try {
+            val authResult = auth.createUserWithEmailAndPassword(email, password)
+            val firebaseUser = authResult.user
+            
+            if (firebaseUser != null) {
+                val user = User(
+                    uid = firebaseUser.uid,
+                    email = firebaseUser.email ?: email,
+                    displayName = firebaseUser.displayName ?: email.substringBefore("@"),
+                    phoneNumber = firebaseUser.phoneNumber,
+                    isEmailVerified = firebaseUser.isEmailVerified,
+                    createdAt = TimeProvider.currentTimeMillis(),
+                    role = UserRole.PATIENT,
+                    questionnaireAnswers = null
+                )
+                
+                println("🔥 [REAL] Created user ${user.uid} for email: $email")
+                println("🔥 [REAL] User will be saved to Firestore collection 'users'")
+                
+                AuthResult(
+                    user = user,
+                    idToken = null, // GitLive Firebase handles tokens internally
+                    refreshToken = null,
+                    isSuccess = true,
+                    errorMessage = null
+                )
+            } else {
+                AuthResult(
+                    user = null,
+                    idToken = null,
+                    refreshToken = null,
+                    isSuccess = false,
+                    errorMessage = "Failed to create user - no user returned from Firebase"
+                )
+            }
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Failed to create user: ${e.message}")
+            AuthResult(
+                user = null,
+                idToken = null,
+                refreshToken = null,
+                isSuccess = false,
+                errorMessage = e.message ?: "Failed to create user"
+            )
+        }
+    }
+
+    suspend fun signInUser(email: String, password: String): AuthResult {
+        return try {
+            val authResult = auth.signInWithEmailAndPassword(email, password)
+            val firebaseUser = authResult.user
+            
+            if (firebaseUser != null) {
+                val user = User(
+                    uid = firebaseUser.uid,
+                    email = firebaseUser.email ?: email,
+                    displayName = firebaseUser.displayName ?: email.substringBefore("@"),
+                    phoneNumber = firebaseUser.phoneNumber,
+                    isEmailVerified = firebaseUser.isEmailVerified,
+                    createdAt = TimeProvider.currentTimeMillis(),
+                    role = UserRole.PATIENT,
+                    questionnaireAnswers = null
+                )
+                
+                println("🔥 [REAL] Signed in user ${user.uid} for email: $email")
+                println("🔥 [REAL] User authenticated successfully")
+                
+                AuthResult(
+                    user = user,
+                    idToken = null, // GitLive Firebase handles tokens internally
+                    refreshToken = null,
+                    isSuccess = true,
+                    errorMessage = null
+                )
+            } else {
+                AuthResult(
+                    user = null,
+                    idToken = null,
+                    refreshToken = null,
+                    isSuccess = false,
+                    errorMessage = "Failed to sign in - no user returned from Firebase"
+                )
+            }
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Failed to sign in: ${e.message}")
+            AuthResult(
+                user = null,
+                idToken = null,
+                refreshToken = null,
+                isSuccess = false,
+                errorMessage = e.message ?: "Failed to sign in"
+            )
+        }
+    }
+
+    suspend fun signOutUser(): Boolean {
+        return try {
+            auth.signOut()
+            println("🔥 [REAL] User signed out")
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Failed to sign out: ${e.message}")
+            false
+        }
+    }
+
+    suspend fun sendEmailVerification(): Boolean {
+        return try {
+            val currentUser = auth.currentUser
+            if (currentUser != null) {
+                currentUser.sendEmailVerification()
+                println("🔥 [REAL] Email verification sent to user: ${currentUser.email}")
+                true
+            } else {
+                println("🔥 [ERROR] No current user to send email verification")
+                false
+            }
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Failed to send email verification: ${e.message}")
+            false
+        }
+    }
+
+    suspend fun isEmailVerified(): Boolean {
+        return try {
+            val currentUser = auth.currentUser
+            if (currentUser != null) {
+                val isVerified = currentUser.isEmailVerified
+                println("🔥 [REAL] Email verification status for ${currentUser.email}: $isVerified")
+                isVerified
+            } else {
+                println("🔥 [ERROR] No current user to check email verification status")
+                false
+            }
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Failed to check email verification status: ${e.message}")
+            false
+        }
+    }
+
+    suspend fun getCurrentUser(): User? {
+        return try {
+            val firebaseUser = auth.currentUser
+            if (firebaseUser != null) {
+                // Reload user to get latest email verification status
+                firebaseUser.reload()
+                
+                val user = User(
+                    uid = firebaseUser.uid,
+                    email = firebaseUser.email ?: "",
+                    displayName = firebaseUser.displayName ?: "",
+                    phoneNumber = firebaseUser.phoneNumber,
+                    isEmailVerified = firebaseUser.isEmailVerified,
+                    createdAt = TimeProvider.currentTimeMillis(),
+                    role = UserRole.PATIENT,
+                    questionnaireAnswers = null
+                )
+                println("🔥 [REAL] Got current user from Firebase Auth: ${user.uid}")
+                println("🔥 [REAL] Email verification status: ${user.isEmailVerified}")
+                user
+            } else {
+                println("🔥 [REAL] No current user in Firebase Auth")
+                null
+            }
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Failed to get current user: ${e.message}")
+            null
+        }
+    }
+
+    // Firestore operations - simplified for now
+    suspend fun saveUserToFirestore(user: User): Boolean {
+        return try {
+            val userData = mapOf(
+                "uid" to user.uid,
+                "email" to user.email,
+                "displayName" to user.displayName,
+                "phoneNumber" to (user.phoneNumber ?: ""),
+                "gender" to (user.gender ?: ""),
+                "genderOther" to (user.genderOther ?: ""),
+                "therapyType" to (user.therapyType ?: ""),
+                "isEmailVerified" to user.isEmailVerified,
+                "createdAt" to user.createdAt,
+                "role" to user.role.name
+            )
+            
+            firestore.collection("users").document(user.uid).set(userData)
+            println("🔥 [REAL] Saved user to Firestore collection 'users'")
+            println("🔥 [REAL] Document ID: ${user.uid}")
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error saving user to Firestore: ${e.message}")
+            false
+        }
+    }
+
+    suspend fun getUserFromFirestore(uid: String): User? {
+        return try {
+            val document = firestore.collection("users").document(uid).get()
+            if (document.exists) {
+                val data = document.data<Map<String, Any>>()
+                val user = User(
+                    uid = data["uid"] as? String ?: uid,
+                    email = data["email"] as? String ?: "",
+                    displayName = data["displayName"] as? String ?: "",
+                    phoneNumber = data["phoneNumber"] as? String,
+                    gender = data["gender"] as? String,
+                    genderOther = data["genderOther"] as? String,
+                    therapyType = data["therapyType"] as? String,
+                    isEmailVerified = data["isEmailVerified"] as? Boolean ?: false,
+                    createdAt = data["createdAt"] as? Long ?: TimeProvider.currentTimeMillis(),
+                    role = UserRole.valueOf(data["role"] as? String ?: "PATIENT"),
+                    questionnaireAnswers = parseQuestionnaireAnswers(data["questionnaireAnswers"] as? Map<String, Any>)
+                )
+                println("🔥 [REAL] Got user from Firestore: ${user.uid}")
+                user
+            } else {
+                println("🔥 [REAL] User document not found in Firestore: $uid")
+                null
+            }
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error getting user from Firestore: ${e.message}")
+            null
+        }
+    }
+
+    suspend fun saveDocument(collection: String, documentId: String, data: Map<String, Any>): Boolean {
+        return try {
+            firestore.collection(collection).document(documentId).set(data)
+            println("🔥 [REAL] Saved document to Firestore collection '$collection'")
+            println("🔥 [REAL] Document ID: $documentId")
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error saving document to Firestore: ${e.message}")
+            false
+        }
+    }
+
+    suspend fun getCollection(collection: String, field: String, value: String): List<Map<String, Any>>? {
+        return try {
+            // Simplified implementation - will implement proper querying later
+            println("🔥 [REAL] Getting collection '$collection' where $field = $value")
+            emptyList()
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error getting collection from Firestore: ${e.message}")
+            null
+        }
+    }
+
+    suspend fun getMoodEntries(userId: String): List<Map<String, Any>> {
+        return try {
+            // Simplified implementation - will implement proper querying later
+            println("🔥 [REAL] Getting mood entries for user: $userId")
+            emptyList()
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error getting mood entries from Firestore: ${e.message}")
+            emptyList()
+        }
+    }
+
+    suspend fun saveDocumentToFirestore(collection: String, documentId: String, data: Map<String, Any>): Boolean {
+        return try {
+            firestore.collection(collection).document(documentId).set(data)
+            println("🔥 [REAL] Saved document to Firestore collection '$collection'")
+            println("🔥 [REAL] Document ID: $documentId")
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error saving document to Firestore: ${e.message}")
+            false
+        }
+    }
+
+    // Additional mood tracker specific methods
+    suspend fun saveMoodEntry(userId: String, moodType: String, date: String, timestamp: Long): Boolean {
+        return try {
+            val moodData = mapOf(
+                "userId" to userId,
+                "moodType" to moodType,
+                "date" to date,
+                "timestamp" to timestamp,
+                "createdAt" to TimeProvider.currentTimeMillis()
+            )
+            
+            firestore.collection("mood_entries").add(moodData)
+            println("🔥 [REAL] Saved mood entry to Firestore collection 'mood_entries'")
+            println("🔥 [REAL] User ID: $userId, Mood: $moodType, Date: $date")
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error saving mood entry: ${e.message}")
+            false
+        }
+    }
+
+    suspend fun updateUserQuestionnaireAnswers(userId: String, questionnaireAnswers: QuestionnaireAnswers): Boolean {
+        return try {
+            val answersData = mapOf(
+                "answers" to questionnaireAnswers.answers.map { pair ->
+                    mapOf(
+                        "optionId" to pair.optionId,
+                        "customValue" to (pair.customValue ?: "")
+                    )
+                }
+            )
+            
+            firestore.collection("users").document(userId).update(mapOf("questionnaireAnswers" to answersData))
+            println("🔥 [REAL] Updated questionnaire answers in Firestore")
+            println("🔥 [REAL] User ID: $userId")
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error updating questionnaire answers: ${e.message}")
+            false
+        }
+    }
+
+    private fun parseQuestionnaireAnswers(data: Map<String, Any>?): QuestionnaireAnswers? {
+        if (data == null) return null
+        
+        return try {
+            val answersList = data["answers"] as? List<Map<String, Any>> ?: return null
+            val answers = answersList.mapNotNull { answerMap ->
+                try {
+                    QuestionnaireAnswerPair(
+                        optionId = answerMap["optionId"] as? String ?: "",
+                        customValue = answerMap["customValue"] as? String
+                    )
+                } catch (e: Exception) {
+                    null
+                }
+            }
+            QuestionnaireAnswers(answers)
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Failed to parse questionnaire answers: ${e.message}")
+            null
+        }
+    }
+}

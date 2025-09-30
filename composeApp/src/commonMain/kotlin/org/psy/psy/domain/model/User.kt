@@ -32,7 +32,8 @@ data class AuthResult(
     val idToken: String?,
     val refreshToken: String?,
     val isSuccess: Boolean,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val requiresEmailVerification: Boolean = false
 )
 
 /**

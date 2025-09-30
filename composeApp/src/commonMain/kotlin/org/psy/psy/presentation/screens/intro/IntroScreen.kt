@@ -29,12 +29,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
-import org.psy.psy.presentation.components.LanguageDropdown
+// Removed LanguageDropdown - using simplified localization
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
-import org.psy.psy.utils.PlatformStringHelper
-import psycmp.composeapp.generated.resources.Kalnia_Regular
+import org.jetbrains.compose.resources.stringResource
 import psycmp.composeapp.generated.resources.Res
+import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.ShipporiMincho_Regular
 import psycmp.composeapp.generated.resources.intro_illustration
 import psycmp.composeapp.generated.resources.logo
@@ -58,7 +58,7 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End
         ) {
-            LanguageDropdown()
+            // Language selection removed
         }
         // Oval Container
         Box(
@@ -119,7 +119,7 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
                                         .padding(bottom = 25.dp),
                             )
                             Text(
-                                text = PlatformStringHelper.getIntroTitle(),
+                                text = stringResource(Res.string.intro_title),
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = Color(0xFF374151),
@@ -128,7 +128,7 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
                                 modifier = Modifier.padding(bottom = 8.dp),
                             )
                             Text(
-                                text = PlatformStringHelper.getIntroSubtitle(),
+                                text = stringResource(Res.string.intro_subtitle),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Normal,
                                 color = Color(0xFF6B7280),
@@ -144,7 +144,7 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
 
         // Get Started Button
         RoundCornerButton(
-            text = PlatformStringHelper.getGetStartedButton(),
+            text = stringResource(Res.string.get_started_button),
             onClick = onGetStartedClick,
             width = 145,
             backgroundColor = PrimaryColor,

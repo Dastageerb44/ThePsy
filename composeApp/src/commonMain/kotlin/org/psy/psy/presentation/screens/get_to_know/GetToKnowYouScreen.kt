@@ -28,10 +28,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
-import org.psy.psy.utils.PlatformStringHelper
+import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
-import psycmp.composeapp.generated.resources.Res
+// Removed duplicate Res import
 import psycmp.composeapp.generated.resources.ShipporiMincho_Regular
 import psycmp.composeapp.generated.resources.intro_illustration
 import psycmp.composeapp.generated.resources.let_get_to_know
@@ -76,7 +76,7 @@ fun GetToKnowScreen(onGetStartedClick: () -> Unit) {
                         .padding(bottom = 242.dp),
             )
             Text(
-                text = PlatformStringHelper.getGetToKnowTitle(),
+                text = "Let's Get to Know You",
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Normal,
                 color = SecondaryColor,
@@ -85,7 +85,7 @@ fun GetToKnowScreen(onGetStartedClick: () -> Unit) {
                 modifier = Modifier.padding(bottom = 8.dp),
             )
             Text(
-                text = PlatformStringHelper.getGetToKnowDescription(),
+                text = "Tell us about yourself so we can provide the best care for you",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Normal,
                 color = Color(0xff827D7D),
@@ -95,7 +95,7 @@ fun GetToKnowScreen(onGetStartedClick: () -> Unit) {
             )
             // Get Started Button
             RoundCornerButton(
-                text = PlatformStringHelper.getLetsBeginButton(),
+                text = "Let's Begin",
                 onClick = onGetStartedClick,
                 width = 145,
                 backgroundColor = PrimaryColor,

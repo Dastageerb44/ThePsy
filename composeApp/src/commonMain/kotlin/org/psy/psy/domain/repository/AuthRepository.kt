@@ -13,7 +13,8 @@ interface AuthRepository {
     suspend fun signUp(userData: RegisterUserData): AuthResult
     suspend fun signIn(email: String, password: String): AuthResult
     suspend fun signOut(): Boolean
-    suspend fun sendEmailVerification(idToken: String): Boolean
+    suspend fun sendEmailVerification(): Boolean
+    suspend fun isEmailVerified(): Boolean
     suspend fun getCurrentUser(): User?
     suspend fun refreshToken(refreshToken: String): AuthResult
     suspend fun saveUserToFirestore(user: User): Boolean

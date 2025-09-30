@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.gradle.api.artifacts.dsl.DependencyHandler
 
@@ -29,11 +28,6 @@ kotlin {
         }
     }
 
-    @OptIn(ExperimentalWasmDsl::class)
-    wasmJs {
-        browser()
-        binaries.executable()
-    }
 
     sourceSets {
         androidMain.dependencies {
@@ -46,10 +40,6 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.ktor.client.okhttp)
             implementation(libs.koin.android)
-            
-            // Firebase Android SDK
-            implementation("com.google.firebase:firebase-auth-ktx:23.0.0")
-            implementation("com.google.firebase:firebase-firestore-ktx:25.0.0")
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -74,7 +64,9 @@ kotlin {
             implementation(libs.multiplatform.settings.no.arg)
             implementation(libs.constraintlayout.compose.multiplatform)
             
-            // Firebase will be implemented with expect/actual for each platform
+            // GitLive Firebase KMP SDK
+            implementation(libs.firebase.auth)
+            implementation(libs.firebase.firestore)
         }
 
         iosMain.dependencies {
@@ -84,15 +76,9 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.ktor.client.darwin)
             
-            // Firebase iOS SDK will be added through Swift Package Manager in Xcode
-            // No Gradle dependencies needed for iOS Firebase SDK
+
         }
 
-        wasmJsMain.dependencies {
-            implementation(libs.ktor.client.js)
-            // Firebase Web SDK dependencies
-            implementation(npm("firebase", "10.7.1"))
-        }
     }
 }
 

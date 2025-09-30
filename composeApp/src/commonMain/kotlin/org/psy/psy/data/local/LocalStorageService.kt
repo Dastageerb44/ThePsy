@@ -14,8 +14,6 @@ import org.psy.psy.domain.model.User
 class LocalStorageService(private val settings: Settings) {
     
     companion object {
-        private const val KEY_USER_TOKEN = "user_token"
-        private const val KEY_REFRESH_TOKEN = "refresh_token"
         private const val KEY_USER_DATA = "user_data"
         private const val KEY_IS_LOGGED_IN = "is_logged_in"
         private const val KEY_USER_EMAIL = "user_email"
@@ -29,22 +27,6 @@ class LocalStorageService(private val settings: Settings) {
         encodeDefaults = false
     }
     
-    // Token management
-    fun saveUserToken(token: String) {
-        settings.putString(KEY_USER_TOKEN, token)
-    }
-    
-    fun getUserToken(): String? {
-        return settings.getStringOrNull(KEY_USER_TOKEN)
-    }
-    
-    fun saveRefreshToken(refreshToken: String) {
-        settings.putString(KEY_REFRESH_TOKEN, refreshToken)
-    }
-    
-    fun getRefreshToken(): String? {
-        return settings.getStringOrNull(KEY_REFRESH_TOKEN)
-    }
     
     // User data management
     fun saveUserData(user: User) {
@@ -101,8 +83,6 @@ class LocalStorageService(private val settings: Settings) {
     
     // Clear all data (logout)
     fun clearAllData() {
-        settings.remove(KEY_USER_TOKEN)
-        settings.remove(KEY_REFRESH_TOKEN)
         settings.remove(KEY_USER_DATA)
         settings.remove(KEY_IS_LOGGED_IN)
         settings.remove(KEY_USER_EMAIL)
@@ -113,7 +93,7 @@ class LocalStorageService(private val settings: Settings) {
     
     // Check if user session is valid
     fun hasValidSession(): Boolean {
-        return isLoggedIn() && getUserToken() != null && getUserData() != null
+        return isLoggedIn() && getUserData() != null
     }
     
     // Get all stored keys for debugging (not available on all platforms)

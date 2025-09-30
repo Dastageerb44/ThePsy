@@ -9,4 +9,6 @@ val platformModule = module {
     single<Settings> { 
         NSUserDefaultsSettings(NSUserDefaults.standardUserDefaults)
     }
+    
+    // AuthRepository is provided by common AppModule using GitLive Firebase KMP SDK
 }

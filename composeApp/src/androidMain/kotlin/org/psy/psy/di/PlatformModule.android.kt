@@ -12,4 +12,6 @@ val platformModule = module {
             androidContext().getSharedPreferences("app_settings", Context.MODE_PRIVATE)
         )
     }
+    
+    // AuthRepository is provided by common AppModule using GitLive Firebase KMP SDK
 }

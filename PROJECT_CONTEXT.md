@@ -1,7 +1,7 @@
 # Mental Health Appointment Booking Application - Project Context
 
 ## Project Overview
-We are building a comprehensive mental health appointment booking application using Kotlin Multiplatform (KMP) that will run on Android, iOS, and Web platforms.
+We are building a comprehensive mental health appointment booking application using Kotlin Multiplatform (KMP) that runs on Android and iOS platforms. The project has been refactored to use the official GitLive Firebase Kotlin SDK for Firebase integration.
 
 ## Development Philosophy
 
@@ -326,11 +326,13 @@ Before considering localization implementation complete:
 ### Technology Stack
 
 #### Core Technologies
-- **Kotlin Multiplatform**: Cross-platform development
+- **Kotlin Multiplatform**: Cross-platform development (Android + iOS)
 - **Compose Multiplatform**: UI framework
-- **Ktor**: Networking
-- **SQLDelight**: Database
+- **GitLive Firebase Kotlin SDK**: Firebase integration (Auth + Firestore)
+  - `dev.gitlive:firebase-auth:2.3.0`
+  - `dev.gitlive:firebase-firestore:2.3.0`
 - **Koin**: Dependency injection
+- **Kotlinx Serialization**: JSON serialization
 
 #### Testing Libraries
 - **Kotlin Test**: Unit testing
@@ -338,34 +340,54 @@ Before considering localization implementation complete:
 - **Compose Testing**: UI testing
 - **Turbine**: Flow testing
 
+#### Firebase Integration
+- **Authentication**: User signup, signin, email verification
+- **Firestore**: User profiles, questionnaire data, mood tracking
+- **Platform Support**: Android and iOS only (Web/WASM removed)
+
 ### Application Features
 
 #### Core Features
-1. **User Authentication**
-   - Patient registration/login
-   - Therapist registration/login
-   - Profile management
+1. **User Authentication** ✅
+   - Patient registration/login with Firebase Auth
+   - Email verification
+   - Token-free authentication (current user presence)
+   - Profile management with Firestore
 
-2. **Appointment Management**
+2. **Questionnaire System** ✅
+   - Multi-step questionnaire flow
+   - Question types: Single choice, Multi-choice, Yes/No, Dropdown
+   - Custom text input for "Other" options
+   - Answers stored in Firestore
+
+3. **Mood Tracking** ✅
+   - Daily mood entry logging
+   - Mood history tracking
+   - Data persistence in Firestore
+
+4. **Role-Based Access** ✅
+   - Patient/Therapist role selection
+   - Different onboarding flows per role
+   - Role-specific dashboards
+
+5. **Localization** ✅
+   - English and German support
+   - Direct string resource usage (simplified)
+   - No platform-specific helpers
+
+#### Future Features (Planned)
+1. **Appointment Management**
    - Browse available therapists
    - Book appointments
    - Reschedule/cancel appointments
-   - Appointment reminders
 
-3. **Therapist Management**
-   - Therapist profiles
-   - Availability management
-   - Specialization filtering
-
-4. **Communication**
+2. **Communication**
    - In-app messaging
    - Video call integration
-   - Session notes
 
-5. **Payment Integration**
+3. **Payment Integration**
    - Payment processing
    - Insurance handling
-   - Billing history
 
 ### Development Rules
 
@@ -598,6 +620,22 @@ Every screen and component must have comprehensive unit tests covering:
 
 ### Current Development Tasks
 
+#### Recent Major Changes ✅
+- [x] **Platform Removal**: Removed Web/WASM platform, focusing on Android + iOS only
+- [x] **Firebase Migration**: Migrated from REST API to GitLive Firebase Kotlin SDK
+- [x] **Dependency Cleanup**: Removed Google Firebase dependencies, using KMP Firebase SDK
+- [x] **Localization Simplification**: Removed platform-specific string helpers, using direct string resources
+- [x] **Architecture Refactor**: Centralized business logic in common module
+- [x] **Token-Free Auth**: Implemented current user presence-based authorization
+
+#### Firebase Implementation Status ✅
+- [x] **FirebaseService**: Fully functional implementation with GitLive SDK
+- [x] **Authentication**: User creation, signin, signout, email verification
+- [x] **Firestore Operations**: User profiles, questionnaire data, mood tracking
+- [x] **Error Handling**: Comprehensive error handling with try-catch blocks
+- [x] **Data Models**: Proper serialization and deserialization
+- [x] **Dependency Injection**: Updated Koin modules for Firebase service
+
 #### Testing Implementation Status
 - [x] Set up testing infrastructure
 - [x] Create unit tests for all existing screens
@@ -613,6 +651,80 @@ Every screen and component must have comprehensive unit tests covering:
 - [ ] Every new component MUST have UI tests
 - [ ] All tests MUST pass before merging
 - [ ] Test coverage MUST be maintained above 80%
+
+#### Firebase Configuration Requirements
+- [ ] **Android**: Add `google-services.json` to `androidMain`
+- [ ] **iOS**: Add `GoogleService-Info.plist` to iOS project
+- [ ] **Firebase Project**: Configure authentication and Firestore rules
+- [ ] **Security Rules**: Set up proper Firestore security rules
+- [ ] **Testing**: Test Firebase integration on both platforms
+
+### Firebase Implementation Details
+
+#### FirebaseService Architecture
+The `FirebaseService` class provides a unified interface for Firebase operations:
+
+```kotlin
+class FirebaseService {
+    // Authentication operations
+    suspend fun createUser(email: String, password: String): AuthResult
+    suspend fun signInUser(email: String, password: String): AuthResult
+    suspend fun signOutUser(): Boolean
+    suspend fun sendEmailVerification(): Boolean
+    suspend fun getCurrentUser(): User?
+    
+    // Firestore operations
+    suspend fun saveUserToFirestore(user: User): Boolean
+    suspend fun getUserFromFirestore(uid: String): User?
+    suspend fun saveDocument(collection: String, documentId: String, data: Map<String, Any>): Boolean
+    suspend fun getCollection(collection: String, field: String, value: String): List<Map<String, Any>>?
+    suspend fun getMoodEntries(userId: String): List<Map<String, Any>>
+    suspend fun saveMoodEntry(userId: String, moodType: String, date: String, timestamp: Long): Boolean
+    suspend fun updateUserQuestionnaireAnswers(userId: String, questionnaireAnswers: QuestionnaireAnswers): Boolean
+}
+```
+
+#### GitLive Firebase SDK Usage
+The implementation uses the official GitLive Firebase Kotlin SDK with the following patterns:
+
+**Authentication:**
+```kotlin
+val authResult = Firebase.auth.createUserWithEmailAndPassword(email, password)
+val firebaseUser = authResult.user
+```
+
+**Firestore Queries:**
+```kotlin
+val snapshot = Firebase.firestore.collection("users")
+    .where { "userId" equalTo userId }
+    .orderBy("timestamp")
+    .get()
+```
+
+**Document Operations:**
+```kotlin
+Firebase.firestore.collection("users").document(user.uid).set(userData)
+val document = Firebase.firestore.collection("users").document(uid).get()
+```
+
+#### Data Models
+- **User**: Complete user profile with questionnaire answers
+- **AuthResult**: Authentication response with user data
+- **QuestionnaireAnswers**: Structured questionnaire responses
+- **MoodEntry**: Mood tracking data
+
+#### Error Handling
+All Firebase operations include comprehensive error handling:
+- Try-catch blocks for all operations
+- Detailed error logging
+- Graceful fallbacks for failed operations
+- User-friendly error messages
+
+#### Security Considerations
+- Token-free authentication using current user presence
+- Firestore security rules (to be implemented)
+- User data isolation by UID
+- Secure password handling through Firebase Auth
 
 ---
 

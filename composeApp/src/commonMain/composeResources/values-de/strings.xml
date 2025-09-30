@@ -1,171 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Intro Screen -->
-    <string name="intro_title">Ihr Psyche-Begleiter</string>
-    <string name="intro_subtitle">Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen.</string>
-    <string name="get_started_button">Loslegen</string>
-    <string name="language_selection">Sprache</string>
-    <string name="english">English</string>
-    <string name="german">Deutsch</string>
+    <string name="app_name">PsyC</string>
     
-    <!-- Role Selection Screen -->
-    <string name="role_selection_title">Wählen Sie Ihre Rolle</string>
-    <string name="therapist_role_label">Therapeut</string>
-    <string name="client_role_label">Patient</string>
+    <!-- Auth -->
+    <string name="login">Anmelden</string>
+    <string name="signup">Registrieren</string>
+    <string name="email">E-Mail</string>
+    <string name="password">Passwort</string>
+    <string name="confirm_password">Passwort bestätigen</string>
+    <string name="forgot_password">Passwort vergessen?</string>
+    <string name="create_account">Konto erstellen</string>
+    <string name="already_have_account">Bereits ein Konto?</string>
+    <string name="dont_have_account">Noch kein Konto?</string>
     
-    <!-- Therapy For Screen -->
-    <string name="therapy_for_title">Therapie für</string>
-    <string name="individual_therapy_label">Einzeltherapie</string>
-    <string name="couple_therapy_label">Paartherapie</string>
-    <string name="individual_therapy_subheading">Für mich &amp; andere</string>
-    <string name="couple_therapy_subheading">Für mich und meinen Partner</string>
+    <!-- User Role -->
+    <string name="select_role">Rolle auswählen</string>
+    <string name="patient">Patient</string>
+    <string name="therapist">Therapeut</string>
+    <string name="continue">Weiter</string>
     
-    <!-- Get To Know Screen -->
-    <string name="get_to_know_title">Lernen wir uns kennen</string>
-    <string name="get_to_know_description">Wir stellen Ihnen ein paar schnelle Fragen, um Sie besser zu verstehen. Ihre Antworten helfen uns, den Therapeuten zu personalisieren.</string>
-    <string name="lets_begin_button">Los geht\'s</string>
+    <!-- Email Verification -->
+    <string name="verify_email">E-Mail verifizieren</string>
+    <string name="email_sent">E-Mail gesendet</string>
+    <string name="check_email">Bitte überprüfen Sie Ihre E-Mail und klicken Sie auf den Bestätigungslink</string>
+    <string name="resend_email">E-Mail erneut senden</string>
     
-    <!-- Content Descriptions -->
-    <string name="logo_description">Logo</string>
-    <string name="intro_illustration_description">Intro-Illustration</string>
-    <string name="choose_screen_top_illustration">Bildschirm-Auswahl obere Illustration</string>
-    <string name="app_logo_description">App-Logo</string>
-    <string name="therapist_illustration">Therapeuten-Illustration</string>
-    <string name="client_illustration">Patienten-Illustration</string>
+    <!-- Profile -->
+    <string name="profile">Profil</string>
+    <string name="name">Name</string>
+    <string name="phone_number">Telefonnummer</string>
+    <string name="gender">Geschlecht</string>
+    <string name="male">Männlich</string>
+    <string name="female">Weiblich</string>
+    <string name="other">Andere</string>
+    <string name="therapy_type">Art der Therapie</string>
+    <string name="individual_therapy">Einzeltherapie</string>
+    <string name="couple_therapy">Paartherapie</string>
     
-    <!-- Navigation and Actions -->
-    <string name="navigate_to_therapist_flow">Zum Therapeuten-Ablauf navigieren</string>
-    <string name="navigate_to_client_flow">Zum Patienten-Ablauf navigieren</string>
-    
-    <!-- App Information -->
-    <string name="app_name">PsyCMp</string>
-    <string name="app_description">Terminbuchung für psychische Gesundheit</string>
-    
-    <!-- Sign-in Screen -->
-    <string name="login_title">Anmelden</string>
-    <string name="email_label">E-Mail</string>
-    <string name="email_placeholder">beispiel@gmail.com</string>
-    <string name="password_label">Passwort</string>
-    <string name="password_placeholder">••••••••••</string>
-    <string name="login_button">Anmelden</string>
-    <string name="no_account_text">Noch kein Konto? </string>
-    <string name="signup_link">Registrieren</string>
-    <string name="login_error_title">Anmeldefehler</string>
-    <string name="ok_button">OK</string>
-    <string name="show_password">Passwort anzeigen</string>
-    <string name="hide_password">Passwort verbergen</string>
-    <string name="logo_content_description">ThePsy Logo</string>
-    
-    <!-- Onboarding Screen - Therapist -->
-    <string name="therapist_onboarding_1_title">Bleiben Sie auf Ihre Weise verbunden</string>
-    <string name="therapist_onboarding_1_description">Chat, Sprache oder Video — wählen Sie, wie Sie mit Klienten kommunizieren. Nahtlose, sichere und flexible Unterstützung zur Hand.</string>
-    <string name="therapist_onboarding_2_title">Ihre Bequemlichkeit ist wichtig</string>
-    <string name="therapist_onboarding_2_description">Aktualisieren Sie Ihre Verfügbarkeit mühelos mit unserem intelligenten Kalender. Verwalten Sie Ihre Zeit so, wie es für Sie am besten funktioniert.</string>
-    <string name="therapist_onboarding_3_title">Verpassen Sie nie, was wichtig ist</string>
-    <string name="therapist_onboarding_3_description">Erhalten Sie sanfte Erinnerungen für bevorstehende Sitzungen, Terminverschiebungen und wichtige Updates — alles in Echtzeit.</string>
-    
-    <!-- Onboarding Screen - Client -->
-    <string name="client_onboarding_1_title">Unsere Vision</string>
-    <string name="client_onboarding_1_description">Unsere Vision ist es, Therapie für so viele Menschen wie möglich in schwierigen Zeiten zugänglich zu machen.</string>
-    <string name="client_onboarding_2_title">Ihr Psyche-Begleiter</string>
-    <string name="client_onboarding_2_description">Entdecken Sie einen sicheren Raum zum Sprechen, Heilen und Wachsen. Wir sind hier, um Ihre Reise zu unterstützen — einen Schritt nach dem anderen.</string>
-    <string name="client_onboarding_3_title">Unterstützung für Ihre psychische Gesundheit, direkt zur Hand</string>
-    <string name="client_onboarding_3_description">Wählen Sie zwischen Video-, Telefon- oder Chat-Sitzungen\nAntwort von einem Therapeuten innerhalb von 24 Stunden\nRisiko- und emotionale Check-ins vor jeder Sitzung\nSicher und DSGVO-konform\nDrei verschiedene Abonnement-Pläne für verschiedene Klienten.</string>
-    
-    <!-- Sign-up Screen -->
-    <string name="signup_title">Registrieren</string>
-    <string name="name_label">Name</string>
-    <string name="name_placeholder">z.B. Max Mustermann</string>
-    <string name="phone_label">Telefonnummer</string>
-    <string name="phone_placeholder">+49</string>
-    <string name="gender_label">Geschlecht</string>
-    <string name="gender_male">Männlich</string>
-    <string name="gender_female">Weiblich</string>
-    <string name="gender_other">Andere</string>
-    <string name="gender_other_specify">Bitte angeben</string>
-    <string name="gender_other_placeholder">Bitte geben Sie Ihr Geschlecht an</string>
-    <string name="confirm_password_label">Passwort bestätigen</string>
-    <string name="terms_conditions_text">Allgemeinen Geschäftsbedingungen zustimmen</string>
-    <string name="already_have_account_text">Bereits ein Konto? </string>
-    <string name="signup_error_title">Registrierungsfehler</string>
-    
-    <!-- Content Descriptions -->
-    <string name="name_content_description">Name</string>
-    <string name="email_content_description">E-Mail</string>
-    <string name="phone_content_description">Telefon</string>
-    
-    <!-- Questionnaire Screen -->
-    <string name="questionnaire_title">Lassen Sie uns den richtigen Therapeuten für Sie finden</string>
-    <string name="question_counter">Frage %1$d von %2$d</string>
-    <string name="back_button">Zurück</string>
-    <string name="submit_button">Absenden</string>
-    <string name="next_button">Weiter</string>
-    <string name="complete_button">Abschließen</string>
-    <string name="completion_title">Vielen Dank!</string>
-    <string name="completion_message">Ihre Antworten wurden aufgezeichnet. Wir werden diese Informationen verwenden, um Sie mit dem richtigen Therapeuten zu verbinden.</string>
-    <string name="get_started_questionnaire">Loslegen</string>
-    
-    <!-- Questionnaire Questions -->
-    <string name="question_gender">Mit welchem Geschlecht identifizieren Sie sich?</string>
-    <string name="question_relationship_status">Wie ist Ihr Beziehungsstatus?</string>
-    <string name="question_medications">Nehmen Sie Medikamente ein?</string>
-    <string name="question_age">Wie alt sind Sie?</string>
-    <string name="question_therapy_experience">Haben Sie schon einmal eine Therapie gemacht?</string>
-    <string name="question_chronic_pain">Leiden Sie unter chronischen Schmerzen?</string>
-    <string name="question_self_harm_thoughts">Haben Sie Gedanken, sich selbst verletzen zu wollen?</string>
-    <string name="question_last_therapy_attempt">Wann haben Sie das letzte Mal versucht, sich selbst zu verletzen?</string>
-    <string name="question_thinking_factors">Was hat Sie dazu gebracht, über eine Therapie nachzudenken?</string>
+    <!-- Questionnaire -->
+    <string name="questionnaire">Fragebogen</string>
+    <string name="next">Weiter</string>
+    <string name="previous">Zurück</string>
+    <string name="submit">Absenden</string>
     
     <!-- Questionnaire Options -->
     <string name="option_female">Weiblich</string>
     <string name="option_male">Männlich</string>
     <string name="option_diverse">Divers</string>
-    <string name="option_please_specify">Bitte angeben</string>
-    <string name="option_single">Single</string>
-    <string name="option_in_relationship">In einer Beziehung</string>
+    <string name="option_single">Ledig</string>
     <string name="option_married">Verheiratet</string>
     <string name="option_divorced">Geschieden</string>
     <string name="option_widowed">Verwitwet</string>
     <string name="option_complicated">Es ist kompliziert</string>
     <string name="option_yes">Ja</string>
     <string name="option_no">Nein</string>
-    <string name="option_24_hours">Weniger als 24 Stunden</string>
-    <string name="option_week">Vor einer Woche</string>
-    <string name="option_month">Vor einem Monat</string>
-    <string name="option_never">Niemals</string>
-    <string name="option_feeling_depressed">Ich fühle mich schon lange deprimiert</string>
-    <string name="option_anxious_worried">Ich fühle mich sehr ängstlich und besorgt</string>
-    <string name="option_panic_attacks">Ich habe Panikattacken</string>
-    <string name="option_trouble_focusing">Ich habe Probleme mich zu konzentrieren und Entscheidungen zu treffen</string>
-    <string name="option_conflict_relationships">Konflikt mit Partner/Ehepartner</string>
-    <string name="option_self_discovery">Selbstfindung oder Selbstverbesserung</string>
+    <string name="option_never">Nie</string>
     <string name="option_other">Andere</string>
-    
-    <!-- Questionnaire Placeholders -->
-    <string name="placeholder_specify">Bitte angeben...</string>
-    <string name="placeholder_select_age">Wählen Sie Ihr Alter</string>
-    <string name="dropdown_content_description">Dropdown</string>
-    
-    <!-- Navigation -->
-    <string name="nav_home">Startseite</string>
-    <string name="nav_calendar">Kalender</string>
-    <string name="nav_message">Nachricht</string>
-    <string name="nav_notification">Benachrichtigung</string>
-    <string name="nav_more">Mehr</string>
-    <string name="nav_mood_tracker">Stimmungstracker</string>
+    <string name="option_please_specify">Bitte angeben</string>
+    <string name="option_in_relationship">In einer Beziehung</string>
     
     <!-- Mood Tracker -->
-    <string name="mood_tracker_title">Stimmungstracker</string>
-    <string name="mood_tracker_today">Heutige Stimmung</string>
-    <string name="mood_tracker_weekly">Wochenbericht</string>
-    <string name="mood_tracker_question">Wie ist deine Stimmung heute?</string>
-    <string name="mood_tracker_update">Aktualisieren</string>
+    <string name="mood_tracker">Stimmungsverfolgung</string>
+    <string name="how_are_you_feeling">Wie fühlen Sie sich?</string>
+    <string name="happy">Glücklich</string>
+    <string name="sad">Traurig</string>
+    <string name="angry">Wütend</string>
+    <string name="sleepy">Müde</string>
+    <string name="downcast">Niedergeschlagen</string>
     
-    <!-- More Options -->
-    <string name="more_options_title">Weitere Optionen</string>
-    <string name="more_profile">Profil</string>
-    <string name="more_settings">Einstellungen</string>
-    <string name="more_help">Hilfe &amp; Support</string>
-    <string name="more_about">Über</string>
-    <string name="more_logout">Abmelden</string>
+    <!-- Dashboard -->
+    <string name="dashboard">Dashboard</string>
+    <string name="welcome">Willkommen</string>
+    
+    <!-- Common -->
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="ok">OK</string>
+    <string name="error">Fehler</string>
+    <string name="success">Erfolg</string>
+    <string name="loading">Laden...</string>
 </resources>

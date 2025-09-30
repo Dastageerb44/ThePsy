@@ -1,66 +1,63 @@
 package org.psy.psy.data.repository
 
-import org.psy.psy.data.firebase.FirebaseAuth
-import org.psy.psy.data.firebase.FirebaseFirestore
-import org.psy.psy.data.firebase.AuthResult
+import org.psy.psy.data.firebase.FirebaseService
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.domain.model.User
-import org.psy.psy.domain.model.AuthResult as DomainAuthResult
+import org.psy.psy.domain.model.AuthResult
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.domain.repository.AuthRepository
+import org.psy.psy.data.models.UserRole
 
 /**
- * Firebase SDK-based AuthRepository implementation
- * Uses platform-specific Firebase SDKs instead of REST API
+ * KMP Firebase-based AuthRepository implementation
+ * Uses dev.gitlive Firebase KMP SDK for shared Firebase functionality
  */
 class AuthRepositoryFirebase(
-    private val firebaseAuth: FirebaseAuth,
-    private val firebaseFirestore: FirebaseFirestore,
+    private val firebaseService: FirebaseService,
     private val localStorageService: LocalStorageService
 ) : AuthRepository {
     
     private var currentUser: User? = null
-    private var currentIdToken: String? = null
     
-    override suspend fun signUp(userData: RegisterUserData): DomainAuthResult {
+    override suspend fun signUp(userData: RegisterUserData): AuthResult {
         return try {
-            val authResult = firebaseAuth.signUp(userData.email, userData.password)
+            // Create user with Firebase Auth
+            val authResult = firebaseService.createUser(userData.email, userData.password)
             
             if (authResult.isSuccess && authResult.user != null) {
-                val user = authResult.user!!
+                // Create complete user with registration data
+                val completeUser = authResult.user!!.copy(
+                    displayName = userData.name,
+                    role = userData.role,
+                    phoneNumber = userData.phoneNumber,
+                    gender = userData.gender,
+                    genderOther = userData.genderOther,
+                    therapyType = userData.therapyType
+                )
                 
-                // Save user to Firestore
-                val saveSuccess = firebaseFirestore.saveUser(user)
+                // Save complete user to Firestore
+                val saveSuccess = firebaseService.saveUserToFirestore(completeUser)
                 if (!saveSuccess) {
                     println("Warning: Failed to save user to Firestore after sign up")
                 }
                 
                 // Save to local storage
-                currentUser = user
-                currentIdToken = authResult.idToken
-                
-                localStorageService.saveUserData(user)
-                authResult.idToken?.let { localStorageService.saveUserToken(it) }
+                currentUser = completeUser
+                localStorageService.saveUserData(completeUser)
                 localStorageService.setLoggedIn(true)
                 
-                DomainAuthResult(
-                    user = user,
-                    idToken = authResult.idToken,
-                    refreshToken = authResult.refreshToken,
+                AuthResult(
+                    user = completeUser,
+                    idToken = null,
+                    refreshToken = null,
                     isSuccess = true
                 )
             } else {
-                DomainAuthResult(
-                    user = null,
-                    idToken = null,
-                    refreshToken = null,
-                    isSuccess = false,
-                    errorMessage = authResult.errorMessage
-                )
+                authResult
             }
         } catch (e: Exception) {
-            DomainAuthResult(
+            AuthResult(
                 user = null,
                 idToken = null,
                 refreshToken = null,
@@ -70,55 +67,35 @@ class AuthRepositoryFirebase(
         }
     }
     
-    override suspend fun signIn(email: String, password: String): DomainAuthResult {
+    override suspend fun signIn(email: String, password: String): AuthResult {
         return try {
-            val authResult = firebaseAuth.signIn(email, password)
+            val authResult = firebaseService.signInUser(email, password)
             
-            if (authResult.isSuccess) {
-                // Try to get user data from Firestore
-                val firestoreUser = if (authResult.user != null) {
-                    // Use the user from auth result, but try to get complete data from Firestore
-                    firebaseFirestore.getUser(authResult.user!!.uid) ?: authResult.user!!
-                } else {
-                    // This shouldn't happen, but handle gracefully
-                    null
-                }
+            if (authResult.isSuccess && authResult.user != null) {
+                val user = authResult.user!!
                 
-                if (firestoreUser != null) {
-                    // Save to local storage
-                    currentUser = firestoreUser
-                    currentIdToken = authResult.idToken
-                    
-                    localStorageService.saveUserData(firestoreUser)
-                    authResult.idToken?.let { localStorageService.saveUserToken(it) }
-                    localStorageService.setLoggedIn(true)
-                    
-                    DomainAuthResult(
-                        user = firestoreUser,
-                        idToken = authResult.idToken,
-                        refreshToken = authResult.refreshToken,
-                        isSuccess = true
-                    )
-                } else {
-                    DomainAuthResult(
-                        user = null,
-                        idToken = null,
-                        refreshToken = null,
-                        isSuccess = false,
-                        errorMessage = "Failed to load user data"
-                    )
-                }
+                // Save to local storage
+                currentUser = user
+                localStorageService.saveUserData(user)
+                localStorageService.setLoggedIn(true)
+                
+                AuthResult(
+                    user = user,
+                    idToken = null, // No longer using tokens
+                    refreshToken = null,
+                    isSuccess = true
+                )
             } else {
-                DomainAuthResult(
+                AuthResult(
                     user = null,
                     idToken = null,
                     refreshToken = null,
                     isSuccess = false,
-                    errorMessage = authResult.errorMessage
+                    errorMessage = "Failed to sign in"
                 )
             }
         } catch (e: Exception) {
-            DomainAuthResult(
+            AuthResult(
                 user = null,
                 idToken = null,
                 refreshToken = null,
@@ -130,11 +107,10 @@ class AuthRepositoryFirebase(
     
     override suspend fun signOut(): Boolean {
         return try {
-            val success = firebaseAuth.signOut()
+            val success = firebaseService.signOutUser()
             if (success) {
                 // Clear local storage
                 currentUser = null
-                currentIdToken = null
                 localStorageService.clearAllData()
                 localStorageService.setLoggedIn(false)
             }
@@ -144,9 +120,17 @@ class AuthRepositoryFirebase(
         }
     }
     
-    override suspend fun sendEmailVerification(idToken: String): Boolean {
+    override suspend fun sendEmailVerification(): Boolean {
         return try {
-            firebaseAuth.sendEmailVerification()
+            firebaseService.sendEmailVerification()
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    override suspend fun isEmailVerified(): Boolean {
+        return try {
+            firebaseService.isEmailVerified()
         } catch (e: Exception) {
             false
         }
@@ -154,7 +138,7 @@ class AuthRepositoryFirebase(
     
     override suspend fun saveUserToFirestore(user: User): Boolean {
         return try {
-            firebaseFirestore.saveUser(user)
+            firebaseService.saveUserToFirestore(user)
         } catch (e: Exception) {
             false
         }
@@ -162,7 +146,7 @@ class AuthRepositoryFirebase(
     
     override suspend fun getUserFromFirestore(uid: String): User? {
         return try {
-            firebaseFirestore.getUser(uid)
+            firebaseService.getUserFromFirestore(uid)
         } catch (e: Exception) {
             null
         }
@@ -173,7 +157,7 @@ class AuthRepositoryFirebase(
             val user = currentUser ?: return false
             val updatedUser = user.copy(questionnaireAnswers = answers)
             
-            val success = firebaseFirestore.updateUser(uid, updatedUser)
+            val success = saveUserToFirestore(updatedUser)
             
             if (success) {
                 currentUser = updatedUser
@@ -186,17 +170,31 @@ class AuthRepositoryFirebase(
     }
     
     override suspend fun getCurrentUser(): User? {
-        return currentUser ?: firebaseAuth.getCurrentUser()
+        return currentUser ?: run {
+            // First try to get from local storage to avoid repeated Firebase calls
+            val localUser = localStorageService.getUserData()
+            if (localUser != null) {
+                currentUser = localUser
+                return localUser
+            }
+            
+            // Only if no local user, try Firebase (this should rarely happen)
+            val firebaseUser = firebaseService.getCurrentUser()
+            if (firebaseUser != null) {
+                currentUser = firebaseUser
+                localStorageService.saveUserData(firebaseUser)
+            }
+            firebaseUser
+        }
     }
-
-    override suspend fun refreshToken(refreshToken: String): DomainAuthResult {
-        // Firebase SDKs handle token refresh automatically
-        // This method is kept for interface compatibility but not needed for SDK implementations
-        return DomainAuthResult(
+    
+    override suspend fun refreshToken(refreshToken: String): AuthResult {
+        // No longer using tokens - just return current user state
+        return AuthResult(
             user = getCurrentUser(),
             idToken = null,
-            refreshToken = refreshToken,
-            isSuccess = true
+            refreshToken = null,
+            isSuccess = getCurrentUser() != null
         )
     }
 }

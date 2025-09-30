@@ -36,8 +36,9 @@ import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
-import org.psy.psy.utils.PlatformStringHelper
-import org.psy.psy.presentation.components.LanguageDropdown
+import org.jetbrains.compose.resources.stringResource
+// Removed duplicate Res import
+// Removed LanguageDropdown
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.Res
@@ -64,7 +65,7 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
     ) {
 
         Box(modifier = Modifier) {
-            LanguageDropdown(modifier = Modifier.align(Alignment.TopEnd))
+            // Language selection removed
             Image(
                 contentScale = ContentScale.FillBounds,
                 painter = painterResource(Res.drawable.top_image),
@@ -84,7 +85,7 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
         }
 
         Text(
-            text = PlatformStringHelper.getRoleSelectionTitle(),
+            text = stringResource(Res.string.role_selection_title),
             fontSize = 24.sp,
             fontFamily = FontFamily(Font(Res.font.Kalnia_Regular)),
             fontWeight = FontWeight.Normal,
@@ -98,12 +99,12 @@ fun RoleSelectionScreen(onSelectRole: (UserRole) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             RoleSelectionCard(
-                roleText = PlatformStringHelper.getTherapistRoleLabel(),
+                roleText = stringResource(Res.string.therapist_role_label),
                 illustrationRes = Res.drawable.femal_illustration,
                 onClick = { onSelectRole(UserRole.THERAPIST) },
             )
             RoleSelectionCard(
-                roleText = PlatformStringHelper.getClientRoleLabel(),
+                roleText = stringResource(Res.string.client_role_label),
                 illustrationRes = Res.drawable.male_illustration,
                 onClick = { onSelectRole(UserRole.PATIENT) },
             )

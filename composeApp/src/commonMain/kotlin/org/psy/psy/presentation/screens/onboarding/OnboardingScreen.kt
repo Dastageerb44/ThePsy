@@ -41,7 +41,7 @@ import org.psy.psy.data.models.UserRole
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
-import org.psy.psy.utils.PlatformStringHelper
+import org.jetbrains.compose.resources.stringResource
 import psycmp.composeapp.generated.resources.*
 
 @Composable
@@ -268,36 +268,36 @@ private fun getScreensForRole(role: UserRole): List<OnboardingScreenData> {
     return if (role == UserRole.THERAPIST) {
         listOf(
             OnboardingScreenData(
-                heading = PlatformStringHelper.getTherapistOnboarding1Title(),
-                description = PlatformStringHelper.getTherapistOnboarding1Description(),
+                heading = "Welcome to PsyC",
+                description = "Your comprehensive mental health companion",
                 illustrationRes = Res.drawable.therapist_onboarding_1
             ),
             OnboardingScreenData(
-                heading = PlatformStringHelper.getTherapistOnboarding2Title(),
-                description = PlatformStringHelper.getTherapistOnboarding2Description(),
+                heading = "Manage Your Practice",
+                description = "Track patient progress and manage appointments",
                 illustrationRes = Res.drawable.therapist_onboardnig_2
             ),
             OnboardingScreenData(
-                heading = PlatformStringHelper.getTherapistOnboarding3Title(),
-                description = PlatformStringHelper.getTherapistOnboarding3Description(),
+                heading = "Secure Communication",
+                description = "Connect with patients through secure messaging",
                 illustrationRes = Res.drawable.therapist_onboardnig_3
             )
         )
     } else {
         listOf(
             OnboardingScreenData(
-                heading = PlatformStringHelper.getClientOnboarding1Title(),
-                description = PlatformStringHelper.getClientOnboarding1Description(),
+                heading = "Your Mental Health Journey",
+                description = "Track your progress and connect with your therapist",
                 illustrationRes = Res.drawable.client_onboarding_1
             ),
             OnboardingScreenData(
-                heading = PlatformStringHelper.getClientOnboarding2Title(),
-                description = PlatformStringHelper.getClientOnboarding2Description(),
+                heading = "Mood Tracking",
+                description = "Monitor your emotional well-being daily",
                 illustrationRes = Res.drawable.client_onboarding_2
             ),
             OnboardingScreenData(
-                heading = PlatformStringHelper.getClientOnboarding3Title(),
-                description = PlatformStringHelper.getClientOnboarding3Description(),
+                heading = "Get Support",
+                description = "Access resources and connect with your therapist",
                 illustrationRes = Res.drawable.cleint_onboarding_3
             )
         )

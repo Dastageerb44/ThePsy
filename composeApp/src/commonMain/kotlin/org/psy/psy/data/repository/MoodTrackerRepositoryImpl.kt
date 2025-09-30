@@ -2,13 +2,12 @@ package org.psy.psy.data.repository
 
 import org.psy.psy.data.models.MoodEntry
 import org.psy.psy.data.models.MoodTrackerData
-import org.psy.psy.data.remote.FirebaseApiService
-import org.psy.psy.data.firebase.FirebaseConfig
+import org.psy.psy.data.firebase.FirebaseService
 import org.psy.psy.domain.repository.MoodTrackerRepository
 import kotlinx.serialization.json.Json
 
 class MoodTrackerRepositoryImpl(
-    private val firebaseApiService: FirebaseApiService
+    private val firebaseService: FirebaseService
 ) : MoodTrackerRepository {
     
     private val json = Json { ignoreUnknownKeys = true }
@@ -24,7 +23,7 @@ class MoodTrackerRepositoryImpl(
                 "timestamp" to moodEntry.timestamp
             )
             
-            val success = firebaseApiService.saveDocumentToFirestore(
+            val success = firebaseService.saveDocumentToFirestore(
                 collection = collection,
                 documentId = moodEntry.id,
                 data = data
@@ -42,24 +41,21 @@ class MoodTrackerRepositoryImpl(
     
     override suspend fun getMoodTrackerData(userId: String): Result<MoodTrackerData> {
         return try {
-            val moodEntries = firebaseApiService.getCollectionFromFirestore(
-                collection = collection,
-                field = "userId",
-                value = userId
-            )?.mapNotNull { doc ->
+            val documents = firebaseService.getMoodEntries(userId)
+            
+            val moodEntries = documents.mapNotNull { doc ->
                 try {
-                    val fields = doc["fields"] as? Map<String, Any>
                     MoodEntry(
-                        id = (fields?.get("id") as? Map<String, String>)?.get("stringValue") ?: "",
-                        userId = (fields?.get("userId") as? Map<String, String>)?.get("stringValue") ?: "",
-                        moodType = (fields?.get("moodType") as? Map<String, String>)?.get("stringValue") ?: "",
-                        date = (fields?.get("date") as? Map<String, String>)?.get("stringValue") ?: "",
-                        timestamp = (fields?.get("timestamp") as? Map<String, Long>)?.get("integerValue") ?: 0L
+                        id = doc["id"] as? String ?: "",
+                        userId = doc["userId"] as? String ?: "",
+                        moodType = doc["moodType"] as? String ?: "",
+                        date = doc["date"] as? String ?: "",
+                        timestamp = doc["timestamp"] as? Long ?: 0L
                     )
                 } catch (e: Exception) {
                     null
                 }
-            } ?: emptyList()
+            }
             
             val currentMood = moodEntries.firstOrNull()
             val weeklyMoods = moodEntries.take(7)
@@ -78,24 +74,21 @@ class MoodTrackerRepositoryImpl(
     
     override suspend fun getWeeklyMoods(userId: String): Result<List<MoodEntry>> {
         return try {
-            val moodEntries = firebaseApiService.getCollectionFromFirestore(
-                collection = collection,
-                field = "userId",
-                value = userId
-            )?.mapNotNull { doc ->
+            val documents = firebaseService.getMoodEntries(userId)
+            
+            val moodEntries = documents.mapNotNull { doc ->
                 try {
-                    val fields = doc["fields"] as? Map<String, Any>
                     MoodEntry(
-                        id = (fields?.get("id") as? Map<String, String>)?.get("stringValue") ?: "",
-                        userId = (fields?.get("userId") as? Map<String, String>)?.get("stringValue") ?: "",
-                        moodType = (fields?.get("moodType") as? Map<String, String>)?.get("stringValue") ?: "",
-                        date = (fields?.get("date") as? Map<String, String>)?.get("stringValue") ?: "",
-                        timestamp = (fields?.get("timestamp") as? Map<String, Long>)?.get("integerValue") ?: 0L
+                        id = doc["id"] as? String ?: "",
+                        userId = doc["userId"] as? String ?: "",
+                        moodType = doc["moodType"] as? String ?: "",
+                        date = doc["date"] as? String ?: "",
+                        timestamp = doc["timestamp"] as? Long ?: 0L
                     )
                 } catch (e: Exception) {
                     null
                 }
-            } ?: emptyList()
+            }
             
             Result.success(moodEntries.take(7))
         } catch (e: Exception) {
