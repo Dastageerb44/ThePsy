@@ -3,6 +3,7 @@ package org.psy.psy.presentation.components.navigation
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -31,15 +32,14 @@ fun BottomNavigationBar(
     val navigationItems = listOf(
         NavigationItem("home", "Home", Icons.Outlined.Home),
         NavigationItem("calendar", "Calendar", Icons.Outlined.DateRange),
-        NavigationItem("message", "Message", Icons.Outlined.Message),
-        NavigationItem("notification", "Notification", Icons.Outlined.Notifications),
-        NavigationItem("more", "More", Icons.Outlined.MoreHoriz)
+        NavigationItem("chat", "Chat", Icons.Filled.Chat),
+        NavigationItem("notification", "Notification", Icons.Outlined.Notifications)
     )
 
     NavigationBar(
         modifier = modifier
             .fillMaxWidth()
-            .height(64.dp),
+            .height(80.dp),
         containerColor = Color.White,
         tonalElevation = 4.dp
     ) {

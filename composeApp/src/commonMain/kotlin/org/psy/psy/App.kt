@@ -32,9 +32,7 @@ import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScr
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.data.models.UserRole
-import org.psy.psy.presentation.screens.dashboard.AdminDashboard
-import org.psy.psy.presentation.screens.dashboard.ClientDashboard
-import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
+import org.psy.psy.navigation.MainNavigation
 import org.psy.psy.data.models.QuestionnaireData
 import org.psy.psy.data.models.Question
 import org.psy.psy.data.models.QuestionAnswer
@@ -308,36 +306,15 @@ fun App() {
                 }
 
                 composable(NavigationScreen.THERAPIST_DASHBOARD.route) {
-                    TherapistDashboard(
-                        authViewModel = authViewModel,
-                        onNavigateToLogin = {
-                            navController.navigate(NavigationScreen.ROLE_SELECTION.route) {
-                                popUpTo(0) { inclusive = true }
-                            }
-                        }
-                    )
+                    MainNavigation(navController = navController)
                 }
 
                 composable(NavigationScreen.CLIENT_DASHBOARD.route) {
-                    ClientDashboard(
-                        authViewModel = authViewModel,
-                        onNavigateToLogin = {
-                            navController.navigate(NavigationScreen.ROLE_SELECTION.route) {
-                                popUpTo(0) { inclusive = true }
-                            }
-                        }
-                    )
+                    MainNavigation(navController = navController)
                 }
 
                 composable(NavigationScreen.ADMIN_DASHBOARD.route) {
-                    AdminDashboard(
-                        authViewModel = authViewModel,
-                        onNavigateToLogin = {
-                            navController.navigate(NavigationScreen.ROLE_SELECTION.route) {
-                                popUpTo(0) { inclusive = true }
-                            }
-                        }
-                    )
+                    MainNavigation(navController = navController)
                 }
                 composable(
                     NavigationScreen.ONBOARDING.route

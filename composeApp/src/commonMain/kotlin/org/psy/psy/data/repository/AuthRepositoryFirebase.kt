@@ -153,6 +153,22 @@ class AuthRepositoryFirebase(
         }
     }
     
+    override suspend fun getAllTherapists(): List<User> {
+        return try {
+            firebaseService.getAllTherapists()
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+    
+    override suspend fun assignTherapistToPatient(patientUid: String, therapistUid: String): Boolean {
+        return try {
+            firebaseService.assignTherapistToPatient(patientUid, therapistUid)
+        } catch (e: Exception) {
+            false
+        }
+    }
+    
     override suspend fun updateUserQuestionnaireAnswers(uid: String, answers: org.psy.psy.domain.model.QuestionnaireAnswers): Boolean {
         return try {
             println("🔄 [AuthRepository] Starting questionnaire update for user: $uid")

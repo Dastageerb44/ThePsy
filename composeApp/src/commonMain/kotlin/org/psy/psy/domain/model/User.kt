@@ -19,6 +19,7 @@ data class User(
     val genderOther: String? = null, // For when "Other" is selected
     val therapyType: String? = null, // "individual" or "couple"
     val questionnaireAnswers: QuestionnaireAnswers? = null, // Completed questionnaire answers
+    val assignedTherapist: String? = null, // Assigned therapist UID for patients
     val isEmailVerified: Boolean = false,
     val createdAt: Long = TimeProvider.currentTimeMillis(),
 )

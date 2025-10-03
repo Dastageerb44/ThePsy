@@ -20,6 +20,8 @@ import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
 import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
+import org.psy.psy.domain.usecase.auth.GetAllTherapistsUseCase
+import org.psy.psy.domain.usecase.auth.AssignTherapistUseCase
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.session.UserSession
 
@@ -33,6 +35,8 @@ class AuthViewModel(
     private val getCurrentUserUseCase: GetCurrentUserUseCase,
     private val logoutUseCase: LogoutUseCase,
     private val updateUserQuestionnaireAnswersUseCase: UpdateUserQuestionnaireAnswersUseCase,
+    private val getAllTherapistsUseCase: GetAllTherapistsUseCase,
+    private val assignTherapistUseCase: AssignTherapistUseCase,
     private val localStorageService: LocalStorageService
 ) : ViewModel() {
 
@@ -244,10 +248,14 @@ class AuthViewModel(
                         // Determine therapy type from UserSession (set during therapy selection)
                         val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
                         
-                        // Update the current user with the new questionnaire answers and therapy type
+                        // Assign a random therapist
+                        val assignedTherapistId = assignRandomTherapist(currentUser.uid)
+                        
+                        // Update the current user with the new questionnaire answers, therapy type, and assigned therapist
                         val updatedUser = currentUser.copy(
                             questionnaireAnswers = arrayFormatAnswers,
-                            therapyType = therapyType
+                            therapyType = therapyType,
+                            assignedTherapist = assignedTherapistId
                         )
                         _currentUser.value = updatedUser
                         
@@ -258,6 +266,7 @@ class AuthViewModel(
                         println("✅ User data saved to local storage with questionnaire answers")
                         println("✅ Updated user questionnaire answers: ${updatedUser.questionnaireAnswers?.answers?.size} answers")
                         println("✅ Updated user therapy type: ${updatedUser.therapyType}")
+                        println("✅ Assigned therapist: ${updatedUser.assignedTherapist}")
                     } else {
                         println("❌ Failed to save questionnaire answers to Firebase")
                     }
@@ -268,6 +277,29 @@ class AuthViewModel(
                 println("❌ Error completing questionnaire: ${e.message}")
                 e.printStackTrace()
             }
+        }
+    }
+    
+    private suspend fun assignRandomTherapist(patientUid: String): String? {
+        return try {
+            val therapists = getAllTherapistsUseCase()
+            if (therapists.isNotEmpty()) {
+                val randomTherapist = therapists.random()
+                val success = assignTherapistUseCase(patientUid, randomTherapist.uid)
+                if (success) {
+                    println("✅ Randomly assigned therapist: ${randomTherapist.displayName} (${randomTherapist.uid})")
+                    randomTherapist.uid
+                } else {
+                    println("❌ Failed to assign therapist to patient")
+                    null
+                }
+            } else {
+                println("❌ No therapists available for assignment")
+                null
+            }
+        } catch (e: Exception) {
+            println("❌ Error assigning random therapist: ${e.message}")
+            null
         }
     }
 

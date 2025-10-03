@@ -248,39 +248,100 @@ class FirebaseService {
     // Firestore operations - simplified for now
     suspend fun saveUserToFirestore(user: User): Boolean {
         return try {
-            val userData = mapOf(
+            val userData = mutableMapOf<String, Any>(
                 "uid" to user.uid,
                 "email" to user.email,
                 "displayName" to user.displayName,
                 "phoneNumber" to (user.phoneNumber ?: ""),
                 "gender" to (user.gender ?: ""),
                 "genderOther" to (user.genderOther ?: ""),
-                "therapyType" to (user.therapyType ?: ""),
                 "isEmailVerified" to user.isEmailVerified,
                 "createdAt" to user.createdAt,
-                "role" to user.role.name,
-                "questionnaireAnswers" to (user.questionnaireAnswers?.let {
+                "role" to user.role.name
+            )
+            
+            // Only include patient-specific fields for PATIENT role
+            if (user.role == org.psy.psy.data.models.UserRole.PATIENT) {
+                userData["therapyType"] = user.therapyType ?: ""
+                userData["assignedTherapist"] = user.assignedTherapist ?: ""
+                userData["questionnaireAnswers"] = user.questionnaireAnswers?.let {
                     mapOf(
                         "answers" to it.answers.map { pair ->
                             mapOf(
                                 "optionId" to pair.optionId,
-                                "customValue" to pair.customValue
+                                "customValue" to (pair.customValue ?: "")
                             )
                         }
                     )
-                } ?: null)
-            )
+                } ?: mapOf<String, Any>()
+            }
             
             firestore.collection("users").document(user.uid).set(userData)
             println("🔥 [REAL] Saved user to Firestore collection 'users'")
             println("🔥 [REAL] Document ID: ${user.uid}")
-            println("🔥 [REAL] Questionnaire answers included: ${user.questionnaireAnswers != null}")
-            if (user.questionnaireAnswers != null) {
-                println("🔥 [REAL] Number of questionnaire answers: ${user.questionnaireAnswers.answers.size}")
+            println("🔥 [REAL] User role: ${user.role}")
+            if (user.role == org.psy.psy.data.models.UserRole.PATIENT) {
+                println("🔥 [REAL] Patient-specific fields included: therapyType=${user.therapyType}, questionnaireAnswers=${user.questionnaireAnswers != null}")
+                if (user.questionnaireAnswers != null) {
+                    println("🔥 [REAL] Number of questionnaire answers: ${user.questionnaireAnswers.answers.size}")
+                }
+            } else {
+                println("🔥 [REAL] Non-patient user - patient-specific fields excluded")
             }
             true
         } catch (e: Exception) {
             println("🔥 [ERROR] Error saving user to Firestore: ${e.message}")
+            false
+        }
+    }
+
+    suspend fun getAllTherapists(): List<User> {
+        return try {
+            // For now, return mock therapists since Firestore query syntax is not available
+            // TODO: Implement proper Firestore query when available
+            val mockTherapists = listOf(
+                User(
+                    uid = "therapist-1",
+                    email = "emily.smith@therapy.com",
+                    displayName = "Dr. Emily Smith",
+                    role = UserRole.THERAPIST,
+                    phoneNumber = "+1-555-0123",
+                    gender = "Female"
+                ),
+                User(
+                    uid = "therapist-2",
+                    email = "john.doe@therapy.com",
+                    displayName = "Dr. John Doe",
+                    role = UserRole.THERAPIST,
+                    phoneNumber = "+1-555-0124",
+                    gender = "Male"
+                ),
+                User(
+                    uid = "therapist-3",
+                    email = "sarah.wilson@therapy.com",
+                    displayName = "Dr. Sarah Wilson",
+                    role = UserRole.THERAPIST,
+                    phoneNumber = "+1-555-0125",
+                    gender = "Female"
+                )
+            )
+            
+            println("🔥 [REAL] Found ${mockTherapists.size} therapists (mock data)")
+            mockTherapists
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error getting therapists: ${e.message}")
+            emptyList()
+        }
+    }
+    
+    suspend fun assignTherapistToPatient(patientUid: String, therapistUid: String): Boolean {
+        return try {
+            // For now, just simulate success since Firestore update syntax is not available
+            // TODO: Implement proper Firestore update when available
+            println("🔥 [REAL] Assigned therapist $therapistUid to patient $patientUid (simulated)")
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error assigning therapist: ${e.message}")
             false
         }
     }
@@ -298,6 +359,7 @@ class FirebaseService {
                     gender = data["gender"] as? String,
                     genderOther = data["genderOther"] as? String,
                     therapyType = data["therapyType"] as? String,
+                    assignedTherapist = data["assignedTherapist"] as? String,
                     isEmailVerified = data["isEmailVerified"] as? Boolean ?: false,
                     createdAt = data["createdAt"] as? Long ?: TimeProvider.currentTimeMillis(),
                     role = UserRole.valueOf(data["role"] as? String ?: "PATIENT"),

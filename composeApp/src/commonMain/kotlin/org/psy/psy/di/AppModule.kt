@@ -8,10 +8,13 @@ import kotlinx.serialization.json.Json
 import org.koin.dsl.module
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.data.firebase.FirebaseService
+import org.psy.psy.data.firebase.ChatService
 import org.psy.psy.data.repository.AuthRepositoryFirebase
+import org.psy.psy.data.repository.ChatRepositoryFirebase
 import org.psy.psy.data.repository.MoodTrackerRepositoryImpl
 import org.psy.psy.domain.repository.AuthRepository
 import org.psy.psy.domain.repository.MoodTrackerRepository
+import org.psy.psy.domain.repository.ChatRepository
 import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 import org.psy.psy.domain.usecase.auth.LogoutUseCase
 import org.psy.psy.domain.usecase.auth.SignInUseCase
@@ -20,13 +23,17 @@ import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
 import org.psy.psy.domain.usecase.auth.SendEmailVerificationUseCase
 import org.psy.psy.domain.usecase.auth.CheckEmailVerificationUseCase
 import org.psy.psy.domain.usecase.auth.VerifyEmailStatusUseCase
+import org.psy.psy.domain.usecase.auth.GetAllTherapistsUseCase
+import org.psy.psy.domain.usecase.auth.AssignTherapistUseCase
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.patient.mood_tracker.MoodTrackerViewModel
+import org.psy.psy.presentation.screens.chat.ChatViewModel
 
 val appModule = module {
     
-    // Firebase Service
+    // Firebase Services
     single<FirebaseService> { FirebaseService() }
+    single<ChatService> { ChatService(get()) }
     
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }
@@ -60,6 +67,7 @@ val appModule = module {
     
     // Data Layer
     single<AuthRepository> { AuthRepositoryFirebase(get(), get()) }
+    single<ChatRepository> { ChatRepositoryFirebase(get()) }
     single<MoodTrackerRepository> { MoodTrackerRepositoryImpl(get()) }
     
     // Domain Layer - Use Cases
@@ -71,9 +79,12 @@ val appModule = module {
     single<SendEmailVerificationUseCase> { SendEmailVerificationUseCase(get()) }
     single<CheckEmailVerificationUseCase> { CheckEmailVerificationUseCase(get()) }
     single<VerifyEmailStatusUseCase> { VerifyEmailStatusUseCase(get()) }
+    single<GetAllTherapistsUseCase> { GetAllTherapistsUseCase(get()) }
+    single<AssignTherapistUseCase> { AssignTherapistUseCase(get()) }
     
     // Presentation Layer
-    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get()) }
+    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
+    single<ChatViewModel> { ChatViewModel(get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
 
 }

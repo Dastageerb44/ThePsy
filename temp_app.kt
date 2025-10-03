@@ -33,7 +33,7 @@ import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.presentation.screens.dashboard.AdminDashboard
-import org.psy.psy.presentation.screens.dashboard.ClientDashboard
+import org.psy.psy.presentation.screens.dashboard.PatientDashboard
 import org.psy.psy.presentation.screens.dashboard.TherapistDashboard
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
@@ -314,7 +314,7 @@ fun App() {
                 }
 
                 composable(NavigationScreen.CLIENT_DASHBOARD.route) {
-                    ClientDashboard(
+                    PatientDashboard(
                         authViewModel = authViewModel,
                         onNavigateToLogin = {
                             navController.navigate(NavigationScreen.ROLE_SELECTION.route) {

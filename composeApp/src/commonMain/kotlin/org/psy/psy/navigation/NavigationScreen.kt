@@ -22,14 +22,34 @@ enum class NavigationScreen(val route: String) {
     ONBOARDING("onboarding"),
     ONBOARDING_QUESTIONNAIRE("onboarding_questionnaire"),
     
-    // Dashboard Screens
+    // Dashboard Screens (Main entry points for each role)
     THERAPIST_DASHBOARD("therapist_dashboard"),
     CLIENT_DASHBOARD("client_dashboard"),
     ADMIN_DASHBOARD("admin_dashboard"),
     
+    // Patient Bottom Navigation Routes
+    PATIENT_HOME("patient_home"),
+    PATIENT_CALENDAR("patient_calendar"),
+    PATIENT_CHAT("patient_chat"),
+    PATIENT_NOTIFICATION("patient_notification"),
+    PATIENT_MOOD_TRACKER("patient_mood_tracker"),
+    
+    // Therapist Bottom Navigation Routes
+    THERAPIST_SESSIONS("therapist_sessions"),
+    THERAPIST_CHATS("therapist_chats"),
+    THERAPIST_NOTIFICATION("therapist_notification"),
+    THERAPIST_CONSULTATION_ROOM("therapist_consultation_room"),
+    
+    // Admin Bottom Navigation Routes
+    ADMIN_USERS("admin_users"),
+    ADMIN_ANALYTICS("admin_analytics"),
+    ADMIN_SETTINGS("admin_settings"),
+    
     // Profile and Settings
     PROFILE("profile"),
-    SETTINGS("settings");
+    SETTINGS("settings"),
+    TERMS("terms"),
+    PRIVACY("privacy");
     
     companion object {
         /**

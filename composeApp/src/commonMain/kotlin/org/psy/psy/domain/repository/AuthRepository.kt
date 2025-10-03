@@ -20,4 +20,6 @@ interface AuthRepository {
     suspend fun saveUserToFirestore(user: User): Boolean
     suspend fun getUserFromFirestore(uid: String): User?
     suspend fun updateUserQuestionnaireAnswers(uid: String, answers: QuestionnaireAnswers): Boolean
+    suspend fun getAllTherapists(): List<User>
+    suspend fun assignTherapistToPatient(patientUid: String, therapistUid: String): Boolean
 }
