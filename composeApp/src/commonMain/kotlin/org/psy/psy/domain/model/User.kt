@@ -16,10 +16,11 @@ data class User(
     val role: UserRole,
     val phoneNumber: String? = null,
     val gender: String? = null,
-    val genderOther: String? = null, // For when "Other" is selected
-    val therapyType: String? = null, // "individual" or "couple"
+    val genderOther: String? = null,
+    val therapyType: String? = null,
     val questionnaireAnswers: QuestionnaireAnswers? = null, // Completed questionnaire answers
-    val assignedTherapist: String? = null, // Assigned therapist UID for patients
+    val assignedTherapist: String? = null,   // Assigned therapist UID for patients
+    val conversationId: String? = null, // Conversation ID for chat
     val isEmailVerified: Boolean = false,
     val createdAt: Long = TimeProvider.currentTimeMillis(),
 )

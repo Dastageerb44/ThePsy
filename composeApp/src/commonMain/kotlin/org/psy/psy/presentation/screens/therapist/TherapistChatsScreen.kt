@@ -51,30 +51,33 @@ fun TherapistChatsScreen(
     // Mock conversations for fallback - remove this when real data is working
     val mockConversations = remember {
         listOf(
+                        Conversation(
+                            conversationId = "room1",
+                            therapistId = currentUser?.uid ?: "therapist-1",
+                            patientId = "patient-1",
+                            participants = listOf(
+                                UserProfile(
+                                    uid = "patient-1",
+                                    displayName = "Mary Johnson",
+                                    email = "mary@example.com",
+                                    role = org.psy.psy.data.models.UserRole.PATIENT
+                                )
+                            ),
+                            lastMessage = org.psy.psy.domain.model.ChatMessage(
+                                id = "msg1",
+                                conversationId = "room1",
+                                message = "It's been 2 months since I passed out of my college.",
+                                timestamp = TimeProvider.currentTimeMillis() - 480000,
+                                senderId = "patient-1",
+                                senderRole = org.psy.psy.data.models.UserRole.PATIENT
+                            ),
+                            lastSeen = TimeProvider.currentTimeMillis() - 480000,
+                            isActive = true
+                        ),
             Conversation(
-                id = "room1",
-                participantIds = listOf(currentUser?.uid ?: "therapist-1", "patient-1"),
-                participants = listOf(
-                    UserProfile(
-                        uid = "patient-1",
-                        displayName = "Mary Johnson",
-                        email = "mary@example.com",
-                        role = org.psy.psy.data.models.UserRole.PATIENT
-                    )
-                ),
-                lastMessage = org.psy.psy.domain.model.ChatMessage(
-                    id = "msg1",
-                    conversationId = "room1",
-                    senderId = "patient-1",
-                    content = "It's been 2 months since I passed out of my college.",
-                    timestamp = TimeProvider.currentTimeMillis() - 480000
-                ),
-                lastActivity = TimeProvider.currentTimeMillis() - 480000,
-                isActive = true
-            ),
-            Conversation(
-                id = "room2",
-                participantIds = listOf(currentUser?.uid ?: "therapist-1", "patient-2"),
+                conversationId = "room2",
+                therapistId = currentUser?.uid ?: "therapist-1",
+                patientId = "patient-2",
                 participants = listOf(
                     UserProfile(
                         uid = "patient-2",
@@ -86,16 +89,18 @@ fun TherapistChatsScreen(
                 lastMessage = org.psy.psy.domain.model.ChatMessage(
                     id = "msg2",
                     conversationId = "room2",
+                    message = "I've been having trouble sleeping lately.",
+                    timestamp = TimeProvider.currentTimeMillis() - 3600000,
                     senderId = "patient-2",
-                    content = "I've been having trouble sleeping lately.",
-                    timestamp = TimeProvider.currentTimeMillis() - 3600000
+                    senderRole = org.psy.psy.data.models.UserRole.PATIENT
                 ),
-                lastActivity = TimeProvider.currentTimeMillis() - 3600000,
+                lastSeen = TimeProvider.currentTimeMillis() - 3600000,
                 isActive = true
             ),
             Conversation(
-                id = "room3",
-                participantIds = listOf(currentUser?.uid ?: "therapist-1", "patient-3"),
+                conversationId = "room3",
+                therapistId = currentUser?.uid ?: "therapist-1",
+                patientId = "patient-3",
                 participants = listOf(
                     UserProfile(
                         uid = "patient-3",
@@ -107,11 +112,12 @@ fun TherapistChatsScreen(
                 lastMessage = org.psy.psy.domain.model.ChatMessage(
                     id = "msg3",
                     conversationId = "room3",
+                    message = "Thank you for the session today.",
+                    timestamp = TimeProvider.currentTimeMillis() - 7200000,
                     senderId = "patient-3",
-                    content = "Thank you for the session today.",
-                    timestamp = TimeProvider.currentTimeMillis() - 7200000
+                    senderRole = org.psy.psy.data.models.UserRole.PATIENT
                 ),
-                lastActivity = TimeProvider.currentTimeMillis() - 7200000,
+                lastSeen = TimeProvider.currentTimeMillis() - 7200000,
                 isActive = true
             )
         )
@@ -173,7 +179,7 @@ fun TherapistChatsScreen(
                     items(displayConversations) { conversation ->
                         ConsultationRoomItem(
                             conversation = conversation,
-                            onClick = { onNavigateToChat(conversation.id) }
+                                    onClick = { onNavigateToChat(conversation.conversationId) }
                         )
                     }
                 }
@@ -257,8 +263,8 @@ private fun ConsultationRoomItem(
                 
                 Spacer(modifier = Modifier.height(4.dp))
                 
-                Text(
-                    text = conversation.lastMessage?.content ?: "No messages yet",
+                            Text(
+                                text = conversation.lastMessage?.message ?: "No messages yet",
                     fontSize = 14.sp,
                     color = Color(0xFF6B7280),
                     fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -294,8 +300,8 @@ private fun ConsultationRoomItem(
                 
                 Spacer(modifier = Modifier.height(8.dp))
                 
-                Text(
-                    text = formatTime(conversation.lastActivity),
+                            Text(
+                                text = formatTime(conversation.lastSeen),
                     fontSize = 12.sp,
                     color = Color(0xFF9CA3AF),
                     fontFamily = FontFamily(Font(Res.font.Inter))

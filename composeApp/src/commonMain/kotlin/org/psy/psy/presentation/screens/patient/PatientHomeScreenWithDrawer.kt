@@ -63,7 +63,7 @@ fun PatientHomeScreenWithDrawer(
             onNavigateToPrivacy = onNavigateToPrivacy,
             onLogout = {
                 authViewModel.logout()
-                // TODO: Navigate to login
+                // Navigation is handled automatically in App.kt when currentUser becomes null
             }
         )
     }

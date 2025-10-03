@@ -7,8 +7,8 @@ import org.psy.psy.data.models.UserRole
 object UserSession {
     var userRole = mutableStateOf(UserRole.PATIENT)
     var userEmail = mutableStateOf("")
-
     var therapyFor = mutableStateOf(TherapyFor.INDIVIDUAL)
+    var chatRoomId = mutableStateOf<String?>(null)
     
     fun setUserData(email: String, role: UserRole) {
         userEmail.value = email
@@ -18,5 +18,7 @@ object UserSession {
     fun clearUserData() {
         userEmail.value = ""
         userRole.value = UserRole.PATIENT
+        therapyFor.value = TherapyFor.INDIVIDUAL
+        chatRoomId.value = null
     }
 }

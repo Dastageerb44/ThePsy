@@ -22,7 +22,9 @@ import org.psy.psy.domain.usecase.auth.SignUpUseCase
 import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
 import org.psy.psy.domain.usecase.auth.GetAllTherapistsUseCase
 import org.psy.psy.domain.usecase.auth.AssignTherapistUseCase
+import org.psy.psy.domain.usecase.auth.MatchTherapistUseCase
 import org.psy.psy.data.local.LocalStorageService
+import org.psy.psy.data.firebase.ChatService
 import org.psy.psy.session.UserSession
 
 /**
@@ -37,7 +39,9 @@ class AuthViewModel(
     private val updateUserQuestionnaireAnswersUseCase: UpdateUserQuestionnaireAnswersUseCase,
     private val getAllTherapistsUseCase: GetAllTherapistsUseCase,
     private val assignTherapistUseCase: AssignTherapistUseCase,
-    private val localStorageService: LocalStorageService
+    private val matchTherapistUseCase: MatchTherapistUseCase,
+    private val localStorageService: LocalStorageService,
+    private val chatService: ChatService
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AuthUiState())
@@ -248,14 +252,11 @@ class AuthViewModel(
                         // Determine therapy type from UserSession (set during therapy selection)
                         val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
                         
-                        // Assign a random therapist
-                        val assignedTherapistId = assignRandomTherapist(currentUser.uid)
-                        
-                        // Update the current user with the new questionnaire answers, therapy type, and assigned therapist
+                        // Update the current user with the new questionnaire answers and therapy type
+                        // Therapist matching will be handled in the matching screen
                         val updatedUser = currentUser.copy(
                             questionnaireAnswers = arrayFormatAnswers,
-                            therapyType = therapyType,
-                            assignedTherapist = assignedTherapistId
+                            therapyType = therapyType
                         )
                         _currentUser.value = updatedUser
                         
@@ -416,6 +417,55 @@ class AuthViewModel(
         }
         
         return QuestionnaireAnswers(answerPairs)
+    }
+    
+    /**
+     * Match patient with a therapist and create conversation
+     */
+    fun matchTherapist() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
+            try {
+                val currentUser = _currentUser.value
+                if (currentUser == null) {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = "User not logged in."
+                    )
+                    return@launch
+                }
+
+                val matchResult = matchTherapistUseCase(currentUser.uid)
+                
+                if (matchResult.isSuccess && matchResult.matchedTherapist != null && matchResult.conversation != null) {
+                    // Update user with matched therapist and conversation
+                    val updatedUser = currentUser.copy(
+                        assignedTherapist = matchResult.matchedTherapist.therapistId,
+                        conversationId = matchResult.conversation.conversationId
+                    )
+                    _currentUser.value = updatedUser
+                    localStorageService.saveUserData(updatedUser)
+                    
+                    // Save conversation ID to session for easy access
+                    UserSession.chatRoomId.value = matchResult.conversation.conversationId
+                    
+                    _uiState.value = _uiState.value.copy(isLoading = false, isSignInSuccess = true)
+                    println("✅ Therapist matched successfully: ${matchResult.matchedTherapist.displayName}")
+                    println("✅ Conversation created: ${matchResult.conversation.conversationId}")
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = matchResult.errorMessage ?: "Failed to match therapist"
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    errorMessage = "Error matching therapist: ${e.message}"
+                )
+                println("❌ Error matching therapist: ${e.message}")
+            }
+        }
     }
 }
 

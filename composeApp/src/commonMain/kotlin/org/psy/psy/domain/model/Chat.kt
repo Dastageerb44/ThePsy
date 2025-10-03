@@ -10,12 +10,12 @@ import org.psy.psy.utils.TimeProvider
 data class ChatMessage(
     val id: String,
     val conversationId: String,
-    val senderId: String,
-    val senderProfile: UserProfile? = null,
-    val content: String,
-    val messageType: MessageType = MessageType.TEXT,
+    val message: String,
     val timestamp: Long = TimeProvider.currentTimeMillis(),
+    val senderId: String,
+    val senderRole: org.psy.psy.data.models.UserRole,
     val isRead: Boolean = false,
+    val messageType: MessageType = MessageType.TEXT,
     val attachmentUrl: String? = null
 )
 
@@ -24,14 +24,15 @@ data class ChatMessage(
  */
 @Serializable
 data class Conversation(
-    val id: String,
-    val participantIds: List<String>,
-    val participants: List<UserProfile> = emptyList(),
+    val conversationId: String,
+    val therapistId: String,
+    val patientId: String,
     val lastMessage: ChatMessage? = null,
-    val lastActivity: Long = TimeProvider.currentTimeMillis(),
-    val unreadCount: Int = 0,
+    val lastSeen: Long = TimeProvider.currentTimeMillis(),
+    val createdAt: Long = TimeProvider.currentTimeMillis(),
     val isActive: Boolean = true,
-    val conversationType: ConversationType = ConversationType.DIRECT
+    val unreadCount: Int = 0,
+    val participants: List<UserProfile> = emptyList()
 )
 
 /**
@@ -69,6 +70,22 @@ enum class ConversationType {
     DIRECT,
     GROUP
 }
+
+/**
+ * Domain model for Therapist matching
+ * Represents a therapist that has been matched with a patient
+ */
+@Serializable
+data class MatchedTherapist(
+    val therapistId: String,
+    val displayName: String,
+    val email: String,
+    val profileImageUrl: String? = null,
+    val specialization: String? = null,
+    val experience: Int? = null,
+    val rating: Float? = null,
+    val matchedAt: Long = TimeProvider.currentTimeMillis()
+)
 
 /**
  * Chat state for UI

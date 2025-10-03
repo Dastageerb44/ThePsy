@@ -297,39 +297,42 @@ class FirebaseService {
 
     suspend fun getAllTherapists(): List<User> {
         return try {
-            // For now, return mock therapists since Firestore query syntax is not available
-            // TODO: Implement proper Firestore query when available
-            val mockTherapists = listOf(
-                User(
-                    uid = "therapist-1",
-                    email = "emily.smith@therapy.com",
-                    displayName = "Dr. Emily Smith",
-                    role = UserRole.THERAPIST,
-                    phoneNumber = "+1-555-0123",
-                    gender = "Female"
-                ),
-                User(
-                    uid = "therapist-2",
-                    email = "john.doe@therapy.com",
-                    displayName = "Dr. John Doe",
-                    role = UserRole.THERAPIST,
-                    phoneNumber = "+1-555-0124",
-                    gender = "Male"
-                ),
-                User(
-                    uid = "therapist-3",
-                    email = "sarah.wilson@therapy.com",
-                    displayName = "Dr. Sarah Wilson",
-                    role = UserRole.THERAPIST,
-                    phoneNumber = "+1-555-0125",
-                    gender = "Female"
-                )
-            )
+            println("🔥 [FIREBASE] Fetching therapists with where query...")
             
-            println("🔥 [REAL] Found ${mockTherapists.size} therapists (mock data)")
-            mockTherapists
+            // Use where query to filter therapists directly in Firestore
+            val snapshot = firestore.collection("users")
+                .where { "role" equalTo "THERAPIST" }
+                .get()
+            
+            val therapists = snapshot.documents.mapNotNull { document ->
+                try {
+                    val data = document.data<Map<String, Any>>() ?: return@mapNotNull null
+                    
+                    User(
+                        uid = document.id,
+                        email = data["email"] as? String ?: "",
+                        displayName = data["displayName"] as? String ?: "",
+                        role = UserRole.THERAPIST,
+                        phoneNumber = data["phoneNumber"] as? String,
+                        gender = data["gender"] as? String,
+                        genderOther = data["genderOther"] as? String,
+                        therapyType = data["therapyType"] as? String,
+                        questionnaireAnswers = null, // Therapists don't have questionnaire answers
+                        assignedTherapist = null, // Therapists don't have assigned therapists
+                        conversationId = null, // Will be set when they get matched
+                        isEmailVerified = data["isEmailVerified"] as? Boolean ?: false,
+                        createdAt = data["createdAt"] as? Long ?: TimeProvider.currentTimeMillis()
+                    )
+                } catch (e: Exception) {
+                    println("🔥 [FIREBASE ERROR] Failed to parse therapist document ${document.id}: ${e.message}")
+                    null
+                }
+            }
+            
+            println("🔥 [FIREBASE] Retrieved ${therapists.size} therapists using where query")
+            therapists
         } catch (e: Exception) {
-            println("🔥 [ERROR] Error getting therapists: ${e.message}")
+            println("🔥 [FIREBASE ERROR] Failed to get therapists: ${e.message}")
             emptyList()
         }
     }
@@ -540,5 +543,83 @@ class FirebaseService {
             println("🔥 [ERROR] Failed to parse questionnaire answers: ${e.message}")
             null
         }
+    }
+    
+    /**
+     * Save a conversation to Firestore
+     */
+    suspend fun saveConversation(conversation: org.psy.psy.domain.model.Conversation): Boolean {
+        return try {
+            val conversationData = mapOf(
+                "conversationId" to conversation.conversationId,
+                "therapistId" to conversation.therapistId,
+                "patientId" to conversation.patientId,
+                "lastMessage" to conversation.lastMessage?.let { message ->
+                    mapOf(
+                        "id" to message.id,
+                        "conversationId" to message.conversationId,
+                        "message" to message.message,
+                        "timestamp" to message.timestamp,
+                        "senderId" to message.senderId,
+                        "senderRole" to message.senderRole.name,
+                        "isRead" to message.isRead,
+                        "messageType" to message.messageType.name,
+                        "attachmentUrl" to message.attachmentUrl
+                    )
+                },
+                "lastSeen" to conversation.lastSeen,
+                "createdAt" to conversation.createdAt,
+                "isActive" to conversation.isActive,
+                "unreadCount" to conversation.unreadCount
+            )
+            
+            firestore.collection("conversations")
+                .document(conversation.conversationId)
+                .set(conversationData)
+            
+            println("🔥 [FIREBASE] Conversation saved: ${conversation.conversationId}")
+            true
+        } catch (e: Exception) {
+            println("🔥 [FIREBASE ERROR] Failed to save conversation: ${e.message}")
+            false
+        }
+    }
+    
+    /**
+     * Update user with assigned therapist and conversation ID
+     */
+    suspend fun updateUserTherapistAndConversation(
+        patientId: String,
+        therapistId: String,
+        conversationId: String
+    ): Boolean {
+        return try {
+            val updateData = mapOf(
+                "assignedTherapist" to therapistId,
+                "conversationId" to conversationId,
+                "updatedAt" to TimeProvider.currentTimeMillis()
+            )
+            
+            firestore.collection("users")
+                .document(patientId)
+                .update(updateData)
+            
+            println("🔥 [FIREBASE] User updated with therapist and conversation: $patientId")
+            true
+        } catch (e: Exception) {
+            println("🔥 [FIREBASE ERROR] Failed to update user: ${e.message}")
+            false
+        }
+    }
+    
+    /**
+     * Generate a generic document ID for Firestore
+     */
+    fun generateDocumentId(): String {
+        // Generate a UUID-like string for document ID
+        val chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+        val timestamp = TimeProvider.currentTimeMillis().toString()
+        val randomPart = (1..8).map { chars.random() }.joinToString("")
+        return "${timestamp}_${randomPart}"
     }
 }

@@ -437,8 +437,8 @@ private fun ChatMessageItem(
                     )
                     .padding(16.dp)
             ) {
-                Text(
-                    text = message.content,
+                        Text(
+                            text = message.message,
                     fontSize = 14.sp,
                     color = if (isCurrentUser) Color.White else Color(0xFF383838),
                     lineHeight = 20.sp,

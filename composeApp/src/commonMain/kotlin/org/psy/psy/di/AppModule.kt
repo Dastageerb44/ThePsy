@@ -9,6 +9,7 @@ import org.koin.dsl.module
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.data.firebase.FirebaseService
 import org.psy.psy.data.firebase.ChatService
+import org.psy.psy.domain.usecase.chat.GetUserProfileUseCase
 import org.psy.psy.data.repository.AuthRepositoryFirebase
 import org.psy.psy.data.repository.ChatRepositoryFirebase
 import org.psy.psy.data.repository.MoodTrackerRepositoryImpl
@@ -25,6 +26,7 @@ import org.psy.psy.domain.usecase.auth.CheckEmailVerificationUseCase
 import org.psy.psy.domain.usecase.auth.VerifyEmailStatusUseCase
 import org.psy.psy.domain.usecase.auth.GetAllTherapistsUseCase
 import org.psy.psy.domain.usecase.auth.AssignTherapistUseCase
+import org.psy.psy.domain.usecase.auth.MatchTherapistUseCase
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.patient.mood_tracker.MoodTrackerViewModel
 import org.psy.psy.presentation.screens.chat.ChatViewModel
@@ -33,7 +35,7 @@ val appModule = module {
     
     // Firebase Services
     single<FirebaseService> { FirebaseService() }
-    single<ChatService> { ChatService(get()) }
+    single<ChatService> { ChatService() }
     
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }
@@ -81,10 +83,12 @@ val appModule = module {
     single<VerifyEmailStatusUseCase> { VerifyEmailStatusUseCase(get()) }
     single<GetAllTherapistsUseCase> { GetAllTherapistsUseCase(get()) }
     single<AssignTherapistUseCase> { AssignTherapistUseCase(get()) }
+    single<MatchTherapistUseCase> { MatchTherapistUseCase(get()) }
+    single<GetUserProfileUseCase> { GetUserProfileUseCase(get()) }
     
     // Presentation Layer
-    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
-    single<ChatViewModel> { ChatViewModel(get()) }
+    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    single<ChatViewModel> { ChatViewModel(get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
 
 }

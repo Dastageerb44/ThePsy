@@ -24,7 +24,6 @@ enum class NavigationScreen(val route: String) {
     
     // Dashboard Screens (Main entry points for each role)
     THERAPIST_DASHBOARD("therapist_dashboard"),
-    CLIENT_DASHBOARD("client_dashboard"),
     ADMIN_DASHBOARD("admin_dashboard"),
     
     // Patient Bottom Navigation Routes
@@ -33,6 +32,9 @@ enum class NavigationScreen(val route: String) {
     PATIENT_CHAT("patient_chat"),
     PATIENT_NOTIFICATION("patient_notification"),
     PATIENT_MOOD_TRACKER("patient_mood_tracker"),
+    
+    // Matching Route
+    THERAPIST_MATCHING("therapist_matching"),
     
     // Therapist Bottom Navigation Routes
     THERAPIST_SESSIONS("therapist_sessions"),
