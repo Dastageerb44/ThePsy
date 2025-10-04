@@ -1,5 +1,6 @@
 package org.psy.psy.di
 
+import dev.gitlive.firebase.Firebase
 import io.ktor.client.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.plugins.logging.*
@@ -22,19 +23,18 @@ import org.psy.psy.domain.usecase.auth.SignInUseCase
 import org.psy.psy.domain.usecase.auth.SignUpUseCase
 import org.psy.psy.domain.usecase.auth.UpdateUserQuestionnaireAnswersUseCase
 import org.psy.psy.domain.usecase.auth.SendEmailVerificationUseCase
-import org.psy.psy.domain.usecase.auth.CheckEmailVerificationUseCase
 import org.psy.psy.domain.usecase.auth.VerifyEmailStatusUseCase
-import org.psy.psy.domain.usecase.auth.GetAllTherapistsUseCase
-import org.psy.psy.domain.usecase.auth.AssignTherapistUseCase
 import org.psy.psy.domain.usecase.auth.MatchTherapistUseCase
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.patient.mood_tracker.MoodTrackerViewModel
 import org.psy.psy.presentation.screens.chat.ChatViewModel
+import kotlin.math.sin
 
 val appModule = module {
     
     // Firebase Services
-    single<FirebaseService> { FirebaseService() }
+    single<Firebase> { Firebase }
+    single<FirebaseService> { FirebaseService(get()) }
     single<ChatService> { ChatService() }
     
     // Local Storage (Settings is provided by platform modules)
@@ -79,15 +79,12 @@ val appModule = module {
     single<LogoutUseCase> { LogoutUseCase(get()) }
     single<UpdateUserQuestionnaireAnswersUseCase> { UpdateUserQuestionnaireAnswersUseCase(get()) }
     single<SendEmailVerificationUseCase> { SendEmailVerificationUseCase(get()) }
-    single<CheckEmailVerificationUseCase> { CheckEmailVerificationUseCase(get()) }
     single<VerifyEmailStatusUseCase> { VerifyEmailStatusUseCase(get()) }
-    single<GetAllTherapistsUseCase> { GetAllTherapistsUseCase(get()) }
-    single<AssignTherapistUseCase> { AssignTherapistUseCase(get()) }
-    single<MatchTherapistUseCase> { MatchTherapistUseCase(get()) }
+    single<MatchTherapistUseCase> { MatchTherapistUseCase(get(), get(), get()) }
     single<GetUserProfileUseCase> { GetUserProfileUseCase(get()) }
     
     // Presentation Layer
-    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get(), get(), get(), get()) }
+    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
     single<ChatViewModel> { ChatViewModel(get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
 

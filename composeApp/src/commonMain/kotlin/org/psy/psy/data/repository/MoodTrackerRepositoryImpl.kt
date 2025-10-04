@@ -41,22 +41,8 @@ class MoodTrackerRepositoryImpl(
     
     override suspend fun getMoodTrackerData(userId: String): Result<MoodTrackerData> {
         return try {
-            val documents = firebaseService.getMoodEntries(userId)
-            
-            val moodEntries = documents.mapNotNull { doc ->
-                try {
-                    MoodEntry(
-                        id = doc["id"] as? String ?: "",
-                        userId = doc["userId"] as? String ?: "",
-                        moodType = doc["moodType"] as? String ?: "",
-                        date = doc["date"] as? String ?: "",
-                        timestamp = doc["timestamp"] as? Long ?: 0L
-                    )
-                } catch (e: Exception) {
-                    null
-                }
-            }
-            
+            val moodEntries = firebaseService.getMoodEntries(userId)
+
             val currentMood = moodEntries.firstOrNull()
             val weeklyMoods = moodEntries.take(7)
             
@@ -67,30 +53,6 @@ class MoodTrackerRepositoryImpl(
                     weeklyMoods = weeklyMoods
                 )
             )
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-    
-    override suspend fun getWeeklyMoods(userId: String): Result<List<MoodEntry>> {
-        return try {
-            val documents = firebaseService.getMoodEntries(userId)
-            
-            val moodEntries = documents.mapNotNull { doc ->
-                try {
-                    MoodEntry(
-                        id = doc["id"] as? String ?: "",
-                        userId = doc["userId"] as? String ?: "",
-                        moodType = doc["moodType"] as? String ?: "",
-                        date = doc["date"] as? String ?: "",
-                        timestamp = doc["timestamp"] as? Long ?: 0L
-                    )
-                } catch (e: Exception) {
-                    null
-                }
-            }
-            
-            Result.success(moodEntries.take(7))
         } catch (e: Exception) {
             Result.failure(e)
         }

@@ -16,7 +16,6 @@ enum class NavigationScreen(val route: String) {
     THERAPY_FOR("therapy_for"),
     LOGIN("login"),
     SIGNUP("signup"),
-    EMAIL_VERIFICATION("email_verification"),
     
     // Onboarding Screens
     ONBOARDING("onboarding"),
@@ -52,37 +51,5 @@ enum class NavigationScreen(val route: String) {
     SETTINGS("settings"),
     TERMS("terms"),
     PRIVACY("privacy");
-    
-    companion object {
-        /**
-         * Creates a route with parameters for screens that require them
-         */
-        fun createRouteWithParams(screen: NavigationScreen, vararg params: String): String {
-            return when (screen) {
-                LOGIN -> "${screen.route}/${params.getOrNull(0) ?: ""}"
-                SIGNUP -> "${screen.route}/${params.getOrNull(0) ?: ""}"
-                EMAIL_VERIFICATION -> "${screen.route}/${params.getOrNull(0) ?: ""}/${params.getOrNull(1) ?: ""}"
-                else -> screen.route
-            }
-        }
-        
-        /**
-         * Gets the base route without parameters
-         */
-        fun getBaseRoute(screen: NavigationScreen): String {
-            return screen.route
-        }
-        
-        /**
-         * Creates parameterized route patterns for navigation graph
-         */
-        fun createRoutePattern(screen: NavigationScreen): String {
-            return when (screen) {
-                LOGIN -> "${screen.route}/{role}"
-                SIGNUP -> "${screen.route}/{role}"
-                EMAIL_VERIFICATION -> "${screen.route}/{email}/{role}"
-                else -> screen.route
-            }
-        }
-    }
+
 }

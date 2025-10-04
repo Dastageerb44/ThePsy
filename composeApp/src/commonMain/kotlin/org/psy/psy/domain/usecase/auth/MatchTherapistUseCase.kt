@@ -1,21 +1,22 @@
 package org.psy.psy.domain.usecase.auth
 
+import org.psy.psy.data.firebase.ChatService
+import org.psy.psy.data.firebase.Conversation
 import org.psy.psy.data.firebase.FirebaseService
+import org.psy.psy.data.local.LocalStorageService
+import org.psy.psy.data.repository.ChatRepositoryFirebase
 import org.psy.psy.domain.model.MatchedTherapist
-import org.psy.psy.domain.model.Conversation
-import org.psy.psy.data.models.UserRole
+import org.psy.psy.domain.repository.ChatRepository
 import org.psy.psy.utils.TimeProvider
 
 class MatchTherapistUseCase(
-    private val firebaseService: FirebaseService
+    private val firebaseService: FirebaseService,
+    private val localStorageService: LocalStorageService,
+    private val chatRepository: ChatRepositoryFirebase
 ) {
-    /**
-     * Match a patient with a random therapist
-     * Returns the matched therapist and creates a conversation
-     */
+
     suspend operator fun invoke(patientId: String): MatchResult {
         return try {
-            // Get all therapists from Firestore
             val therapists = firebaseService.getAllTherapists()
             
             if (therapists.isEmpty()) {
@@ -27,40 +28,32 @@ class MatchTherapistUseCase(
             
             // Randomly select a therapist
             val randomTherapist = therapists.random()
-            
-            // Create conversation with generic document ID
-            val conversationId = firebaseService.generateDocumentId()
-            val conversation = Conversation(
-                conversationId = conversationId,
-                therapistId = randomTherapist.uid,
-                patientId = patientId,
-                createdAt = TimeProvider.currentTimeMillis()
-            )
-            
-            // Save conversation to Firestore
-            val conversationSaved = firebaseService.saveConversation(conversation)
+
+            val conversationSaved = chatRepository.createConversation(randomTherapist.uid?:"", patientId)
             if (!conversationSaved) {
                 return MatchResult(
                     isSuccess = false,
                     errorMessage = "Failed to save conversation"
                 )
             }
-            
-            // Create matched therapist object
+
             val matchedTherapist = MatchedTherapist(
-                therapistId = randomTherapist.uid,
-                displayName = randomTherapist.displayName,
-                email = randomTherapist.email,
+                therapistId = randomTherapist.uid?:"",
+                displayName = randomTherapist.displayName?:"",
+                email = randomTherapist.email?:"",
                 profileImageUrl = null, // Will be loaded separately if needed
-                specialization = null, // Will be added to User model if needed
-                experience = null,
-                rating = null
+                specialization = "General Therapy", // Hardcoded as requested
+                experience = 5, // Hardcoded as requested
+                rating = 4.8f // Hardcoded as requested
             )
+            
+
+            localStorageService.saveMatchedTherapist(matchedTherapist)
             
             // Update patient's assigned therapist and conversation ID
             val updateSuccess = firebaseService.updateUserTherapistAndConversation(
                 patientId = patientId,
-                therapistId = randomTherapist.uid,
+                therapistId = randomTherapist.uid?:"",
                 conversationId = conversationId
             )
             

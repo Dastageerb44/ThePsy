@@ -6,6 +6,7 @@ import com.russhwolf.settings.set
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.psy.psy.domain.model.User
+import org.psy.psy.domain.model.MatchedTherapist
 
 /**
  * Local storage service for managing user authentication data
@@ -15,10 +16,10 @@ class LocalStorageService(private val settings: Settings) {
     
     companion object {
         private const val KEY_USER_DATA = "user_data"
-        private const val KEY_IS_LOGGED_IN = "is_logged_in"
         private const val KEY_USER_EMAIL = "user_email"
         private const val KEY_USER_UID = "user_uid"
         private const val KEY_LANGUAGE_PREFERENCE = "language_preference"
+        private const val KEY_MATCHED_THERAPIST = "matched_therapist"
     }
     
     private val json = Json {
@@ -33,9 +34,6 @@ class LocalStorageService(private val settings: Settings) {
         try {
             val userJson = json.encodeToString(user)
             settings.putString(KEY_USER_DATA, userJson)
-            settings.putString(KEY_USER_EMAIL, user.email)
-            settings.putString(KEY_USER_UID, user.uid)
-            settings.putBoolean(KEY_IS_LOGGED_IN, true)
         } catch (e: Exception) {
             println("Error saving user data: ${e.message}")
         }
@@ -54,23 +52,33 @@ class LocalStorageService(private val settings: Settings) {
             null
         }
     }
+
     
-    fun getUserEmail(): String? {
-        return settings.getStringOrNull(KEY_USER_EMAIL)
+    // Therapist info management
+    fun saveMatchedTherapist(therapist: MatchedTherapist) {
+        try {
+            val therapistJson = json.encodeToString(therapist)
+            settings.putString(KEY_MATCHED_THERAPIST, therapistJson)
+        } catch (e: Exception) {
+            println("❌ Error saving matched therapist: ${e.message}")
+        }
     }
     
-    fun getUserUid(): String? {
-        return settings.getStringOrNull(KEY_USER_UID)
-    }
-    
-    fun isLoggedIn(): Boolean {
-        return settings.getBooleanOrNull(KEY_IS_LOGGED_IN) ?: false
+    fun getMatchedTherapist(): MatchedTherapist? {
+        return try {
+            val therapistJson: String? = settings.getStringOrNull(KEY_MATCHED_THERAPIST)
+            if (therapistJson != null) {
+                json.decodeFromString<MatchedTherapist>(therapistJson)
+            } else {
+                null
+            }
+        } catch (e: Exception) {
+            println("❌ Error retrieving matched therapist: ${e.message}")
+            null
+        }
     }
     
     // Session management
-    fun setLoggedIn(isLoggedIn: Boolean) {
-        settings.putBoolean(KEY_IS_LOGGED_IN, isLoggedIn)
-    }
     
     // Language preference management
     fun saveLanguagePreference(languageCode: String) {
@@ -84,25 +92,9 @@ class LocalStorageService(private val settings: Settings) {
     // Clear all data (logout)
     fun clearAllData() {
         settings.remove(KEY_USER_DATA)
-        settings.remove(KEY_IS_LOGGED_IN)
         settings.remove(KEY_USER_EMAIL)
         settings.remove(KEY_USER_UID)
-        // Note: We keep language preference even after logout
-        // settings.remove(KEY_LANGUAGE_PREFERENCE)
+        settings.remove(KEY_MATCHED_THERAPIST)
     }
-    
-    // Check if user session is valid
-    fun hasValidSession(): Boolean {
-        return isLoggedIn() && getUserData() != null
-    }
-    
-    // Get all stored keys for debugging (not available on all platforms)
-    fun getAllKeys(): Set<String> {
-        return try {
-            settings.keys
-        } catch (e: Exception) {
-            // Fallback for platforms that don't support keys property
-            emptySet()
-        }
-    }
+
 }

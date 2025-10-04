@@ -21,11 +21,11 @@ class GetUserProfileUseCase(
             val user = firebaseService.getUserFromFirestore(userId)
             user?.let { 
                 UserProfile(
-                    uid = it.uid,
-                    displayName = it.displayName,
-                    email = it.email,
+                    uid = it.uid?:"",
+                    displayName = it.displayName?:"",
+                    email = it.email?:"",
                     profileImageUrl = null, // Not available in User model
-                    role = it.role,
+                    role = it.getRole(),
                     isOnline = false, // Default value
                     lastSeen = null, // Not available in User model
                     bio = null // Not available in User model

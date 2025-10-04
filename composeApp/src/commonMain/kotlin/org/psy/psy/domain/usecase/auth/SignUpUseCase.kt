@@ -9,9 +9,6 @@ class SignUpUseCase(private val authRepository: AuthRepository) {
     suspend operator fun invoke(userData: RegisterUserData): AuthResult {
         if (!isValidEmail(userData.email)) {
             return AuthResult(
-                user = null,
-                idToken = null,
-                refreshToken = null,
                 isSuccess = false,
                 errorMessage = "Invalid email format"
             )
@@ -19,9 +16,6 @@ class SignUpUseCase(private val authRepository: AuthRepository) {
         
         if (!isValidPassword(userData.password)) {
             return AuthResult(
-                user = null,
-                idToken = null,
-                refreshToken = null,
                 isSuccess = false,
                 errorMessage = "Password must be at least 6 characters"
             )
@@ -29,9 +23,6 @@ class SignUpUseCase(private val authRepository: AuthRepository) {
         
         if (userData.name.isBlank()) {
             return AuthResult(
-                user = null,
-                idToken = null,
-                refreshToken = null,
                 isSuccess = false,
                 errorMessage = "Name cannot be empty"
             )
@@ -41,14 +32,9 @@ class SignUpUseCase(private val authRepository: AuthRepository) {
         return try {
             val result = authRepository.signUp(userData)
 
-            if (result.isSuccess && result.user != null) {
+            if (result.isSuccess) {
                 val emailSent = authRepository.sendEmailVerification()
-                if (emailSent) {
-                    println("✅ Email verification sent successfully to ${result.user.email}")
-                } else {
-                    println("⚠️ Failed to send email verification to ${result.user.email}")
-                }
-                
+
                 // Mark that email verification is required
                 return result.copy(
                     requiresEmailVerification = true,
@@ -59,9 +45,6 @@ class SignUpUseCase(private val authRepository: AuthRepository) {
             result
         } catch (e: Exception) {
             AuthResult(
-                user = null,
-                idToken = null,
-                refreshToken = null,
                 isSuccess = false,
                 errorMessage = e.message ?: "Registration failed"
             )

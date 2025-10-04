@@ -83,8 +83,7 @@ fun SignUpScreen(
     var isPasswordVisible by remember { mutableStateOf(false) }
     var isConfirmPasswordVisible by remember { mutableStateOf(false) }
     var isTermsAccepted by remember { mutableStateOf(false) }
-    
-    // Gender selection
+
     var selectedGender by remember { mutableStateOf("") }
     var genderOtherText by remember { mutableStateOf("") }
     
@@ -551,6 +550,36 @@ fun SignUpScreen(
                 ) {
                     Text(
                         text = "OK",
+                        color = PrimaryColor,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        )
+    }
+
+    if (uiState.isSignUpSuccess) {
+        AlertDialog(
+            onDismissRequest = { onLoginClick() }, // Also navigates to login when dismissing by clicking outside
+            title = {
+                Text(
+                    text = "Signup Successful",
+                    fontWeight = FontWeight.Bold,
+                    color = SecondaryColor
+                )
+            },
+            text = {
+                Text(
+                    text = "Your account has been created successfully. Please log in to continue.",
+                    color = Color.Black
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { onLoginClick() }
+                ) {
+                    Text(
+                        text = "Log In",
                         color = PrimaryColor,
                         fontWeight = FontWeight.Bold
                     )

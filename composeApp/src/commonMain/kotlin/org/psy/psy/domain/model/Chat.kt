@@ -1,5 +1,6 @@
 package org.psy.psy.domain.model
 
+import dev.gitlive.firebase.firestore.Timestamp
 import kotlinx.serialization.Serializable
 import org.psy.psy.utils.TimeProvider
 
@@ -14,45 +15,11 @@ data class ChatMessage(
     val timestamp: Long = TimeProvider.currentTimeMillis(),
     val senderId: String,
     val senderRole: org.psy.psy.data.models.UserRole,
-    val isRead: Boolean = false,
     val messageType: MessageType = MessageType.TEXT,
     val attachmentUrl: String? = null
 )
 
-/**
- * Domain model for Conversation
- */
-@Serializable
-data class Conversation(
-    val conversationId: String,
-    val therapistId: String,
-    val patientId: String,
-    val lastMessage: ChatMessage? = null,
-    val lastSeen: Long = TimeProvider.currentTimeMillis(),
-    val createdAt: Long = TimeProvider.currentTimeMillis(),
-    val isActive: Boolean = true,
-    val unreadCount: Int = 0,
-    val participants: List<UserProfile> = emptyList()
-)
 
-/**
- * Domain model for User Profile (for chat display)
- */
-@Serializable
-data class UserProfile(
-    val uid: String,
-    val displayName: String,
-    val email: String,
-    val profileImageUrl: String? = null,
-    val role: org.psy.psy.data.models.UserRole,
-    val isOnline: Boolean = false,
-    val lastSeen: Long? = null,
-    val bio: String? = null
-)
-
-/**
- * Message types supported in chat
- */
 @Serializable
 enum class MessageType {
     TEXT,
@@ -87,25 +54,9 @@ data class MatchedTherapist(
     val matchedAt: Long = TimeProvider.currentTimeMillis()
 )
 
-/**
- * Chat state for UI
- */
-@Serializable
-data class ChatState(
-    val conversations: List<Conversation> = emptyList(),
-    val currentConversation: Conversation? = null,
-    val messages: List<ChatMessage> = emptyList(),
-    val isLoading: Boolean = false,
-    val errorMessage: String? = null,
-    val isConnected: Boolean = false
-)
-
-/**
- * Result wrapper for chat operations
- */
-@Serializable
-data class ChatResult<T>(
-    val data: T? = null,
-    val isSuccess: Boolean,
-    val errorMessage: String? = null
+data class Conversation(
+    val id: String,
+    val occupants: List<String>,
+    val lastMessage: ChatMessage? = null,
+    val createdAt: Timestamp = Timestamp.now()
 )

@@ -2,6 +2,7 @@ package org.psy.psy.data.repository
 
 import kotlinx.coroutines.flow.Flow
 import org.psy.psy.data.firebase.ChatService
+import org.psy.psy.data.firebase.Conversation
 import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.model.Conversation
 import org.psy.psy.domain.repository.ChatRepository
@@ -25,8 +26,5 @@ class ChatRepositoryFirebase(
     override suspend fun createConversation(therapistId: String, patientId: String): String? {
         return chatService.createConversation(therapistId, patientId)
     }
-    
-    override suspend fun markMessagesAsRead(conversationId: String, userId: String): Boolean {
-        return chatService.markMessagesAsRead(conversationId, userId)
-    }
 }
+
