@@ -19,6 +19,7 @@ interface AuthRepository {
     suspend fun getUserFromFirestore(uid: String): User?
     suspend fun updateUserQuestionnaireAnswers(uid: String, answers: QuestionnaireAnswers): Boolean
     suspend fun getCurrentUser(): FirebaseUser?
+    suspend fun getUserById(therapistId: String): User?
 
     suspend fun getUser() : User?
 }

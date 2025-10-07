@@ -165,20 +165,23 @@ class AuthViewModel(
 
                     val arrayFormatAnswers = convertAnswersToArrayFormat(answers, QuestionnaireData.questions)
 
-                    val success = updateUserQuestionnaireAnswersUseCase(currentUser.uid, arrayFormatAnswers)
+                    currentUser.uid?.let {
+                        val success = updateUserQuestionnaireAnswersUseCase(currentUser.uid, arrayFormatAnswers)
 
-                    if (success) {
-                        val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
-                        
-                        val updatedUser = currentUser.copy(
-                            questionnaireAnswers = arrayFormatAnswers,
-                            therapyType = therapyType
-                        )
-                        _currentUser.value = updatedUser
-                        
-                        localStorageService.saveUserData(updatedUser)
+                        if (success) {
+                            val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
 
+                            val updatedUser = currentUser.copy(
+                                questionnaireAnswers = arrayFormatAnswers,
+                                therapyType = therapyType
+                            )
+                            _currentUser.value = updatedUser
+
+                            localStorageService.saveUserData(updatedUser)
+
+                        }
                     }
+
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -257,25 +260,29 @@ class AuthViewModel(
                     return@launch
                 }
 
-                val matchResult = matchTherapistUseCase(currentUser.uid)
-                
-                if (matchResult.isSuccess && matchResult.matchedTherapist != null && matchResult.conversation != null) {
-                    val updatedUser = currentUser.copy(
-                        assignedTherapist = matchResult.matchedTherapist.therapistId,
-                        conversationId = matchResult.conversation.conversationId
-                    )
-                    _currentUser.value = updatedUser
-                    localStorageService.saveUserData(updatedUser)
+                currentUser.uid?.let {
+                    val matchResult = matchTherapistUseCase(currentUser.uid)
 
-                    UserSession.chatRoomId.value = matchResult.conversation.conversationId
-                    
-                    _uiState.value = _uiState.value.copy(isLoading = false, isSignInSuccess = true)
-                } else {
-                    _uiState.value = _uiState.value.copy(
-                        isLoading = false,
-                        errorMessage = matchResult.errorMessage ?: "Failed to match therapist"
-                    )
+                    if (matchResult.isSuccess && matchResult.matchedTherapist != null && matchResult.conversation != null) {
+                        val updatedUser = currentUser.copy(
+                            assignedTherapist = matchResult.matchedTherapist.assignedTherapist,
+                            conversationId = matchResult.conversation
+                        )
+                        _currentUser.value = updatedUser
+                        localStorageService.saveUserData(updatedUser)
+
+                        UserSession.chatRoomId.value = matchResult.conversation
+
+                        _uiState.value = _uiState.value.copy(isLoading = false, isSignInSuccess = true)
+                    } else {
+                        _uiState.value = _uiState.value.copy(
+                            isLoading = false,
+                            errorMessage = matchResult.errorMessage ?: "Failed to match therapist"
+                        )
+                    }
                 }
+
+
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,

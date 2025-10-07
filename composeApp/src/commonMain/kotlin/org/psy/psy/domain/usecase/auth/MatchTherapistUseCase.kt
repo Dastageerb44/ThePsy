@@ -1,11 +1,11 @@
 package org.psy.psy.domain.usecase.auth
 
 import org.psy.psy.data.firebase.ChatService
-import org.psy.psy.data.firebase.Conversation
 import org.psy.psy.data.firebase.FirebaseService
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.data.repository.ChatRepositoryFirebase
-import org.psy.psy.domain.model.MatchedTherapist
+import org.psy.psy.domain.model.Conversation
+import org.psy.psy.domain.model.User
 import org.psy.psy.domain.repository.ChatRepository
 import org.psy.psy.utils.TimeProvider
 
@@ -25,36 +25,24 @@ class MatchTherapistUseCase(
                     errorMessage = "No therapists available for matching"
                 )
             }
-            
-            // Randomly select a therapist
+
             val randomTherapist = therapists.random()
 
             val conversationSaved = chatRepository.createConversation(randomTherapist.uid?:"", patientId)
-            if (!conversationSaved) {
+            if (conversationSaved?.isEmpty() == true) {
                 return MatchResult(
                     isSuccess = false,
                     errorMessage = "Failed to save conversation"
                 )
             }
 
-            val matchedTherapist = MatchedTherapist(
-                therapistId = randomTherapist.uid?:"",
-                displayName = randomTherapist.displayName?:"",
-                email = randomTherapist.email?:"",
-                profileImageUrl = null, // Will be loaded separately if needed
-                specialization = "General Therapy", // Hardcoded as requested
-                experience = 5, // Hardcoded as requested
-                rating = 4.8f // Hardcoded as requested
-            )
-            
 
-            localStorageService.saveMatchedTherapist(matchedTherapist)
-            
-            // Update patient's assigned therapist and conversation ID
+            localStorageService.saveMatchedTherapist(randomTherapist)
+
             val updateSuccess = firebaseService.updateUserTherapistAndConversation(
                 patientId = patientId,
                 therapistId = randomTherapist.uid?:"",
-                conversationId = conversationId
+                conversationId = conversationSaved ?: ""
             )
             
             if (!updateSuccess) {
@@ -66,8 +54,8 @@ class MatchTherapistUseCase(
             
             MatchResult(
                 isSuccess = true,
-                matchedTherapist = matchedTherapist,
-                conversation = conversation
+                matchedTherapist = randomTherapist,
+                conversation = conversationSaved ?: ""
             )
             
         } catch (e: Exception) {
@@ -81,7 +69,7 @@ class MatchTherapistUseCase(
 
 data class MatchResult(
     val isSuccess: Boolean,
-    val matchedTherapist: MatchedTherapist? = null,
-    val conversation: Conversation? = null,
+    val matchedTherapist: User? = null,
+    val conversation: String? = null,
     val errorMessage: String? = null
 )

@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.patient
+package org.psy.psy.presentation.screens.patient.home
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*

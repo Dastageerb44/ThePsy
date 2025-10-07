@@ -46,6 +46,7 @@ import org.psy.psy.presentation.screens.matching.TherapistMatchingScreen
 import org.psy.psy.presentation.screens.TermsScreen
 import org.psy.psy.presentation.screens.PrivacyScreen
 import org.psy.psy.presentation.components.navigation.*
+import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
 import org.psy.psy.session.UserSession
 
 @Composable
@@ -149,37 +150,20 @@ fun App() {
 
                     UserRole.PATIENT -> {
                         UserSession.userRole.value = UserRole.PATIENT
-                        // Sequential checks: questionnaire → therapist → conversation → home
                         val hasCompletedQuestionnaire = currentUser!!.questionnaireAnswers != null
                         val hasTherapyType = !currentUser!!.therapyType.isNullOrEmpty()
                         val hasAssignedTherapist = !currentUser!!.assignedTherapist.isNullOrEmpty()
                         val hasConversationId = !currentUser!!.conversationId.isNullOrEmpty()
 
                         when {
-                            !hasCompletedQuestionnaire -> {
-                                // User hasn't completed questionnaire, go to questionnaire
-                                navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) {
+                            !hasCompletedQuestionnaire || !hasTherapyType -> {
+                              navController.navigate(NavigationScreen.GET_TO_KNOW_SCREEN.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
                             }
 
-                            !hasTherapyType -> {
-                                // User completed questionnaire but no therapy type, go to therapy selection
-                                navController.navigate(NavigationScreen.THERAPY_FOR.route) {
-                                    popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
-                                }
-                            }
-
-                            !hasAssignedTherapist -> {
+                            !hasAssignedTherapist || !hasConversationId -> {
                                 // User completed questionnaire and therapy type but no therapist, go to matching
-                                navController.navigate(NavigationScreen.THERAPIST_MATCHING.route) {
-                                    popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
-                                }
-                            }
-
-                            !hasConversationId -> {
-                                // User has therapist but no conversation, create one and go to home
-                                // This will be handled by the matching screen
                                 navController.navigate(NavigationScreen.THERAPIST_MATCHING.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
@@ -422,17 +406,10 @@ fun App() {
                         PatientCalendarScreen()
                     }
 
-                    composable(NavigationScreen.PATIENT_CHAT.route) {
-                        // Patient chat will be handled by the matching flow
-                        // This will be updated to use the new conversation system
+                    composable(NavigationScreen.CONSULTATION_ROOM.route) {
                         ConsultationRoomScreen(
                             chatRoomId = UserSession.chatRoomId.value ?: "",
-                            otherParticipant = User(
-                                uid = currentUser?.assignedTherapist ?: "",
-                                email = "therapist@example.com",
-                                displayName = "Dr. Emily Smith",
-                                role = UserRole.THERAPIST.name
-                            ),
+                            otherParticipant = UserSession.user.value,
                             onBackClick = { navController.navigate(NavigationScreen.PATIENT_HOME.route) }
                         )
                     }
@@ -457,27 +434,14 @@ fun App() {
                     composable(NavigationScreen.THERAPIST_CHATS.route) {
                         TherapistChatsScreen(
                             onNavigateToChat = { chatRoomId ->
-                                navController.navigate("${NavigationScreen.THERAPIST_CONSULTATION_ROOM.route}/$chatRoomId")
+                                UserSession.chatRoomId.value = chatRoomId
+                                navController.navigate("${NavigationScreen.CONSULTATION_ROOM.route}")
                             }
                         )
                     }
 
                     composable(NavigationScreen.THERAPIST_NOTIFICATION.route) {
                         TherapistNotificationScreen()
-                    }
-
-                    composable("${NavigationScreen.THERAPIST_CONSULTATION_ROOM.route}/{chatRoomId}") { backStackEntry ->
-                        val chatRoomId = backStackEntry.arguments?.getString("chatRoomId") ?: ""
-                        ConsultationRoomScreen(
-                            chatRoomId = chatRoomId,
-                            otherParticipant = User(
-                                uid = "patient-1",
-                                email = "patient@example.com",
-                                displayName = "Mary Johnson",
-                                role = UserRole.PATIENT.name
-                            ),
-                            onBackClick = { navController.navigate(NavigationScreen.THERAPIST_CHATS.route) }
-                        )
                     }
 
                     // Admin Routes

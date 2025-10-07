@@ -191,8 +191,8 @@ class FirebaseService(private val firebase: Firebase) {
 
         } catch (e: Exception) {
             println("🔥 [ERROR] Error getting mood entries from Firestore: ${e.message}")
-            e.printStackTrace() // Log the full stack trace for better debugging.
-            emptyList() // This is correct: return an empty list on failure.
+            e.printStackTrace()
+            emptyList()
         }
     }
 
@@ -210,6 +210,31 @@ class FirebaseService(private val firebase: Firebase) {
         }
     }
 
+    suspend fun getTherapistPatients(therapistId: String) : List<User> {
+        return try {
+
+            val snapshot = firestore().collection("users")
+                .where { "assignedTherapist" equalTo therapistId }
+             //   .orderBy("createdAt", Direction.DESCENDING)
+                .get()
+
+            val moodEntries = snapshot.documents.mapNotNull { document ->
+                try {
+                    document.data<User>()
+                } catch (e: Exception) {
+                    null // If a single document fails to parse, skip it and return null.
+                }
+            }
+
+            return moodEntries // FIX: Added the missing return statement.
+
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error getting mood entries from Firestore: ${e.message}")
+            e.printStackTrace() // Log the full stack trace for better debugging.
+            emptyList() // This is correct: return an empty list on failure.
+        }
+
+    }
 
     suspend fun updateUserQuestionnaireAnswers(
         userId: String,

@@ -1,12 +1,13 @@
 package org.psy.psy.data.repository
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
 import org.psy.psy.data.firebase.FirebaseService
 import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.domain.model.User
 import org.psy.psy.domain.model.AuthResult
 import org.psy.psy.domain.model.RegisterUserData
-import org.psy.psy.domain.model.QuestionnaireAnswers
-import org.psy.psy.domain.model.MatchedTherapist
 import org.psy.psy.domain.repository.AuthRepository
 import org.psy.psy.data.models.UserRole
 
@@ -25,53 +26,30 @@ class AuthRepositoryFirebase(
     override suspend fun getCurrentUser() = firebaseService.auth().currentUser
 
     override suspend fun signIn(email: String, password: String): AuthResult {
-        return try {
+        try {
             val authResult = firebaseService.signInUser(email, password)
-
-            if (authResult.isSuccess) {
-                firebaseService.auth().currentUser?.uid?.let { uid ->
-                    val user = firebaseService.getUserFromFirestore(uid)
-                    if (user != null) {
-                        localStorageService.saveUserData(user)
-                        if (user.getRole() == UserRole.PATIENT) {
-                            fetchTherapistInfoIfMissing(user)
-                            AuthResult(
-                                isSuccess = true,
-                                errorMessage = "Login successful"
-                            )
-                        } else {
-                            AuthResult(
-                                isSuccess = true,
-                                errorMessage = "Login successful"
-                            )
-                        }
-                        android.util.Log.d("1234", "getUserFromFirestore: "+user.questionnaireAnswers.toString())
-
-                    } else {
-                        AuthResult(
-                            isSuccess = false,
-                            errorMessage = "No user found"
-                        )
-                    }
-
-                } ?: run {
-                    AuthResult(
-                        isSuccess = false,
-                        errorMessage = "No user found"
-                    )
-                }
-
-            } else {
-                AuthResult(
-                    isSuccess = false,
-                    errorMessage = "Sign in failed: ${authResult.errorMessage}"
-                )
+            if (!authResult.isSuccess) {
+                return AuthResult(isSuccess = false, errorMessage = "Sign in failed: ${authResult.errorMessage}")
             }
+
+            val uid = firebaseService.auth().currentUser?.uid
+                ?: return AuthResult(isSuccess = false, errorMessage = "User not found after sign-in.")
+
+            val user = firebaseService.getUserFromFirestore(uid)
+                ?: return AuthResult(isSuccess = false, errorMessage = "User data not found in database.")
+
+            localStorageService.saveUserData(user)
+
+            if (user.getRole() == UserRole.PATIENT && !user.assignedTherapist.isNullOrEmpty()) {
+                val therapist = getUserById(user.assignedTherapist)
+                therapist?.let { localStorageService.saveMatchedTherapist(it) }
+            }
+
+            return AuthResult(isSuccess = true, errorMessage = "Login successful")
+
         } catch (e: Exception) {
-            AuthResult(
-                isSuccess = false,
-                errorMessage = "Sign in failed: ${e.message}"
-            )
+
+            return AuthResult(isSuccess = false, errorMessage = "An unexpected error occurred: ${e.message}")
         }
     }
     
@@ -132,22 +110,10 @@ class AuthRepositoryFirebase(
         }
     }
 
-    suspend fun fetchTherapistInfoIfMissing(user: User) {
-        if (user.assignedTherapist != null && localStorageService.getMatchedTherapist() == null) {
-            val therapistUser = firebaseService.getUserFromFirestore(user.assignedTherapist)
-            if (therapistUser != null) {
-                val matchedTherapist = MatchedTherapist(
-                    therapistId = therapistUser.uid ?:"",
-                    displayName = therapistUser.displayName?:"",
-                    email = therapistUser.email?:"",
-                    profileImageUrl = null,
-                    specialization = "General Therapy", // Hardcoded
-                    experience = 5, // Hardcoded
-                    rating = 4.8f // Hardcoded
-                )
-                localStorageService.saveMatchedTherapist(matchedTherapist)
-            }
-        }
+    override suspend fun getUserById(therapistId: String): User? {
+        return firebaseService.getUserFromFirestore(therapistId)
+
+
     }
     
     override suspend fun getUser(): User? {

@@ -2,7 +2,6 @@ package org.psy.psy.data.repository
 
 import kotlinx.coroutines.flow.Flow
 import org.psy.psy.data.firebase.ChatService
-import org.psy.psy.data.firebase.Conversation
 import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.model.Conversation
 import org.psy.psy.domain.repository.ChatRepository
@@ -27,4 +26,6 @@ class ChatRepositoryFirebase(
         return chatService.createConversation(therapistId, patientId)
     }
 }
+
+
 

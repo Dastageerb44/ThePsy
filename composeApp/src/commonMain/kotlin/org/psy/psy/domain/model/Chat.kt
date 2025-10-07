@@ -29,30 +29,6 @@ enum class MessageType {
     VIDEO
 }
 
-/**
- * Conversation types
- */
-@Serializable
-enum class ConversationType {
-    DIRECT,
-    GROUP
-}
-
-/**
- * Domain model for Therapist matching
- * Represents a therapist that has been matched with a patient
- */
-@Serializable
-data class MatchedTherapist(
-    val therapistId: String,
-    val displayName: String,
-    val email: String,
-    val profileImageUrl: String? = null,
-    val specialization: String? = null,
-    val experience: Int? = null,
-    val rating: Float? = null,
-    val matchedAt: Long = TimeProvider.currentTimeMillis()
-)
 
 data class Conversation(
     val id: String,

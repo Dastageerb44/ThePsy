@@ -18,6 +18,8 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.koin.compose.koinInject
+import org.psy.psy.ui.theme.PrimaryColor
+import org.psy.psy.ui.theme.SecondaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 
@@ -89,7 +91,7 @@ fun TherapistMatchingScreen(
                 modifier = Modifier
                     .size(80.dp)
                     .background(
-                        Color(0xFF2196F3),
+                        PrimaryColor,
                         shape = CircleShape
                     )
             )
@@ -123,7 +125,7 @@ fun TherapistMatchingScreen(
         if (uiState.isLoading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(32.dp),
-                color = Color(0xFF2196F3)
+                color = PrimaryColor
             )
         }
         
@@ -133,7 +135,7 @@ fun TherapistMatchingScreen(
         Text(
             text = if (uiState.isLoading) "Matching in progress..." else "Match found!",
             fontSize = 14.sp,
-            color = Color(0xFF6B7280),
+            color = SecondaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter))
         )
     }

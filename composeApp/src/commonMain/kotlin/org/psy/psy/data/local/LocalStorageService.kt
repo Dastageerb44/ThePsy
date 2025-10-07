@@ -6,7 +6,6 @@ import com.russhwolf.settings.set
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.psy.psy.domain.model.User
-import org.psy.psy.domain.model.MatchedTherapist
 
 /**
  * Local storage service for managing user authentication data
@@ -55,7 +54,7 @@ class LocalStorageService(private val settings: Settings) {
 
     
     // Therapist info management
-    fun saveMatchedTherapist(therapist: MatchedTherapist) {
+    fun saveMatchedTherapist(therapist: User) {
         try {
             val therapistJson = json.encodeToString(therapist)
             settings.putString(KEY_MATCHED_THERAPIST, therapistJson)
@@ -64,11 +63,11 @@ class LocalStorageService(private val settings: Settings) {
         }
     }
     
-    fun getMatchedTherapist(): MatchedTherapist? {
+    fun getMatchedTherapist(): User? {
         return try {
             val therapistJson: String? = settings.getStringOrNull(KEY_MATCHED_THERAPIST)
             if (therapistJson != null) {
-                json.decodeFromString<MatchedTherapist>(therapistJson)
+                json.decodeFromString<User>(therapistJson)
             } else {
                 null
             }

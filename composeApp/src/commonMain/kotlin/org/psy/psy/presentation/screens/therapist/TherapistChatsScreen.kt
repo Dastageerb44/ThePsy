@@ -13,7 +13,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -21,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.psy.psy.domain.model.Conversation
-import org.psy.psy.domain.model.UserProfile
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.chat.ChatViewModel
 import org.koin.compose.koinInject
@@ -37,91 +35,13 @@ fun TherapistChatsScreen(
     val authViewModel: AuthViewModel = koinInject()
     val chatViewModel: ChatViewModel = koinInject()
     val currentUser by authViewModel.currentUser.collectAsState()
-    val conversations by chatViewModel.conversations.collectAsState()
-    val isLoading by chatViewModel.isLoading.collectAsState()
-    val errorMessage by chatViewModel.errorMessage.collectAsState()
-    
-    // Load conversations when user is available
+
     LaunchedEffect(currentUser?.uid) {
         currentUser?.uid?.let { userId ->
             chatViewModel.loadConversations(userId)
         }
     }
-    
-    // Mock conversations for fallback - remove this when real data is working
-    val mockConversations = remember {
-        listOf(
-                        Conversation(
-                            conversationId = "room1",
-                            therapistId = currentUser?.uid ?: "therapist-1",
-                            patientId = "patient-1",
-                            participants = listOf(
-                                UserProfile(
-                                    uid = "patient-1",
-                                    displayName = "Mary Johnson",
-                                    email = "mary@example.com",
-                                    role = org.psy.psy.data.models.UserRole.PATIENT
-                                )
-                            ),
-                            lastMessage = org.psy.psy.domain.model.ChatMessage(
-                                id = "msg1",
-                                conversationId = "room1",
-                                message = "It's been 2 months since I passed out of my college.",
-                                timestamp = TimeProvider.currentTimeMillis() - 480000,
-                                senderId = "patient-1",
-                                senderRole = org.psy.psy.data.models.UserRole.PATIENT
-                            ),
-                            lastSeen = TimeProvider.currentTimeMillis() - 480000,
-                            isActive = true
-                        ),
-            Conversation(
-                conversationId = "room2",
-                therapistId = currentUser?.uid ?: "therapist-1",
-                patientId = "patient-2",
-                participants = listOf(
-                    UserProfile(
-                        uid = "patient-2",
-                        displayName = "John Smith",
-                        email = "john@example.com",
-                        role = org.psy.psy.data.models.UserRole.PATIENT
-                    )
-                ),
-                lastMessage = org.psy.psy.domain.model.ChatMessage(
-                    id = "msg2",
-                    conversationId = "room2",
-                    message = "I've been having trouble sleeping lately.",
-                    timestamp = TimeProvider.currentTimeMillis() - 3600000,
-                    senderId = "patient-2",
-                    senderRole = org.psy.psy.data.models.UserRole.PATIENT
-                ),
-                lastSeen = TimeProvider.currentTimeMillis() - 3600000,
-                isActive = true
-            ),
-            Conversation(
-                conversationId = "room3",
-                therapistId = currentUser?.uid ?: "therapist-1",
-                patientId = "patient-3",
-                participants = listOf(
-                    UserProfile(
-                        uid = "patient-3",
-                        displayName = "Sarah Wilson",
-                        email = "sarah@example.com",
-                        role = org.psy.psy.data.models.UserRole.PATIENT
-                    )
-                ),
-                lastMessage = org.psy.psy.domain.model.ChatMessage(
-                    id = "msg3",
-                    conversationId = "room3",
-                    message = "Thank you for the session today.",
-                    timestamp = TimeProvider.currentTimeMillis() - 7200000,
-                    senderId = "patient-3",
-                    senderRole = org.psy.psy.data.models.UserRole.PATIENT
-                ),
-                lastSeen = TimeProvider.currentTimeMillis() - 7200000,
-                isActive = true
-            )
-        )
-    }
+
     
     Column(
         modifier = modifier.fillMaxSize()

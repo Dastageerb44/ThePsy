@@ -67,6 +67,10 @@ kotlin {
             // GitLive Firebase KMP SDK
             implementation(libs.firebase.auth)
             implementation(libs.firebase.firestore)
+
+            // Coil 3 Multiplatform (image loading)
+            implementation(libs.coil3.coil.compose)
+            implementation(libs.coil3.coil.network.ktor)
         }
 
         iosMain.dependencies {

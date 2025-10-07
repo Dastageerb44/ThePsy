@@ -23,9 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.psy.psy.domain.model.ChatMessage
-import org.psy.psy.domain.model.MessageType
 import org.psy.psy.domain.model.User
-import org.psy.psy.domain.model.UserProfile
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.koin.compose.koinInject
 import psycmp.composeapp.generated.resources.Inter

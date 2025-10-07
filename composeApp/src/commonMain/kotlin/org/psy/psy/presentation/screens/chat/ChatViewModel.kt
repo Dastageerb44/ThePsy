@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.repository.ChatRepository
 import org.psy.psy.domain.usecase.chat.GetUserProfileUseCase
-
 class ChatViewModel(
     private val chatRepository: ChatRepository,
     private val getUserProfileUseCase: GetUserProfileUseCase
