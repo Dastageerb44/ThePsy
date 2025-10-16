@@ -155,7 +155,8 @@ fun PatientHomeScreen(
                     // --- View Profile Button ---
 
                     Row(modifier = Modifier
-                        .height(80.dp)
+                        .width(80.dp)
+                        .height(50.dp)
                         .background(color = Color.White,
                         shape = CircleShape)
                         .border(color = PrimaryColor, shape = CircleShape, width = 1.dp),
@@ -330,7 +331,6 @@ fun ActionCard(title: String, subtitle: String, modifier: Modifier = Modifier) {
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = cardBackgroundLight),
-        onClick = { /* TODO */ }
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
