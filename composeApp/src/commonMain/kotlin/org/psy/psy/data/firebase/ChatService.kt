@@ -1,6 +1,7 @@
 package org.psy.psy.data.firebase
 
 import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.auth.auth
 import dev.gitlive.firebase.firestore.firestore
 import dev.gitlive.firebase.firestore.DocumentSnapshot
 import dev.gitlive.firebase.firestore.QuerySnapshot
@@ -11,23 +12,25 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.onEach
 import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.model.Conversation
+import org.psy.psy.domain.model.User
 import org.psy.psy.utils.TimeProvider
 
-class ChatService {
-    private val firestore = Firebase.firestore
+class ChatService(private val firebase: Firebase) {
 
+    fun auth() = firebase.auth
+    private fun firestore() = firebase.firestore
 
     suspend fun sendMessage(message: ChatMessage): Boolean {
         return try {
-            val messageRef = firestore.collection("conversations")
+            val messageRef = firestore().collection("conversations")
                 .document(message.conversationId)
                 .collection("messages")
                 .document(message.id)
 
-            val conversationRef = firestore.collection("conversations")
-                .document(message.conversationId)
+            val conversationRef = firestore().collection("users")
+                .document(auth().currentUser?.uid?: "")
 
-            val batch = firestore.batch()
+            val batch = firestore().batch()
 
             batch.set(messageRef, message)
 
@@ -50,10 +53,10 @@ class ChatService {
     }
 
     fun listenToMessages(conversationId: String): Flow<List<ChatMessage>> = callbackFlow {
-        firestore.collection("conversations")
+        firestore().collection("conversations")
             .document(conversationId)
             .collection("messages")
-            .orderBy("")
+            .orderBy("timestamp", dev.gitlive.firebase.firestore.Direction.DESCENDING)
             .snapshots
             .onEach { snapshot: QuerySnapshot ->
                 val messages = snapshot.documents.mapNotNull { document: DocumentSnapshot ->
@@ -74,17 +77,16 @@ class ChatService {
     }
 
 
-    suspend fun getConversations(userId: String): List<Conversation> {
+    suspend fun getConversations(): List<User> {
         return try {
-            println("🔥 [CHAT] Getting conversations for user: $userId")
 
-            val snapshot = firestore.collection("conversations")
-                .where { "occupants" contains userId }
+            val snapshot = firestore().collection("users")
+                .where { "assignedTherapist" contains (auth().currentUser?.uid ?:"") }
                 .get()
 
             val conversations = snapshot.documents.mapNotNull { document ->
                 try {
-                    document.data<Conversation>()
+                    document.data<User>()
                 } catch (e: Exception) {
                     null 
                 }
@@ -100,9 +102,9 @@ class ChatService {
 
     suspend fun createConversation(therapistId: String, patientId: String): String? {
         return try {
-            val documentId = firestore.collection("conversations").document.id
-            val conversation = Conversation(documentId, listOf(therapistId, patientId), null)
-            firestore.collection("conversations")
+            val documentId = firestore().collection("conversations").document.id
+            val conversation = Conversation(documentId, listOf(therapistId, patientId),)
+            firestore().collection("conversations")
                 .document(documentId)
                 .set(conversation)
 

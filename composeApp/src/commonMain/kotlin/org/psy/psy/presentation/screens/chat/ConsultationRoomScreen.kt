@@ -1,7 +1,6 @@
 package org.psy.psy.presentation.screens.chat
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -24,40 +23,31 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.model.User
-import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.koin.compose.koinInject
+import org.psy.psy.data.models.UserRole
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConsultationRoomScreen(
-    chatRoomId: String,
-    otherParticipant: User?,
+    patient: User?,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val authViewModel: AuthViewModel = koinInject()
-    val chatViewModel: ChatViewModel = koinInject()
-    val currentUser by authViewModel.currentUser.collectAsState()
+   val chatViewModel: ChatViewModel = koinInject<ChatViewModel>()
     val messages by chatViewModel.messages.collectAsState()
-    val isLoading by chatViewModel.isLoading.collectAsState()
-    val errorMessage by chatViewModel.errorMessage.collectAsState()
-    
+    val uiState = chatViewModel.uiState.collectAsState()
+
     var messageText by remember { mutableStateOf("") }
+    var attachment by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     
     // Start listening to messages when screen loads
-    LaunchedEffect(chatRoomId) {
-        chatViewModel.startListeningToMessages(chatRoomId)
+    LaunchedEffect(Unit) {
+        chatViewModel.initConversation(patient)
     }
-    
-    // Mark messages as read when screen is visible
-    LaunchedEffect(currentUser?.uid) {
-        currentUser?.uid?.let { userId ->
-            chatViewModel.markMessagesAsRead(userId)
-        }
-    }
+
     
     // Auto-scroll to bottom when new messages arrive
     LaunchedEffect(messages.size) {
@@ -168,7 +158,7 @@ fun ConsultationRoomScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = otherParticipant?.displayName ?: "Consultation Room",
+                        text = uiState.value.otherUser?.displayName ?: "",
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF1F2937),
@@ -182,9 +172,11 @@ fun ConsultationRoomScreen(
                         color = Color(0xFF6B7280),
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
-                    
+
+                    val message = if (uiState.value.otherUser?.getRole() == UserRole.THERAPIST)
+                        "You can now tell the doctor your problems" else ""
                     Text(
-                        text = "You can now tell the doctor your problems",
+                        text = "$message",
                         fontSize = 12.sp,
                         color = Color(0xFF9CA3AF),
                         fontFamily = FontFamily(Font(Res.font.Inter))
@@ -200,15 +192,7 @@ fun ConsultationRoomScreen(
                 .fillMaxWidth()
                 .background(Color.White)
         ) {
-            if (isLoading && messages.isEmpty()) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            } else {
-                LazyColumn(
+            LazyColumn(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(horizontal = 16.dp, vertical = 24.dp),
@@ -218,34 +202,14 @@ fun ConsultationRoomScreen(
                     items(messages) { message ->
                         ChatMessageItem(
                             message = message,
-                            isCurrentUser = message.senderId == currentUser?.uid,
-                            otherParticipant = otherParticipant
+                            isCurrentUser = message.senderId == uiState.value.currentUser?.uid,
+                            otherParticipant = uiState.value.otherUser
                         )
                     }
                 }
             }
             
-            // Error message
-            errorMessage?.let { error ->
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(16.dp)
-                ) {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE)),
-                        shape = RoundedCornerShape(8.dp)
-                    ) {
-                        Text(
-                            text = error,
-                            modifier = Modifier.padding(16.dp),
-                            color = Color(0xFFD32F2F),
-                            fontSize = 14.sp
-                        )
-                    }
-                }
-            }
-        }
+
         
         // Input Area
         Surface(
@@ -329,22 +293,8 @@ fun ConsultationRoomScreen(
                 // Send button
                 Button(
                     onClick = {
-                        if (messageText.isNotBlank()) {
-                            currentUser?.let { user ->
-                                val senderProfile = UserProfile(
-                                    uid = user.uid,
-                                    displayName = user.displayName,
-                                    email = user.email,
-                                    role = user.role,
-                                    isOnline = true
-                                )
-                                chatViewModel.sendMessage(
-                                    content = messageText,
-                                    senderId = user.uid,
-                                    senderProfile = senderProfile
-                                )
-                                messageText = ""
-                            }
+                        if (messageText.isNotBlank() || attachment?.isNotEmpty() == true) {
+                            chatViewModel.sendMessage(messageText, attachment)
                         }
                     },
                     modifier = Modifier.height(48.dp),
@@ -411,14 +361,7 @@ private fun ChatMessageItem(
                     color = Color(0xFF1F2937),
                     fontFamily = FontFamily(Font(Res.font.Inter))
                 )
-                
-                Text(
-                    text = "10 minutes ago", // TODO: Format timestamp
-                    fontSize = 12.sp,
-                    color = Color(0xFF9CA3AF),
-                    fontFamily = FontFamily(Font(Res.font.Inter))
-                )
-                
+
                 Spacer(modifier = Modifier.height(4.dp))
             }
             
@@ -446,13 +389,7 @@ private fun ChatMessageItem(
             
             if (isCurrentUser) {
                 Spacer(modifier = Modifier.height(4.dp))
-                
-                Text(
-                    text = "10 minutes ago", // TODO: Format timestamp
-                    fontSize = 12.sp,
-                    color = Color(0xFF9CA3AF),
-                    fontFamily = FontFamily(Font(Res.font.Inter))
-                )
+
             }
         }
     }

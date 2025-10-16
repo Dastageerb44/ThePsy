@@ -10,6 +10,7 @@ data class User(
     val uid: String? = "",
     val email: String? = "",
     val displayName: String? = null,
+    val profilePicture: String? = null,
     var role: String? = null,
     val phoneNumber: String? = null,
     val gender: String? = null,
@@ -18,6 +19,7 @@ data class User(
     val questionnaireAnswers: QuestionnaireAnswers? = null, // Completed questionnaire answers
     val assignedTherapist: String? = null,   // Assigned therapist UID for patients
     val conversationId: String? = null, // Conversation ID for chat
+    val lastMessage: ChatMessage? = null,
     val createdAt: Long = TimeProvider.currentTimeMillis(),
 ) {
     public fun getRole(): UserRole {

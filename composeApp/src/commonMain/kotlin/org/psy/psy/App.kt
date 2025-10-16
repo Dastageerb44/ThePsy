@@ -408,8 +408,7 @@ fun App() {
 
                     composable(NavigationScreen.CONSULTATION_ROOM.route) {
                         ConsultationRoomScreen(
-                            chatRoomId = UserSession.chatRoomId.value ?: "",
-                            otherParticipant = UserSession.user.value,
+                             = UserSession.user.value,
                             onBackClick = { navController.navigate(NavigationScreen.PATIENT_HOME.route) }
                         )
                     }
@@ -433,8 +432,8 @@ fun App() {
 
                     composable(NavigationScreen.THERAPIST_CHATS.route) {
                         TherapistChatsScreen(
-                            onNavigateToChat = { chatRoomId ->
-                                UserSession.chatRoomId.value = chatRoomId
+                            onNavigateToChat = { user ->
+                                UserSession.user.value = user
                                 navController.navigate("${NavigationScreen.CONSULTATION_ROOM.route}")
                             }
                         )

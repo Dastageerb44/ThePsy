@@ -12,7 +12,7 @@ data class ChatMessage(
     val id: String,
     val conversationId: String,
     val message: String,
-    val timestamp: Long = TimeProvider.currentTimeMillis(),
+    val timestamp: Timestamp = Timestamp.now(),
     val senderId: String,
     val senderRole: org.psy.psy.data.models.UserRole,
     val messageType: MessageType = MessageType.TEXT,
@@ -33,6 +33,5 @@ enum class MessageType {
 data class Conversation(
     val id: String,
     val occupants: List<String>,
-    val lastMessage: ChatMessage? = null,
     val createdAt: Timestamp = Timestamp.now()
 )

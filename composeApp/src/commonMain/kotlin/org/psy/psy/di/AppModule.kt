@@ -35,7 +35,7 @@ val appModule = module {
     // Firebase Services
     single<Firebase> { Firebase }
     single<FirebaseService> { FirebaseService(get()) }
-    single<ChatService> { ChatService() }
+    single<ChatService> { ChatService(get()) }
     
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }

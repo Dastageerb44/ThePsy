@@ -62,8 +62,6 @@ class FirebaseService(private val firebase: Firebase) {
             val firebaseUser = authResult.user
 
             if (firebaseUser != null) {
-                // Fetch complete user data from Firestore
-                android.util.Log.d("1234", "signInUser: " + firebaseUser.email)
                 val completeUser = getUserFromFirestore(firebaseUser.uid)
 
                 if (completeUser != null) {
@@ -161,10 +159,8 @@ class FirebaseService(private val firebase: Firebase) {
     suspend fun getUserFromFirestore(uid: String): User? {
         return try {
             val document = firestore().collection("users").document(uid).get()
-            android.util.Log.d("1234", "getUserFromFirestore: " + uid)
             document.data<User>()
         } catch (e: Exception) {
-            android.util.Log.d("1234", "getUserFromFirestore: " + e.message)
             null
         }
     }
