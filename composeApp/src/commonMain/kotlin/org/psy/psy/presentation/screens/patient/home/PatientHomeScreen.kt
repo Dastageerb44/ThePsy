@@ -15,20 +15,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.runtime.Composable
 
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontFamily
 import org.psy.psy.ui.theme.PrimaryColor
 import coil3.compose.AsyncImage
+import org.jetbrains.compose.resources.Font
+import org.psy.psy.navigation.NavigationScreen
+import org.psy.psy.presentation.screens.patient.PatientMoodTrackerScreen
+import org.psy.psy.ui.theme.SecondaryColor
+import psycmp.composeapp.generated.resources.Inter
+import psycmp.composeapp.generated.resources.Res
 
 val colorTextSlightlyFaded = Color(0xFF59A2AC)
 val colorPhqTitle = Color(0xFF3A8F9B)
@@ -44,14 +53,14 @@ val textOnDarkFaded = Color.White.copy(alpha = 0.8f)
 
 @Composable
 fun PatientHomeScreen(
-    onNavigateToMoodTracker: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    navigateTo: (String) -> Unit,
+    showDrawer: () -> Unit = {},
 ) {
-
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = Color(0xFFF3F4F6) // bg-gray-100
+        color = Color.White
     ) {
         Column(
             modifier = Modifier
@@ -67,9 +76,7 @@ fun PatientHomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            brush = Brush.verticalGradient(
-                                colors = listOf(gradientStart, gradientEnd)
-                            ),
+                            color = Color(0xff66AAD7D9),
                             shape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
                         )
                         .padding(start = 24.dp, end = 24.dp, top = 32.dp, bottom = 90.dp)
@@ -81,42 +88,90 @@ fun PatientHomeScreen(
                         verticalAlignment = Alignment.Top
                     ) {
                         Column {
-                            Text("Matched therapist", color = textOnDarkFaded, fontSize = 14.sp)
-                            Text("Dr. Emily Smith", color = textOnDark, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                            Text("Anxiety & Depression", color = textOnDarkFaded, fontSize = 14.sp)
+                            Text("Matched therapist",
+                                fontFamily = FontFamily(Font(Res.font.Inter)),
+                                color = SecondaryColor, fontSize = 14.sp)
+                            Text(
+                                "Dr. Emily Smith",
+                                color = SecondaryColor,
+                                fontSize = 24.sp,
+                                fontFamily = FontFamily(Font(Res.font.Inter)),
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text("Anxiety & Depression",
+                                fontFamily = FontFamily(Font(Res.font.Inter)),
+                                color = SecondaryColor, fontSize = 14.sp)
                         }
-                        IconButton(onClick = { /*TODO*/ }) {
-                            Icon(Icons.Default.Menu, contentDescription = "Menu", tint = textOnDark)
+//                        IconButton(onClick = { /*TODO*/ }) {
+//                            Icon(Icons.Default.Menu, contentDescription = "Menu", tint = textOnDark)
+//                        }
+//
+
+                        IconButton(
+                            onClick = { showDrawer() },
+                            modifier = Modifier
+                                .padding(top = 8.dp, end = 8.dp)
+                                .size(48.dp)
+                                .background(
+                                    Color.White,
+                                    shape = CircleShape
+                                )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Menu,
+                                contentDescription = "Menu",
+                                tint = Color(0xFF1F2937),
+                                modifier = Modifier.size(24.dp)
+                            )
                         }
+
                     }
 
                     Spacer(modifier = Modifier.height(16.dp))
 
                     // --- Rating ---
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("4.5", color = textOnDark, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                        Text(
+                            "4.5",
+                            color = SecondaryColor,
+                            fontWeight = FontWeight.SemiBold,
+                            fontFamily = FontFamily(Font(Res.font.Inter)),
+                            fontSize = 16.sp
+                        )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Icon(Icons.Filled.Star, contentDescription = "Rating", tint = Color(0xFFFFCE31), modifier = Modifier.size(16.dp))
+                        Icon(
+                            Icons.Filled.Star,
+                            contentDescription = "Rating",
+
+                            tint = Color(0xFFFFCE31),
+                            modifier = Modifier.size(16.dp)
+                        )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("(238)", color = textOnDarkFaded, fontSize = 14.sp)
+                        Text("(238)", color = SecondaryColor, fontSize = 14.sp)
                     }
 
                     Spacer(modifier = Modifier.height(32.dp))
 
                     // --- View Profile Button ---
-                    Button(
-                        onClick = { /*TODO*/ },
-                        shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(containerColor = Color.White),
-                        contentPadding = PaddingValues(start = 24.dp),
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
+
+                    Row(modifier = Modifier
+                        .height(80.dp)
+                        .background(color = Color.White,
+                        shape = CircleShape)
+                        .border(color = PrimaryColor, shape = CircleShape, width = 1.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("View Profile", color = gradientStart, fontWeight = FontWeight.Medium)
+
+                        Text("View Profile", color = PrimaryColor,
+                            fontSize = 16.sp,
+                            fontFamily = FontFamily(Font(Res.font.Inter)),
+                            fontWeight = FontWeight.Medium)
                         Spacer(modifier = Modifier.width(12.dp))
                         Box(
                             modifier = Modifier
                                 .size(24.dp)
-                                .background(gradientStart, CircleShape),
+                                .background(PrimaryColor, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
@@ -126,7 +181,10 @@ fun PatientHomeScreen(
                                 modifier = Modifier.size(12.dp)
                             )
                         }
+                        Spacer(modifier = Modifier.width(12.dp))
+
                     }
+
                 }
 
                 // --- Doctor Image ---
@@ -136,11 +194,10 @@ fun PatientHomeScreen(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(top = 80.dp, end = 24.dp)
+                        .padding(top = 100.dp, end = 24.dp)
                         .size(128.dp)
                         .clip(CircleShape)
                         .border(4.dp, Color.White, CircleShape)
-                        .shadow(elevation = 8.dp, shape = CircleShape)
                 )
 
                 // --- Bottom Content Card ---
@@ -151,14 +208,15 @@ fun PatientHomeScreen(
                             Color.White,
                             shape = RoundedCornerShape(24.dp)
                         )
-                        .shadow(elevation = 16.dp, shape = RoundedCornerShape(24.dp))
-                        .padding(24.dp)
+                        .padding(horizontal = 24.dp, vertical = 16.dp)
+                    // .shadow(elevation = 16.dp, shape = RoundedCornerShape(24.dp))
+                    // .padding(24.dp)
                 ) {
                     GreetingSection()
                     Spacer(modifier = Modifier.height(24.dp))
-                    UpcomingAppointmentCard()
-                    Spacer(modifier = Modifier.height(24.dp))
-                    ActionCards()
+                   // UpcomingAppointmentCard()
+                   // Spacer(modifier = Modifier.height(24.dp))
+                    ActionCards(navigateTo)
                     Spacer(modifier = Modifier.height(16.dp))
                     SelfCareCard()
                     Spacer(modifier = Modifier.height(16.dp))
@@ -175,8 +233,12 @@ fun PatientHomeScreen(
 @Composable
 fun GreetingSection() {
     Column {
-        Text("Hi, Mary", color = PrimaryColor, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-        Text("Hope you are doing great!", color = PrimaryColor, fontSize = 14.sp)
+        Text("Hi, Mary", color = PrimaryColor,
+            fontFamily = FontFamily(Font(Res.font.Inter)),
+            fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+        Text("Hope you are doing great!",
+            fontFamily = FontFamily(Font(Res.font.Inter)),
+            color = PrimaryColor, fontSize = 16.sp)
     }
 }
 
@@ -193,8 +255,15 @@ fun UpcomingAppointmentCard() {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Text("Upcoming Appointment", color = textOnDark, fontWeight = FontWeight.SemiBold)
-                Icon(Icons.Default.Notifications, contentDescription = "Reminder Bell", tint = textOnDark)
+                Text("Upcoming Appointment",
+                    color = textOnDark,
+                    fontFamily = FontFamily(Font(Res.font.Inter)),
+                    fontWeight = FontWeight.SemiBold)
+                Icon(
+                    Icons.Default.Notifications,
+                    contentDescription = "Reminder Bell",
+                    tint = textOnDark
+                )
             }
             Spacer(modifier = Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -233,7 +302,7 @@ fun UpcomingAppointmentCard() {
 }
 
 @Composable
-fun ActionCards() {
+fun ActionCards(navigateTo:(String) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -241,7 +310,11 @@ fun ActionCards() {
         ActionCard(
             title = "Daily\nMood\nCheck-In",
             subtitle = "Log how you feel today with fun given emojis",
-            modifier = Modifier.weight(1f)
+            modifier = Modifier
+                .clickable {
+                    navigateTo(NavigationScreen.PATIENT_MOOD_TRACKER.route)
+                }
+                .weight(1f)
         )
         ActionCard(
             title = "Daily\nJournaling\nPractice",
@@ -265,8 +338,19 @@ fun ActionCard(title: String, subtitle: String, modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Text(title, color = PrimaryColor, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 18.sp)
-                Icon(Icons.AutoMirrored.Filled.ArrowForwardIos, contentDescription = null, tint = Color.LightGray, modifier = Modifier.size(20.dp))
+                Text(
+                    title,
+                    color = PrimaryColor,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp,
+                    lineHeight = 18.sp
+                )
+                Icon(
+                    Icons.AutoMirrored.Filled.ArrowForwardIos,
+                    contentDescription = null,
+                    tint = Color.LightGray,
+                    modifier = Modifier.size(20.dp)
+                )
             }
             Spacer(modifier = Modifier.height(12.dp))
             Text(subtitle, color = Color.Gray, fontSize = 12.sp, lineHeight = 16.sp)
@@ -283,9 +367,19 @@ fun SelfCareCard() {
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text("Self-Care Evaluation", color = textOnDark, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+            Text(
+                "Self-Care Evaluation",
+                color = textOnDark,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp
+            )
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Assess your daily routines and emotional balance to support healthier habits", color = textOnDark, fontSize = 14.sp, lineHeight = 20.sp)
+            Text(
+                "Assess your daily routines and emotional balance to support healthier habits",
+                color = textOnDark,
+                fontSize = 14.sp,
+                lineHeight = 20.sp
+            )
             Spacer(modifier = Modifier.height(12.dp))
             Button(
                 onClick = { /*TODO*/ },
@@ -294,7 +388,12 @@ fun SelfCareCard() {
                 border = BorderStroke(1.dp, cardBackgroundMedium),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
             ) {
-                Text("Start Questionnaire", color = cardBackgroundMedium, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text(
+                    "Start Questionnaire",
+                    color = cardBackgroundMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp
+                )
             }
         }
     }
@@ -308,9 +407,19 @@ fun PhqCard() {
         colors = CardDefaults.cardColors(containerColor = cardBackgroundLight)
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text("PHQ- Patient Health Questionarie", color = colorPhqTitle, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+            Text(
+                "PHQ- Patient Health Questionarie",
+                color = colorPhqTitle,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp
+            )
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Take a short questionarie to help you reflect and let us support you better.", color = colorTextSlightlyFaded, fontSize = 14.sp, lineHeight = 20.sp)
+            Text(
+                "Take a short questionarie to help you reflect and let us support you better.",
+                color = colorTextSlightlyFaded,
+                fontSize = 14.sp,
+                lineHeight = 20.sp
+            )
             Spacer(modifier = Modifier.height(12.dp))
             Button(
                 onClick = { /*TODO*/ },
@@ -319,7 +428,12 @@ fun PhqCard() {
                 border = BorderStroke(1.dp, Color.White),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
             ) {
-                Text("Start Questionarie", color = textOnDark, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text(
+                    "Start Questionarie",
+                    color = textOnDark,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp
+                )
             }
         }
     }
@@ -339,11 +453,26 @@ fun TodaysTipCard() {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Text("Today's Tip", color = textOnDark, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                Icon(Icons.Outlined.Lightbulb, contentDescription = "Tip", tint = textOnDark, modifier = Modifier.size(32.dp))
+                Text(
+                    "Today's Tip",
+                    color = textOnDark,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 16.sp
+                )
+                Icon(
+                    Icons.Outlined.Lightbulb,
+                    contentDescription = "Tip",
+                    tint = textOnDark,
+                    modifier = Modifier.size(32.dp)
+                )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Text("Take a 10-minute break. Breathe deeply, unplug, and reset. Even small pauses help calm the mind.", color = textOnDark, fontSize = 14.sp, lineHeight = 20.sp)
+            Text(
+                "Take a 10-minute break. Breathe deeply, unplug, and reset. Even small pauses help calm the mind.",
+                color = textOnDark,
+                fontSize = 14.sp,
+                lineHeight = 20.sp
+            )
         }
     }
 }

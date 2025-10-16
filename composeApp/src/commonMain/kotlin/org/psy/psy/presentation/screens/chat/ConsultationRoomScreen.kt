@@ -1,6 +1,7 @@
 package org.psy.psy.presentation.screens.chat
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -29,6 +30,7 @@ import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.model.User
 import org.koin.compose.koinInject
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.ui.theme.PrimaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 
@@ -60,228 +62,259 @@ fun ConsultationRoomScreen(
         chatViewModel.initConversation(patient)
     }
 
-    
+
     // Auto-scroll to bottom when new messages arrive
     LaunchedEffect(messages.size) {
         if (messages.isNotEmpty()) {
             listState.animateScrollToItem(messages.size - 1)
         }
     }
-    
-        Scaffold(
-            topBar = {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = Color.White,
-                    shadowElevation = 1.dp
-                ) {
-                        Box(
-                            modifier = Modifier.fillMaxWidth(),
 
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .align(Alignment.CenterStart)
-                                    .fillMaxWidth(0.5f), verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Spacer(modifier = Modifier.width(8.dp))
+    Scaffold(
+        topBar = {
+            Surface(
+                modifier = Modifier
 
+                    .height(60.dp)
+                    .fillMaxWidth(),
+                color = Color.White,
+                shadowElevation = 1.dp
+            ) {
+                Box(
+                    modifier = Modifier
+                        .background(color = Color.White)
+                        .fillMaxWidth(),
 
-                                Icon(
-                                    imageVector = Icons.Filled.KeyboardArrowLeft,
-                                    contentDescription = "Back",
-                                    tint = Color(0xFF374151),
-                                    modifier = Modifier.size(24.dp)
-                                )
-
-                                Spacer(modifier = Modifier.width(16.dp))
-
-
-                                Box(modifier = Modifier.size(40.dp)
-                                    .background(
-                                        Color(0xFFF3F4F6),
-                                        shape = CircleShape,
-                                    ), contentAlignment = Alignment.Center) {
-                                    if (uiState.otherUser?.profilePicture != null) {
-                                        AsyncImage(
-                                            model = uiState.otherUser?.profilePicture, contentDescription = null,
-                                            modifier = Modifier
-                                                .fillMaxSize()
-                                        )
-                                    } else {
-                                        Text(
-                                            text = (uiState.otherUser?.displayName ?: "U").split(" ").map { it.first() }
-                                                .joinToString(""),
-                                            fontSize = 18.sp,
-                                            modifier = Modifier,
-                                            fontWeight = FontWeight.Bold,
-                                            color = Color(0xFF6B7280),
-                                            textAlign = TextAlign.Center,
-                                            fontFamily = FontFamily(Font(Res.font.Inter))
-                                        )
-                                    }
-                                }
-    
-    
-                                Spacer(modifier = Modifier.width(8.dp))
-    
-                                Text(
-                                    text = uiState.otherUser?.displayName ?: "Unknown Patient",
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF1F2937),
-                                    fontFamily = FontFamily(Font(Res.font.Inter))
-                                )
-                            }
-                            
-                            Row(
-                                modifier = Modifier.align(Alignment.CenterEnd),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                IconButton(
-                                    onClick = { /* TODO: Implement phone call */ },
-                                    modifier = Modifier
-                                        .size(40.dp)
-                                        .background(
-                                            Color(0xFFF3F4F6),
-                                            shape = androidx.compose.foundation.shape.CircleShape
-                                        )
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Phone,
-                                        contentDescription = "Phone",
-                                        tint = Color(0xFF6B7280),
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                                
-                                Spacer(modifier = Modifier.width(16.dp))
-                                
-                                IconButton(
-                                    onClick = { /* TODO: Implement video call */ },
-                                    modifier = Modifier
-                                        .size(40.dp)
-                                        .background(
-                                            Color(0xFFF3F4F6),
-                                            shape = androidx.compose.foundation.shape.CircleShape
-                                        )
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Videocam,
-                                        contentDescription = "Video",
-                                        tint = Color(0xFF6B7280),
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                                
-                                Spacer(modifier = Modifier.width(8.dp))
-    
-                            }
-                        }
-                        
-
-                }
-            },
-            bottomBar = {
-                // Input Area
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = Color.White,
-                    shadowElevation = 1.dp
-                ) {
+                    ) {
                     Row(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            .align(Alignment.CenterStart)
+                            .fillMaxWidth(0.5f), verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // Text input
-                        TextField(
-                            value = messageText,
-                            onValueChange = { messageText = it },
-                            modifier = Modifier.weight(1f),
-                            placeholder = {
+                        Spacer(modifier = Modifier.width(8.dp))
+
+
+                        Icon(
+                            imageVector = Icons.Filled.KeyboardArrowLeft,
+                            contentDescription = "Back",
+                            tint = Color(0xFF374151),
+                            modifier = Modifier.size(24.dp)
+                        )
+
+                        Spacer(modifier = Modifier.width(16.dp))
+
+
+                        Box(
+                            modifier = Modifier.size(40.dp)
+                                .background(
+                                    Color(0xFFF3F4F6),
+                                    shape = CircleShape,
+                                ), contentAlignment = Alignment.Center
+                        ) {
+                            if (uiState.otherUser?.profilePicture != null) {
+                                AsyncImage(
+                                    model = uiState.otherUser?.profilePicture,
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                )
+                            } else {
                                 Text(
-                                    text = "Type here...",
-                                    color = Color(0xFF9CA3AF),
-                                    fontSize = 14.sp,
+                                    text = (uiState.otherUser?.displayName ?: "U").split(" ")
+                                        .map { it.first() }
+                                        .joinToString(""),
+                                    fontSize = 18.sp,
+                                    modifier = Modifier,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color(0xFF6B7280),
+                                    textAlign = TextAlign.Center,
                                     fontFamily = FontFamily(Font(Res.font.Inter))
                                 )
-                            },
-                            colors = TextFieldDefaults.colors(
-                                focusedTextColor = Color(0xFF1F2937),
-                                unfocusedTextColor = Color(0xFF1F2937),
-                                focusedContainerColor = Color(0xFFFCF9F2),
-                                unfocusedContainerColor = Color(0xFFFCF9F2),
-                                focusedIndicatorColor = Color.Transparent,
-                                unfocusedIndicatorColor = Color.Transparent
-                            ),
-                            shape = RoundedCornerShape(24.dp),
-                            textStyle = androidx.compose.ui.text.TextStyle(
+                            }
+                        }
+
+
+                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Text(
+                            text = uiState.otherUser?.displayName ?: "Unknown Patient",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color(0xFF1F2937),
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        IconButton(
+                            onClick = { /* TODO: Implement phone call */ },
+                            modifier = Modifier
+                                .size(40.dp)
+                                .background(
+                                    Color(0xFFF3F4F6),
+                                    shape = androidx.compose.foundation.shape.CircleShape
+                                )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Phone,
+                                contentDescription = "Phone",
+                                tint = Color(0xFF6B7280),
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.width(16.dp))
+
+                        IconButton(
+                            onClick = { /* TODO: Implement video call */ },
+                            modifier = Modifier
+                                .size(40.dp)
+                                .background(
+                                    Color(0xFFF3F4F6),
+                                    shape = androidx.compose.foundation.shape.CircleShape
+                                )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Videocam,
+                                contentDescription = "Video",
+                                tint = Color(0xFF6B7280),
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.width(16.dp))
+
+                    }
+                }
+
+
+            }
+        },
+        bottomBar = {
+            // Input Area
+            Surface(
+                modifier = Modifier
+                    .windowInsetsPadding(WindowInsets.ime)
+                    .fillMaxWidth(),
+                color = Color.White,
+                shadowElevation = 0.dp
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+
+                    IconButton(
+                        onClick = { /* TODO: Implement video call */ },
+                        modifier = Modifier
+                            .size(40.dp)
+                            .background(
+                                Color(0xFFF3F4F6),
+                                shape = androidx.compose.foundation.shape.CircleShape
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Add,
+                            contentDescription = "Video",
+                            tint = Color(0xFF6B7280),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+
+                    // Text input
+                    TextField(
+                        value = messageText,
+                        onValueChange = { messageText = it },
+                        modifier = Modifier.weight(1f)
+
+                        ,
+                        placeholder = {
+                            Text(
+                                text = "Type here...",
+                                color = Color(0xFF9CA3AF),
                                 fontSize = 14.sp,
                                 fontFamily = FontFamily(Font(Res.font.Inter))
                             )
+                        },
+                        colors = TextFieldDefaults.colors(
+                            focusedTextColor = Color(0xFF1F2937),
+                            unfocusedTextColor = Color(0xFF1F2937),
+                            focusedContainerColor = Color(0xFFFCF9F2),
+                            unfocusedContainerColor = Color(0xFFFCF9F2),
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent
+                        ),
+                        shape = RoundedCornerShape(24.dp),
+                        textStyle = androidx.compose.ui.text.TextStyle(
+                            fontSize = 14.sp,
+                            fontFamily = FontFamily(Font(Res.font.Inter))
                         )
-                        
-                        // Send button
-                        Button(
-                            onClick = {
+                    )
+
+                    Box(
+                        modifier = Modifier
+
+                            .clickable() {
                                 if (messageText.isNotBlank()) {
                                     chatViewModel.sendMessage(messageText, attachment)
                                     messageText = ""
                                 } else {
                                     // TODO: Implement voice message
                                 }
-                            },
-                            modifier = Modifier.size(48.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = Color(0xFFAAD7D9)
-                            ),
-                            shape = CircleShape
-                        ) {
-                            if (messageText.isNotBlank()) {
-                                Icon(
-                                    imageVector = Icons.Filled.Send,
-                                    contentDescription = "Send",
-                                    tint = Color.White,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            } else {
-                                Icon(
-                                    imageVector = Icons.Filled.Mic,
-                                    contentDescription = "Voice",
-                                    tint = Color.White,
-                                    modifier = Modifier.size(20.dp)
-                                )
                             }
+                            .size(48.dp).background(
+                            color = PrimaryColor, shape = RoundedCornerShape(50)
+                        ), contentAlignment = Alignment.Center
+                    ) {
+                        if (messageText.isNotBlank()) {
+                            Icon(
+                                imageVector = Icons.Filled.Send,
+                                contentDescription = "Send",
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Filled.Mic,
+                                contentDescription = "Voice",
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp)
+                            )
                         }
                     }
                 }
             }
-        ) { paddingValues ->
-            Box(
+        }
+    ) { paddingValues ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+                .background(Color.White)
+        ) {
+            LazyColumn(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .background(Color.White)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 24.dp),
+                state = listState,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 24.dp),
-                    state = listState,
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    items(messages) { message ->
-                        ChatMessageItem(
-                            message = message,
-                            isCurrentUser = message.senderId == uiState.currentUser?.uid,
-                        )
-                    }
+                items(messages) { message ->
+                    ChatMessageItem(
+                        message = message,
+                        isCurrentUser = message.senderId == uiState.currentUser?.uid,
+                    )
                 }
             }
-        }}
+        }
+    }
+}
 
 @Composable
 private fun ChatMessageItem(

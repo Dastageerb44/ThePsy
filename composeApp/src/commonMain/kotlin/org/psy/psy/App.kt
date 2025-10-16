@@ -47,6 +47,7 @@ import org.psy.psy.presentation.screens.PrivacyScreen
 import org.psy.psy.presentation.components.navigation.*
 import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
 import org.psy.psy.session.UserSession
+import kotlin.math.log
 
 @Composable
 fun App() {
@@ -380,22 +381,12 @@ fun App() {
                         )
                     }
 
-                    // Patient Routes
                     composable(NavigationScreen.PATIENT_HOME.route) {
                         PatientHomeScreenWithDrawer(
-                            onNavigateToMoodTracker = {
-                                navController.navigate(NavigationScreen.PATIENT_MOOD_TRACKER.route)
-                            },
-                            onNavigateToProfile = {
-                                navController.navigate(NavigationScreen.PROFILE.route)
-                            },
-                            onNavigateToTerms = {
-                                navController.navigate(NavigationScreen.TERMS.route)
-                            },
-                            onNavigateToPrivacy = {
-                                navController.navigate(NavigationScreen.PRIVACY.route)
-                            }
-                        )
+                            navigateTo = {
+                                android.util.Log.d("1234", "App: "+it)
+                                navController.navigate(it)
+                          })
                     }
 
                     composable(NavigationScreen.PATIENT_CALENDAR.route) {

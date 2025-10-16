@@ -18,11 +18,8 @@ import org.koin.compose.koinInject
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PatientHomeScreenWithDrawer(
-    onNavigateToMoodTracker: () -> Unit = {},
-    onNavigateToProfile: () -> Unit = {},
-    onNavigateToTerms: () -> Unit = {},
-    onNavigateToPrivacy: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    navigateTo:(String) -> Unit
 ) {
     val authViewModel: AuthViewModel = koinInject()
     var showDrawer by remember { mutableStateOf(false) }
@@ -31,39 +28,21 @@ fun PatientHomeScreenWithDrawer(
         modifier = modifier.fillMaxSize()
     ) {
         // Main content
-        PatientHomeScreen(onNavigateToMoodTracker = onNavigateToMoodTracker)
+        PatientHomeScreen(navigateTo = navigateTo) {
+            showDrawer = true
+        }
         
         // Hamburger menu button - positioned at top right
-        IconButton(
-            onClick = { showDrawer = true },
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(16.dp)
-                .size(48.dp)
-                .background(
-                    Color.White,
-                    shape = CircleShape
-                )
-        ) {
-            Icon(
-                imageVector = Icons.Outlined.Menu,
-                contentDescription = "Menu",
-                tint = Color(0xFF1F2937),
-                modifier = Modifier.size(24.dp)
-            )
-        }
+
     }
     
     // Drawer Menu
     if (showDrawer) {
         PatientDrawerMenu(
             onDismiss = { showDrawer = false },
-            onNavigateToProfile = onNavigateToProfile,
-            onNavigateToTerms = onNavigateToTerms,
-            onNavigateToPrivacy = onNavigateToPrivacy,
+            navigateTo = navigateTo,
             onLogout = {
                 authViewModel.logout()
-                // Navigation is handled automatically in App.kt when currentUser becomes null
             }
         )
     }

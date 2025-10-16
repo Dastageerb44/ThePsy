@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
+import org.psy.psy.navigation.NavigationScreen
 import org.psy.psy.ui.theme.PrimaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
@@ -31,9 +32,7 @@ import psycmp.composeapp.generated.resources.logo
 @Composable
 fun PatientDrawerMenu(
     onDismiss: () -> Unit,
-    onNavigateToProfile: () -> Unit,
-    onNavigateToTerms: () -> Unit,
-    onNavigateToPrivacy: () -> Unit,
+    navigateTo: (String) -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -110,7 +109,7 @@ fun PatientDrawerMenu(
                     icon = Icons.Outlined.Person,
                     title = "Profile",
                     onClick = {
-                        onNavigateToProfile()
+                        navigateTo(NavigationScreen.PROFILE.route)
                         onDismiss()
                     }
                 )
@@ -124,7 +123,7 @@ fun PatientDrawerMenu(
                     icon = Icons.Outlined.Description,
                     title = "Terms and Conditions",
                     onClick = {
-                        onNavigateToTerms()
+                        NavigationScreen.TERMS.route
                         onDismiss()
                     }
                 )
@@ -138,7 +137,7 @@ fun PatientDrawerMenu(
                     icon = Icons.Outlined.PrivacyTip,
                     title = "Privacy Policy",
                     onClick = {
-                        onNavigateToPrivacy()
+                        NavigationScreen.PRIVACY.route
                         onDismiss()
                     }
                 )
