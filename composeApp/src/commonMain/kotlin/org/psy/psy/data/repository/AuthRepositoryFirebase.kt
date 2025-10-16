@@ -20,7 +20,7 @@ class AuthRepositoryFirebase(
     private val localStorageService: LocalStorageService
 ) : AuthRepository {
 
-        override suspend fun signUp(userData: RegisterUserData) =  firebaseService.createUser(userData.email, userData.password)
+        override suspend fun signUp(userData: RegisterUserData) =  firebaseService.createUser(userData)
 
 
     override suspend fun getCurrentUser() = firebaseService.auth().currentUser

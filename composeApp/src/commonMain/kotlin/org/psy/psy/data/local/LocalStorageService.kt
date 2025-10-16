@@ -31,18 +31,19 @@ class LocalStorageService(private val settings: Settings) {
     // User data management
     fun saveUserData(user: User) {
         try {
-            val userJson = json.encodeToString(user)
+            val localUser = user.toLocalUser()
+            val userJson = json.encodeToString(localUser)
             settings.putString(KEY_USER_DATA, userJson)
         } catch (e: Exception) {
             println("Error saving user data: ${e.message}")
         }
     }
-    
+
     fun getUserData(): User? {
         return try {
             val userJson: String? = settings.getStringOrNull(KEY_USER_DATA)
             if (userJson != null) {
-                json.decodeFromString<User>(userJson)
+                json.decodeFromString<LocalUser>(userJson).toUser()
             } else {
                 null
             }
@@ -52,22 +53,23 @@ class LocalStorageService(private val settings: Settings) {
         }
     }
 
-    
+
     // Therapist info management
     fun saveMatchedTherapist(therapist: User) {
         try {
-            val therapistJson = json.encodeToString(therapist)
+            val localTherapist = therapist.toLocalUser()
+            val therapistJson = json.encodeToString(localTherapist)
             settings.putString(KEY_MATCHED_THERAPIST, therapistJson)
         } catch (e: Exception) {
             println("❌ Error saving matched therapist: ${e.message}")
         }
     }
-    
+
     fun getMatchedTherapist(): User? {
         return try {
             val therapistJson: String? = settings.getStringOrNull(KEY_MATCHED_THERAPIST)
             if (therapistJson != null) {
-                json.decodeFromString<User>(therapistJson)
+                json.decodeFromString<LocalUser>(therapistJson).toUser()
             } else {
                 null
             }

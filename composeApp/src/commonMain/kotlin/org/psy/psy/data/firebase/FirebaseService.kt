@@ -9,27 +9,29 @@ import org.psy.psy.domain.model.AuthResult
 import org.psy.psy.domain.model.User
 import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.data.models.UserRole
+import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.session.UserSession
 import org.psy.psy.utils.TimeProvider
 
-class FirebaseService(private val firebase: Firebase) {
+class FirebaseService() {
 
-    fun auth() = firebase.auth
-    private fun firestore() = firebase.firestore
+    fun auth() = Firebase.auth
 
-    suspend fun createUser(email: String, password: String): AuthResult {
+    private fun firestore() =  Firebase.firestore
+
+    suspend fun createUser(userData: RegisterUserData): AuthResult {
         return try {
-            val authResult = auth().createUserWithEmailAndPassword(email, password)
+            val authResult = auth().createUserWithEmailAndPassword(userData.email, userData.password)
             val firebaseUser = authResult.user
 
             if (firebaseUser != null) {
                 val user = User(
                     uid = firebaseUser.uid,
-                    email = firebaseUser.email ?: email,
-                    displayName = firebaseUser.displayName ?: email.substringBefore("@"),
-                    phoneNumber = firebaseUser.phoneNumber,
-                    createdAt = TimeProvider.currentTimeMillis(),
-                    role = UserRole.PATIENT.name,
+                    email = firebaseUser.email ?: userData.email,
+                    displayName = userData.name,
+                    phoneNumber = userData.phoneNumber,
+                    role = userData.role.name,
+                    gender = userData.gender,
                     questionnaireAnswers = null
                 )
 

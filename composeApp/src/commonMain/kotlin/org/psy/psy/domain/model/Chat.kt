@@ -9,27 +9,17 @@ import org.psy.psy.utils.TimeProvider
  */
 @Serializable
 data class ChatMessage(
-    val id: String,
+    val id: String? = null,
     val conversationId: String,
     val message: String,
     val timestamp: Timestamp = Timestamp.now(),
     val senderId: String,
-    val senderRole: org.psy.psy.data.models.UserRole,
-    val messageType: MessageType = MessageType.TEXT,
     val attachmentUrl: String? = null
 )
 
 
+
 @Serializable
-enum class MessageType {
-    TEXT,
-    IMAGE,
-    FILE,
-    VOICE,
-    VIDEO
-}
-
-
 data class Conversation(
     val id: String,
     val occupants: List<String>,

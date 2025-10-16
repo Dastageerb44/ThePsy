@@ -33,10 +33,11 @@ import kotlin.math.sin
 val appModule = module {
     
     // Firebase Services
-    single<Firebase> { Firebase }
-    single<FirebaseService> { FirebaseService(get()) }
-    single<ChatService> { ChatService(get()) }
-    
+
+    single<ChatService> { ChatService() }
+
+    single<FirebaseService> { FirebaseService() }
+
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }
     
@@ -84,8 +85,8 @@ val appModule = module {
     single<GetUserProfileUseCase> { GetUserProfileUseCase(get()) }
     
     // Presentation Layer
-    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get(), get()) }
-    single<ChatViewModel> { ChatViewModel(get(), get()) }
+    single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get()) }
+    single<ChatViewModel> { ChatViewModel(get(), get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
 
 }

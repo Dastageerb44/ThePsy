@@ -2,6 +2,7 @@ package org.psy.psy.presentation.screens.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -39,7 +40,6 @@ class AuthViewModel(
     private val updateUserQuestionnaireAnswersUseCase: UpdateUserQuestionnaireAnswersUseCase,
     private val matchTherapistUseCase: MatchTherapistUseCase,
     private val localStorageService: LocalStorageService,
-    private val firebaseService: FirebaseService
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AuthUiState())
@@ -51,7 +51,14 @@ class AuthViewModel(
 
     init {
         viewModelScope.launch {
-            _uiState.update { it .copy(isInitializing = firebaseService.auth().currentUser != null )}
+            _uiState.update { it.copy(isInitializing = true) }
+            _currentUser.value = getCurrentUserUseCase()
+            viewModelScope.launch {
+                delay(2000)
+                _uiState.update { it.copy(isInitializing = false) }
+
+            }
+
         }
     }
 

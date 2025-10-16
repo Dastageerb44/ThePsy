@@ -34,7 +34,6 @@ import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScr
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.data.models.UserRole
-import org.psy.psy.domain.model.User
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
@@ -85,7 +84,7 @@ fun App() {
                         val hasTherapyType = !currentUser!!.therapyType.isNullOrEmpty()
                         val hasAssignedTherapist = !currentUser!!.assignedTherapist.isNullOrEmpty()
                         val hasConversationId = !currentUser!!.conversationId.isNullOrEmpty()
-
+                        android.util.Log.d("1234", "App: "+hasCompletedQuestionnaire)
                         when {
                             !hasCompletedQuestionnaire -> {
                                 // User hasn't completed questionnaire, go to questionnaire
@@ -102,15 +101,12 @@ fun App() {
                             }
 
                             !hasAssignedTherapist -> {
-                                // User completed questionnaire and therapy type but no therapist, go to matching
                                 navController.navigate(NavigationScreen.THERAPIST_MATCHING.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
                             }
 
                             !hasConversationId -> {
-                                // User has therapist but no conversation, create one and go to home
-                                // This will be handled by the matching screen
                                 navController.navigate(NavigationScreen.THERAPIST_MATCHING.route) {
                                     popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                                 }
@@ -408,7 +404,7 @@ fun App() {
 
                     composable(NavigationScreen.CONSULTATION_ROOM.route) {
                         ConsultationRoomScreen(
-                             = UserSession.user.value,
+                            patient = UserSession.user.value,
                             onBackClick = { navController.navigate(NavigationScreen.PATIENT_HOME.route) }
                         )
                     }

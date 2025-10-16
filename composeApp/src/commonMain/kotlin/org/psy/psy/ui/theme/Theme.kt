@@ -19,7 +19,7 @@ private val LightColorScheme =
     lightColorScheme(
         primary = PrimaryColor,
         secondary = SecondaryColor,
-        background = BackgroundColor,
+        background = Color.White,
         surface = WhiteColor,
         onPrimary = WhiteColor,
         onSecondary = BlackColor,

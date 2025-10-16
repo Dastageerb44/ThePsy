@@ -1,5 +1,6 @@
 package org.psy.psy.presentation.screens.therapist
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,8 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -22,12 +26,14 @@ import dev.gitlive.firebase.firestore.Timestamp
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.Font
+import org.jetbrains.compose.resources.painterResource
 import org.psy.psy.presentation.screens.chat.ChatViewModel
 import org.koin.compose.koinInject
 import org.psy.psy.domain.model.User
 import org.psy.psy.utils.TimeProvider
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
+import psycmp.composeapp.generated.resources.outline_search_24
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
@@ -37,7 +43,7 @@ fun TherapistChatsScreen(
     modifier: Modifier = Modifier
 ) {
     val chatViewModel: ChatViewModel = koinInject()
-    val conversations by chatViewModel.conversation.collectAsState()
+    val uiState = chatViewModel.uiState.collectAsState()
     LaunchedEffect(Unit) {
         chatViewModel.getTherapistConversations()
     }
@@ -52,29 +58,30 @@ fun TherapistChatsScreen(
             color = Color.White,
             shadowElevation = 1.dp
         ) {
-            Column(
-                modifier = Modifier.padding(24.dp)
-            ) {
+            Box(
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
+
+                ) {
                 Text(
-                    text = "Consultation Rooms",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1F2937),
+                    text = "Recent Chats",
+                    fontSize = 18.sp,
+                    modifier = Modifier.align(alignment = Alignment.CenterStart),
+                    fontWeight = FontWeight.Medium,
+                    color = Color(0xff1B1A57),
                     fontFamily = FontFamily(Font(Res.font.Inter))
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Text(
-                    text = "Active conversations with your patients",
-                    fontSize = 16.sp,
-                    color = Color(0xFF6B7280),
-                    fontFamily = FontFamily(Font(Res.font.Inter))
+                Image(
+                    modifier = Modifier.align(alignment = Alignment.CenterEnd),
+                    painter = painterResource(Res.drawable.outline_search_24),
+                    contentDescription = null,
+                    colorFilter = ColorFilter.tint(color = Color(0xff4F5E7B))
                 )
             }
         }
 
-        // Consultation rooms list
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -83,15 +90,16 @@ fun TherapistChatsScreen(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp),
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-
-                val displayConversations = conversations
+                val displayConversations = uiState.value.conversations
                 items(displayConversations) { conversation ->
                     ConsultationRoomItem(
+                        modifier = Modifier.clickable(onClick = {
+                            onNavigateToChat(conversation)
+                        }),
                         conversation = conversation,
-                        onClick = { onNavigateToChat(conversation) }
                     )
                 }
             }
@@ -101,100 +109,71 @@ fun TherapistChatsScreen(
 
 @Composable
 private fun ConsultationRoomItem(
-    conversation: User,
-    onClick: () -> Unit
+    modifier: Modifier = Modifier,
+    conversation: User
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() },
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        shape = RoundedCornerShape(16.dp)
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth(),
+        contentAlignment = Alignment.Center
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.fillMaxWidth(0.5f)
+                .align(Alignment.CenterStart), verticalAlignment = Alignment.CenterVertically
         ) {
-            // Patient avatar
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .background(
-                        Color(0xFFF3F4F6),
-                        shape = CircleShape
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Box(modifier = Modifier.size(50.dp)
+                .background(
+                    Color(0xFFF3F4F6),
+                    shape = CircleShape,
+                ), contentAlignment = Alignment.Center) {
                 if (conversation.profilePicture != null) {
                     AsyncImage(
                         model = conversation.profilePicture, contentDescription = null,
-                        modifier = Modifier.clip(CircleShape).fillMaxSize()
+                        modifier = Modifier
+                            .fillMaxSize()
                     )
                 } else {
-
                     Text(
                         text = (conversation.displayName ?: "U").split(" ").map { it.first() }
                             .joinToString(""),
                         fontSize = 18.sp,
+                        modifier = Modifier,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF6B7280),
-                        fontFamily = FontFamily(Font(Res.font.Inter))
-                    )
-                }
-
-            }
-
-            Spacer(modifier = Modifier.width(16.dp))
-
-            // Room info
-            Column(
-                modifier = Modifier.weight(1f)
-            ) {
-                Text(
-                    text = conversation.displayName ?: "Unknown Patient",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF1F2937),
-                    fontFamily = FontFamily(Font(Res.font.Inter))
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = conversation.lastMessage?.message ?: "No messages yet",
-                    fontSize = 14.sp,
-                    color = Color(0xFF6B7280),
-                    fontFamily = FontFamily(Font(Res.font.Inter)),
-                    maxLines = 2,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                )
-            }
-
-            // Status and time
-            Column(
-                horizontalAlignment = Alignment.End
-            ) {
-                // Online status
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-
-
-                    Spacer(modifier = Modifier.width(4.dp))
-
-                    Text(
-                        text = formatTime(conversation.lastMessage?.timestamp),
-                        fontSize = 12.sp,
-                        color = Color(0xFF333333),
+                        textAlign = TextAlign.Center,
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
                 }
             }
+
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Text(
+                text = conversation.displayName ?: "Unknown Patient",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color(0xFF1F2937),
+                fontFamily = FontFamily(Font(Res.font.Inter))
+            )
         }
+
+        Text(
+            text = formatTime(conversation.lastMessage?.timestamp),
+            fontSize = 12.sp,
+            modifier = Modifier.align(Alignment.CenterEnd)
+                .padding(end = 16.dp),
+            color = Color(0xFF333333),
+            fontFamily = FontFamily(Font(Res.font.Inter))
+        )
+
+
     }
+
+
 }
 
 

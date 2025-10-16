@@ -1,5 +1,6 @@
 package org.psy.psy.presentation.components.navigation
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -11,13 +12,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.DrawableResource
 import org.psy.psy.ui.theme.PrimaryColor
-
-data class PatientNavigationItem(
-    val route: String,
-    val title: String,
-    val icon: ImageVector
-)
+import psycmp.composeapp.generated.resources.Res
+import psycmp.composeapp.generated.resources.ic_calendar
+import psycmp.composeapp.generated.resources.ic_home
+import psycmp.composeapp.generated.resources.ic_message
+import psycmp.composeapp.generated.resources.ic_notification
 
 @Composable
 fun PatientBottomNavigationBar(
@@ -26,57 +27,21 @@ fun PatientBottomNavigationBar(
     modifier: Modifier = Modifier
 ) {
     val navigationItems = listOf(
-        PatientNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_HOME.route, "Home", Icons.Outlined.Home),
-        PatientNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_CALENDAR.route, "Calendar", Icons.Outlined.DateRange),
-        PatientNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_CHAT.route, "Chat", Icons.Filled.Chat),
-        PatientNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_NOTIFICATION.route, "Notification", Icons.Outlined.Notifications)
+        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_HOME.route, "Home",
+            Res.drawable.ic_home
+        ),
+        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_CALENDAR.route, "Calendar",
+            Res.drawable.ic_calendar),
+        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.CONSULTATION_ROOM.route, "Chat",
+            Res.drawable.ic_message),
+        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_NOTIFICATION.route, "Notification",
+            Res.drawable.ic_notification)
     )
 
-    NavigationBar(
+    CustomBottomNavigation(
+        items = navigationItems,
+        currentRoute = currentRoute,
+        onNavigate = onNavigate,
         modifier = modifier
-            .fillMaxWidth()
-            .height(80.dp),
-        containerColor = Color.White,
-        tonalElevation = 4.dp
-    ) {
-        navigationItems.forEach { item ->
-            val isSelected = currentRoute == item.route
-            
-            NavigationBarItem(
-                icon = {
-                    if (isSelected) {
-                        // Active state - white icon on colored background
-                        Box(
-                            modifier = Modifier
-                                .size(32.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = item.icon,
-                                contentDescription = "",
-                                tint = Color.White,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    } else {
-                        // Inactive state - outlined icon
-                        Icon(
-                            imageVector = item.icon,
-                            contentDescription = "",
-                            tint = Color(0xFF6B7280),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                },
-                label = null, // No labels for cleaner look
-                selected = isSelected,
-                onClick = { onNavigate(item.route) },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Color.White,
-                    unselectedIconColor = Color(0xFF6B7280),
-                    indicatorColor = PrimaryColor
-                )
-            )
-        }
-    }
+    )
 }

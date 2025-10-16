@@ -15,17 +15,20 @@ import org.psy.psy.domain.model.Conversation
 import org.psy.psy.domain.model.User
 import org.psy.psy.utils.TimeProvider
 
-class ChatService(private val firebase: Firebase) {
+class ChatService() {
 
-    fun auth() = firebase.auth
-    private fun firestore() = firebase.firestore
+
+    fun auth() = Firebase.auth
+
+    private fun firestore() =  Firebase.firestore
 
     suspend fun sendMessage(message: ChatMessage): Boolean {
         return try {
+            val message = message.copy(id = firestore().collection("conversations").document.id)
             val messageRef = firestore().collection("conversations")
                 .document(message.conversationId)
                 .collection("messages")
-                .document(message.id)
+                .document(message.id?:"")
 
             val conversationRef = firestore().collection("users")
                 .document(auth().currentUser?.uid?: "")
@@ -56,7 +59,7 @@ class ChatService(private val firebase: Firebase) {
         firestore().collection("conversations")
             .document(conversationId)
             .collection("messages")
-            .orderBy("timestamp", dev.gitlive.firebase.firestore.Direction.DESCENDING)
+            .orderBy("timestamp", dev.gitlive.firebase.firestore.Direction.ASCENDING)
             .snapshots
             .onEach { snapshot: QuerySnapshot ->
                 val messages = snapshot.documents.mapNotNull { document: DocumentSnapshot ->
@@ -73,6 +76,7 @@ class ChatService(private val firebase: Firebase) {
             .collect { }
 
         awaitClose {
+            close()
         }
     }
 
@@ -81,16 +85,19 @@ class ChatService(private val firebase: Firebase) {
         return try {
 
             val snapshot = firestore().collection("users")
-                .where { "assignedTherapist" contains (auth().currentUser?.uid ?:"") }
+                .where { "assignedTherapist" equalTo (auth().currentUser?.uid ?:"") }
                 .get()
-
+            println("1234, getConversations: "+snapshot.documents)
             val conversations = snapshot.documents.mapNotNull { document ->
                 try {
                     document.data<User>()
                 } catch (e: Exception) {
+                    e.printStackTrace()
                     null 
                 }
             }
+
+            println("1234, getConversations: ${auth().currentUser?.uid} "+conversations)
             conversations
 
         } catch (e: Exception) {
@@ -103,7 +110,7 @@ class ChatService(private val firebase: Firebase) {
     suspend fun createConversation(therapistId: String, patientId: String): String? {
         return try {
             val documentId = firestore().collection("conversations").document.id
-            val conversation = Conversation(documentId, listOf(therapistId, patientId),)
+            val conversation = Conversation(documentId, listOf(therapistId, patientId))
             firestore().collection("conversations")
                 .document(documentId)
                 .set(conversation)

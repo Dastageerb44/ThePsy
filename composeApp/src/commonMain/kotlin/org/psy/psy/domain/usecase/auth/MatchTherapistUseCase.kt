@@ -12,7 +12,7 @@ import org.psy.psy.utils.TimeProvider
 class MatchTherapistUseCase(
     private val firebaseService: FirebaseService,
     private val localStorageService: LocalStorageService,
-    private val chatRepository: ChatRepositoryFirebase
+    private val chatRepository: ChatRepository
 ) {
 
     suspend operator fun invoke(patientId: String): MatchResult {
@@ -29,10 +29,10 @@ class MatchTherapistUseCase(
             val randomTherapist = therapists.random()
 
             val conversationSaved = chatRepository.createConversation(randomTherapist.uid?:"", patientId)
-            if (conversationSaved?.isEmpty() == true) {
+            if (conversationSaved == null) {
                 return MatchResult(
                     isSuccess = false,
-                    errorMessage = "Failed to save conversation"
+                    errorMessage = "Failed to create conversation"
                 )
             }
 

@@ -1,6 +1,7 @@
 package org.psy.psy.domain.model
 
 
+import dev.gitlive.firebase.firestore.Timestamp
 import kotlinx.serialization.Serializable
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.utils.TimeProvider
@@ -20,7 +21,7 @@ data class User(
     val assignedTherapist: String? = null,   // Assigned therapist UID for patients
     val conversationId: String? = null, // Conversation ID for chat
     val lastMessage: ChatMessage? = null,
-    val createdAt: Long = TimeProvider.currentTimeMillis(),
+    val createdAt: Timestamp = Timestamp.now(),
 ) {
     public fun getRole(): UserRole {
         return UserRole.valueOf(role ?: UserRole.PATIENT.name)

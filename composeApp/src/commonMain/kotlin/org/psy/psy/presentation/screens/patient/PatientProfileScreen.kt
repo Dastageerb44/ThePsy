@@ -171,7 +171,7 @@ fun PatientProfileScreen(
                 // Role
                 ProfileDetailItem(
                     label = "Account Type",
-                    value = user?.role?.name?.replaceFirstChar { it.uppercase() } ?: "Patient"
+                    value = user?.getRole()?.name?.replaceFirstChar { it.uppercase() } ?: "Patient"
                 )
             }
         }
