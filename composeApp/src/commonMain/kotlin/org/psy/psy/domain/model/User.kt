@@ -4,7 +4,6 @@ package org.psy.psy.domain.model
 import dev.gitlive.firebase.firestore.Timestamp
 import kotlinx.serialization.Serializable
 import org.psy.psy.data.models.UserRole
-import org.psy.psy.utils.TimeProvider
 
 @Serializable
 data class User(
@@ -20,6 +19,7 @@ data class User(
     val questionnaireAnswers: QuestionnaireAnswers? = null, // Completed questionnaire answers
     val assignedTherapist: String? = null,   // Assigned therapist UID for patients
     val conversationId: String? = null, // Conversation ID for chat
+    val phqAnswers: PHQAnswers? = null,
     val lastMessage: ChatMessage? = null,
     val createdAt: Timestamp = Timestamp.now(),
 ) {

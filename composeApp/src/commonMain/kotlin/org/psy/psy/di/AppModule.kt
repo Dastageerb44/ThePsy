@@ -28,6 +28,10 @@ import org.psy.psy.domain.usecase.auth.MatchTherapistUseCase
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.patient.mood_tracker.MoodTrackerViewModel
 import org.psy.psy.presentation.screens.chat.ChatViewModel
+import org.psy.psy.data.repository.JournalRepositoryImpl
+import org.psy.psy.domain.repository.JournalRepository
+import org.psy.psy.presentation.screens.patient.journal.JournalTrackerViewModel
+import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
 import kotlin.math.sin
 
 val appModule = module {
@@ -72,6 +76,11 @@ val appModule = module {
     single<AuthRepository> { AuthRepositoryFirebase(get(), get()) }
     single<ChatRepository> { ChatRepositoryFirebase(get()) }
     single<MoodTrackerRepository> { MoodTrackerRepositoryImpl(get()) }
+import org.psy.psy.data.repository.phq.PHQRepositoryImpl
+import org.psy.psy.domain.repository.phq.PHQRepository
+
+    single<JournalRepository> { JournalRepositoryImpl(get()) }
+    single<PHQRepository> { PHQRepositoryImpl(get()) }
     
     // Domain Layer - Use Cases
     single<SignUpUseCase> { SignUpUseCase(get()) }
@@ -88,5 +97,11 @@ val appModule = module {
     single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get()) }
     single<ChatViewModel> { ChatViewModel(get(), get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
+    single<JournalTrackerViewModel> { JournalTrackerViewModel(get()) }
+import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
+
+    single<PHQViewModel> { PHQViewModel(get()) }
+    single<PatientHomeViewModel> { PatientHomeViewModel(get()) }
+    single<PHQViewModel> { PHQViewModel() }
 
 }

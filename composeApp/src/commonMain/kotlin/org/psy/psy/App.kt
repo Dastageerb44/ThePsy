@@ -38,7 +38,7 @@ import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
 import org.psy.psy.presentation.screens.patient.mood_tracker.PatientMoodTrackerScreen
-import org.psy.psy.presentation.screens.patient.PatientJournalTrackerScreen
+import org.psy.psy.presentation.screens.patient.journal.PatientJournalTrackerScreen
 import org.psy.psy.presentation.screens.therapist.*
 import org.psy.psy.presentation.screens.admin.*
 import org.psy.psy.presentation.screens.chat.ConsultationRoomScreen
@@ -47,6 +47,10 @@ import org.psy.psy.presentation.screens.TermsScreen
 import org.psy.psy.presentation.screens.PrivacyScreen
 import org.psy.psy.presentation.components.navigation.*
 import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
+import org.psy.psy.presentation.screens.patient.phq.PHQScreen
+import org.psy.psy.presentation.screens.patient.PatientCalendarScreen
+import org.psy.psy.presentation.screens.patient.PatientNotificationScreen
+import org.psy.psy.presentation.screens.patient.PatientProfileScreen
 import org.psy.psy.session.UserSession
 
 @Composable
@@ -85,7 +89,6 @@ fun App() {
                         val hasTherapyType = !currentUser!!.therapyType.isNullOrEmpty()
                         val hasAssignedTherapist = !currentUser!!.assignedTherapist.isNullOrEmpty()
                         val hasConversationId = !currentUser!!.conversationId.isNullOrEmpty()
-                        android.util.Log.d("1234", "App: "+hasCompletedQuestionnaire)
                         when {
                             !hasCompletedQuestionnaire -> {
                                 // User hasn't completed questionnaire, go to questionnaire
@@ -384,7 +387,6 @@ fun App() {
                     composable(NavigationScreen.PATIENT_HOME.route) {
                         PatientHomeScreenWithDrawer(
                             navigateTo = {
-                                android.util.Log.d("1234", "App: "+it)
                                 navController.navigate(it)
                           })
                     }
@@ -403,6 +405,8 @@ fun App() {
                     composable(NavigationScreen.PATIENT_NOTIFICATION.route) {
                         PatientNotificationScreen()
                     }
+
+
 
                     composable(NavigationScreen.PATIENT_MOOD_TRACKER.route) {
                         PatientMoodTrackerScreen()
@@ -476,9 +480,13 @@ fun App() {
                             onFinish = { navController.navigate(NavigationScreen.LOGIN.route) }
                         )
                     }
+                    composable(NavigationScreen.PHQ_SCREEN.route) {
+                        PHQScreen()
+                    }
                 }
             }
         }
     }
 }
+
 

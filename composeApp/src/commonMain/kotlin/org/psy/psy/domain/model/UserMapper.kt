@@ -16,6 +16,7 @@ fun User.toLocalUser(): LocalUser {
         questionnaireAnswers = this.questionnaireAnswers,
         assignedTherapist = this.assignedTherapist,
         conversationId = this.conversationId,
+        phqAnswers = this.phqAnswers,
         createdAt = this.createdAt.seconds
     )
 }
@@ -34,6 +35,7 @@ fun LocalUser.toUser(): User {
         questionnaireAnswers = this.questionnaireAnswers,
         assignedTherapist = this.assignedTherapist,
         conversationId = this.conversationId,
+        phqAnswers = this.phqAnswers,
         createdAt = dev.gitlive.firebase.firestore.Timestamp(this.createdAt, 0)
     )
 }

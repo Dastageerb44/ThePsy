@@ -50,6 +50,8 @@ enum class NavigationScreen(val route: String) {
     PROFILE("profile"),
     SETTINGS("settings"),
     TERMS("terms"),
-    PRIVACY("privacy");
+    PRIVACY("privacy"),
+
+    PHQ_SCREEN("phq_screen")
 
 }

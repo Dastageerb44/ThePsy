@@ -12,6 +12,7 @@ import org.psy.psy.data.models.UserRole
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.session.UserSession
 import org.psy.psy.utils.TimeProvider
+import dev.gitlive.firebase.Timestamp
 
 class FirebaseService() {
 
@@ -310,6 +311,39 @@ class FirebaseService() {
 
     fun generateDocumentId(): String {
         return firestore().document("users").id
+    }
+
+    suspend fun addJournal(journal: org.psy.psy.domain.model.Journal) {
+        firestore().collection("journals").document(journal.id).set(journal.copy(timestamp = Timestamp.now().seconds))
+    }
+
+    suspend fun getJournals(pageSize: Int, lastVisibleJournalId: String? = null): List<org.psy.psy.domain.model.Journal> {
+        val query = firestore().collection("journals").orderBy("timestamp", Direction.DESCENDING).limit(pageSize.toLong())
+        val snapshot = if (lastVisibleJournalId != null) {
+            val lastDocument = firestore().collection("journals").document(lastVisibleJournalId).get()
+            query.startAfter(lastDocument).get()
+        } else {
+            query.get()
+        }
+        return snapshot.documents.map { it.data() }
+    }
+
+    suspend fun updateJournal(journal: org.psy.psy.domain.model.Journal) {
+        firestore().collection("journals").document(journal.id).set(journal, merge = true)
+    }
+
+    suspend fun deleteJournal(journalId: String) {
+        firestore().collection("journals").document(journalId).delete()
+    }
+
+    suspend fun submitPhqAnswers(answers: org.psy.psy.domain.model.PHQAnswers): Result<Unit> {
+        return try {
+            val userId = auth().currentUser?.uid ?: return Result.failure(Exception("User not logged in"))
+            firestore().collection("users").document(userId).update("phqAnswers", answers)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
 }

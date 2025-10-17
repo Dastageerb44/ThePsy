@@ -1,6 +1,7 @@
 package org.psy.psy.data.local
 
 import kotlinx.serialization.Serializable
+import org.psy.psy.domain.model.PHQAnswers
 import org.psy.psy.domain.model.QuestionnaireAnswers
 import org.psy.psy.domain.model.User
 
@@ -18,6 +19,7 @@ data class LocalUser(
     val questionnaireAnswers: QuestionnaireAnswers? = null,
     val assignedTherapist: String? = null,
     val conversationId: String? = null,
+    val phqAnswers: PHQAnswers? = null,
     val createdAt: Long
 )
 

@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -35,7 +36,8 @@ import org.psy.psy.navigation.NavigationScreen
 import org.psy.psy.ui.theme.SecondaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
-
+import org.koin.compose.koinInject
+import org.psy.psy.utils.TimeProvider
 val colorTextSlightlyFaded = Color(0xFF59A2AC)
 val colorPhqTitle = Color(0xFF3A8F9B)
 
@@ -48,12 +50,16 @@ val cardBackgroundMedium = Color(0xFFAAD7D9)
 val textOnDark = Color.White
 val textOnDarkFaded = Color.White.copy(alpha = 0.8f)
 
+
+
 @Composable
 fun PatientHomeScreen(
     modifier: Modifier = Modifier,
     navigateTo: (String) -> Unit,
     showDrawer: () -> Unit = {},
 ) {
+    val viewModel: PatientHomeViewModel = koinInject()
+    val uiState  = viewModel.uiState.collectAsState().value
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -216,9 +222,12 @@ fun PatientHomeScreen(
                    // Spacer(modifier = Modifier.height(24.dp))
                     ActionCards(navigateTo)
                     Spacer(modifier = Modifier.height(16.dp))
-                    SelfCareCard()
+                    SelfCareCard(navigateTo)
                     Spacer(modifier = Modifier.height(16.dp))
-                    PhqCard()
+                    val showPhqCard = uiState.currentUser?.phqAnswers?.timestamp?.let { it.seconds < TimeProvider.currentTimeMillis() / 1000 - 2592000 } ?: true
+                    if (showPhqCard) {
+                        PhqCard(navigateTo)
+                    }
                     Spacer(modifier = Modifier.height(16.dp))
                     TodaysTipCard()
                 }
@@ -359,7 +368,7 @@ fun ActionCard(title: String, subtitle: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun SelfCareCard() {
+fun SelfCareCard(navigateTo: (String) -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -382,7 +391,9 @@ fun SelfCareCard() {
             )
             Spacer(modifier = Modifier.height(12.dp))
             Button(
-                onClick = { /*TODO*/ },
+                onClick = {
+                    navigateTo(NavigationScreen.PHQ_SCREEN.route)
+                },
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(containerColor = Color.White),
                 border = BorderStroke(1.dp, cardBackgroundMedium),
@@ -400,7 +411,7 @@ fun SelfCareCard() {
 }
 
 @Composable
-fun PhqCard() {
+fun PhqCard(navigateTo: (String) -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -422,7 +433,7 @@ fun PhqCard() {
             )
             Spacer(modifier = Modifier.height(12.dp))
             Button(
-                onClick = { /*TODO*/ },
+                onClick = { navigateTo(NavigationScreen.PHQ_SCREEN.route) },
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(containerColor = cardBackgroundMedium),
                 border = BorderStroke(1.dp, Color.White),
