@@ -31,6 +31,7 @@ enum class NavigationScreen(val route: String) {
     CONSULTATION_ROOM("consultation_room"),
     PATIENT_NOTIFICATION("patient_notification"),
     PATIENT_MOOD_TRACKER("patient_mood_tracker"),
+    PATIENT_JOURNAL_TRACKER("patient_journal_tracker"),
     
     // Matching Route
     THERAPIST_MATCHING("therapist_matching"),

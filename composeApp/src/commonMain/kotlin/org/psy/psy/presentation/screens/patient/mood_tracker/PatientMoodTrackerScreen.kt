@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.patient
+package org.psy.psy.presentation.screens.patient.mood_tracker
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -13,35 +13,26 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowRight
-import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.resources.Font
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.psy.psy.presentation.components.RoundCornerButton
-import org.psy.psy.presentation.screens.auth.AuthViewModel
-import org.psy.psy.presentation.screens.patient.mood_tracker.MoodTrackerViewModel
+import org.psy.psy.presentation.components.TabSelector
 import org.psy.psy.ui.theme.PrimaryColor
-import org.psy.psy.ui.theme.SecondaryColor
-import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.angry
 import psycmp.composeapp.generated.resources.downcast_face
@@ -93,63 +84,14 @@ fun PatientMoodTrackerScreen(
             .fillMaxSize()
             .padding(24.dp)
     ) {
-        // Tab selector with background
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    color = Color(0xFFAAD7D9).copy(alpha = 0.2f),
-                    shape = RoundedCornerShape(6.dp)
-                )
-                .padding(4.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                // Today's Mood tab
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clickable { selectedTab = 0 }
-                        .background(
-                            color = if (selectedTab == 0) Color.White else Color.Transparent,
-                            shape = RoundedCornerShape(6.dp)
-                        )
-                        .padding(vertical = 12.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(Res.string.mood_tracker_today),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = if (selectedTab == 0) SecondaryColor else Color.White,
-                        fontFamily = FontFamily(Font(Res.font.Inter))
-                    )
-                }
-
-                // Weekly Report tab
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clickable { selectedTab = 1 }
-                        .background(
-                            color = if (selectedTab == 1) Color.White else Color.Transparent,
-                            shape = RoundedCornerShape(6.dp)
-                        )
-                        .padding(vertical = 12.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(Res.string.mood_tracker_weekly),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = if (selectedTab == 1) SecondaryColor else Color.White,
-                        fontFamily = FontFamily(Font(Res.font.Inter))
-                    )
-                }
-            }
-        }
+        TabSelector(
+            selectedTab = selectedTab,
+            onTabSelected = { selectedTab = it },
+            tabTitles = listOf(
+                stringResource(Res.string.mood_tracker_today),
+                stringResource(Res.string.mood_tracker_weekly)
+            )
+        )
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -351,7 +293,7 @@ fun PatientMoodTrackerScreen(
 
 @Composable
 fun WeeklyMoodItem(
-    moodImage: org.jetbrains.compose.resources.DrawableResource,
+    moodImage: DrawableResource,
     day: String,
     date: String,
     month: String

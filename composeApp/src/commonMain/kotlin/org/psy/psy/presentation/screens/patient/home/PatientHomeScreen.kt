@@ -25,8 +25,6 @@ import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.runtime.Composable
 
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
@@ -34,7 +32,6 @@ import org.psy.psy.ui.theme.PrimaryColor
 import coil3.compose.AsyncImage
 import org.jetbrains.compose.resources.Font
 import org.psy.psy.navigation.NavigationScreen
-import org.psy.psy.presentation.screens.patient.PatientMoodTrackerScreen
 import org.psy.psy.ui.theme.SecondaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
@@ -317,12 +314,15 @@ fun ActionCards(navigateTo:(String) -> Unit) {
                 }
                 .weight(1f)
         )
-        ActionCard(
-            title = "Daily\nJournaling\nPractice",
-            subtitle = "Everyday journaling Small steps, deep impact",
-            modifier = Modifier.weight(1f)
-        )
-    }
+                    ActionCard(
+                        title = "Daily\nJournaling\nPractice",
+                        subtitle = "Everyday journaling Small steps, deep impact",
+                        modifier = Modifier
+                            .clickable {
+                                navigateTo(NavigationScreen.PATIENT_JOURNAL_TRACKER.route)
+                            }
+                            .weight(1f)
+                    )    }
 }
 
 @Composable

@@ -37,7 +37,8 @@ import org.psy.psy.data.models.UserRole
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
-import org.psy.psy.presentation.screens.patient.*
+import org.psy.psy.presentation.screens.patient.mood_tracker.PatientMoodTrackerScreen
+import org.psy.psy.presentation.screens.patient.PatientJournalTrackerScreen
 import org.psy.psy.presentation.screens.therapist.*
 import org.psy.psy.presentation.screens.admin.*
 import org.psy.psy.presentation.screens.chat.ConsultationRoomScreen
@@ -47,7 +48,6 @@ import org.psy.psy.presentation.screens.PrivacyScreen
 import org.psy.psy.presentation.components.navigation.*
 import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
 import org.psy.psy.session.UserSession
-import kotlin.math.log
 
 @Composable
 fun App() {
@@ -406,6 +406,10 @@ fun App() {
 
                     composable(NavigationScreen.PATIENT_MOOD_TRACKER.route) {
                         PatientMoodTrackerScreen()
+                    }
+
+                    composable(NavigationScreen.PATIENT_JOURNAL_TRACKER.route) {
+                        PatientJournalTrackerScreen()
                     }
 
                     // Therapist Routes
