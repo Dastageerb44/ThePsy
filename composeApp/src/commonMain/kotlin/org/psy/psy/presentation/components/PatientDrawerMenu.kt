@@ -113,6 +113,20 @@ fun PatientDrawerMenu(
                         onDismiss()
                     }
                 )
+
+                Divider(
+                    modifier = Modifier.padding(horizontal = 20.dp),
+                    color = Color(0xFFE5E7EB)
+                )
+
+                DrawerMenuItem(
+                    icon = Icons.Outlined.Person,
+                    title = "Therapists",
+                    onClick = {
+                        navigateTo(NavigationScreen.THERAPIST_APPLICATION.route)
+                        onDismiss()
+                    }
+                )
                 
                 Divider(
                     modifier = Modifier.padding(horizontal = 20.dp),

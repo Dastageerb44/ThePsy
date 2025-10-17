@@ -51,6 +51,7 @@ import org.psy.psy.presentation.screens.patient.phq.PHQScreen
 import org.psy.psy.presentation.screens.patient.PatientCalendarScreen
 import org.psy.psy.presentation.screens.patient.PatientNotificationScreen
 import org.psy.psy.presentation.screens.patient.PatientProfileScreen
+import org.psy.psy.presentation.patient.therapist_application.TherapistApplicationScreen
 import org.psy.psy.session.UserSession
 
 @Composable
@@ -482,6 +483,9 @@ fun App() {
                     }
                     composable(NavigationScreen.PHQ_SCREEN.route) {
                         PHQScreen()
+                    }
+                    composable(NavigationScreen.THERAPIST_APPLICATION.route) {
+                        TherapistApplicationScreen()
                     }
                 }
             }
