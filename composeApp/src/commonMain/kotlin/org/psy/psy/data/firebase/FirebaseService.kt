@@ -177,6 +177,16 @@ class FirebaseService(private val notificationRepository: NotificationRepository
         }
     }
 
+    suspend fun updateUserProfile(user: User): Boolean {
+        return try {
+            firestore().collection("users").document(user.uid ?: "").set(user, merge = true)
+            true
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error updating user profile: ${e.message}")
+            false
+        }
+    }
+
     // In FirebaseService.kt
     suspend fun getMoodEntries(userId: String): List<MoodEntry> {
         return try {
@@ -303,17 +313,13 @@ class FirebaseService(private val notificationRepository: NotificationRepository
         conversationId: String
     ): Boolean {
         return try {
-            val updateData = mapOf(
-                "patientDetails" to mapOf(
-                    "assignedTherapist" to therapistId,
-                    "conversationId" to conversationId
-                ),
-                "updatedAt" to TimeProvider.currentTimeMillis()
-            )
-
             firestore().collection("users")
                 .document(patientId)
-                .update(updateData)
+                .update(
+                    "patientDetails.assignedTherapist" to therapistId,
+                    "patientDetails.conversationId" to conversationId,
+                    "updatedAt" to TimeProvider.currentTimeMillis()
+                )
 
             notificationRepository.sendNotificationToUsers(
                 userIds = listOf(patientId, therapistId),
@@ -360,7 +366,7 @@ class FirebaseService(private val notificationRepository: NotificationRepository
     suspend fun submitPhqAnswers(answers: org.psy.psy.domain.model.PHQAnswers): Result<Unit> {
         return try {
             val userId = auth().currentUser?.uid ?: return Result.failure(Exception("User not logged in"))
-            firestore().collection("users").document(userId).update("patientDetails.phqAnswers", answers)
+            firestore().collection("users").document(userId).update("patientDetails.phqAnswers" to answers)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

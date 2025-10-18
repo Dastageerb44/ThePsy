@@ -123,14 +123,14 @@ class TherapistApplicationViewModel(
             _uiState.update { it.copy(isLoading = true) }
             val currentUser = getCurrentUserUseCase()
             if (currentUser != null) {
-                val updatedUser = currentUser.copy(
-                    therapistDetails = TherapistDetails(
-                        specialization = uiState.value.specialization,
-                        country = uiState.value.country,
-                        cvLink = uiState.value.cvLink,
-                        message = uiState.value.message,
-                        agreedToTerms = uiState.value.agreedToTerms
-                    )
+                val therapistDetails  = TherapistDetails(
+                    specialization = uiState.value.specialization,
+                    country = uiState.value.country,
+                    cvLink = uiState.value.cvLink,
+                    message = uiState.value.message,
+                    agreedToTerms = uiState.value.agreedToTerms
+                )
+                val updatedUser = currentUser.copy(therapistDetails = therapistDetails
                 )
                 val result = therapistProfileRepository.updateTherapistProfile(updatedUser)
                 if (result.isSuccess) {
