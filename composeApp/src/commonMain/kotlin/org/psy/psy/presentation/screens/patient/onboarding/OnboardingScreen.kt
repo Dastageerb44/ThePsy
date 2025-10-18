@@ -1,6 +1,5 @@
-package org.psy.psy.presentation.screens.onboarding
+package org.psy.psy.presentation.screens.patient.onboarding
 
-import androidx.collection.mutableIntSetOf
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,15 +10,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
-import androidx.compose.material.icons.filled.ArrowForwardIos
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -36,12 +29,10 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
-import org.koin.compose.koinInject
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
-import org.jetbrains.compose.resources.stringResource
 import psycmp.composeapp.generated.resources.*
 
 @Composable

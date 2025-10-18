@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.questionnaire
+package org.psy.psy.presentation.screens.patient.questionnaire
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -7,26 +7,17 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBackIosNew
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
@@ -35,22 +26,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.data.models.*
 import org.psy.psy.domain.model.QuestionnaireAnswerPair
 import org.psy.psy.domain.model.QuestionnaireAnswers
-import org.psy.psy.ui.theme.BackgroundColor
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
-import org.jetbrains.compose.resources.stringResource
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.Inter
-import psycmp.composeapp.generated.resources.Kalnia_Bold
 import psycmp.composeapp.generated.resources.Kalnia_Regular
 import psycmp.composeapp.generated.resources.back_button
-import psycmp.composeapp.generated.resources.logo
+import kotlin.collections.get
 
 @Composable
 fun getLocalizedQuestionText(question: Question): String {

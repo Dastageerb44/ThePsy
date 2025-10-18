@@ -32,6 +32,7 @@ import org.psy.psy.data.repository.JournalRepositoryImpl
 import org.psy.psy.domain.repository.JournalRepository
 import org.psy.psy.presentation.screens.patient.journal.JournalTrackerViewModel
 import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
+import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplicationViewModel
 import kotlin.math.sin
 
 val appModule = module {
@@ -78,9 +79,12 @@ val appModule = module {
     single<MoodTrackerRepository> { MoodTrackerRepositoryImpl(get()) }
 import org.psy.psy.data.repository.phq.PHQRepositoryImpl
 import org.psy.psy.domain.repository.phq.PHQRepository
+import org.psy.psy.data.repository.TherapistProfileRepositoryImpl
+import org.psy.psy.domain.repository.TherapistProfileRepository
 
     single<JournalRepository> { JournalRepositoryImpl(get()) }
     single<PHQRepository> { PHQRepositoryImpl(get()) }
+    single<TherapistProfileRepository> { TherapistProfileRepositoryImpl(get()) }
     
     // Domain Layer - Use Cases
     single<SignUpUseCase> { SignUpUseCase(get()) }
@@ -103,5 +107,6 @@ import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
     single<PHQViewModel> { PHQViewModel(get()) }
     single<PatientHomeViewModel> { PatientHomeViewModel(get()) }
     single<PHQViewModel> { PHQViewModel() }
+    single<TherapistApplicationViewModel> { TherapistApplicationViewModel(get(), get(), get()) }
 
 }

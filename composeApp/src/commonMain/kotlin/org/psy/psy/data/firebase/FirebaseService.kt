@@ -346,4 +346,16 @@ class FirebaseService() {
         }
     }
 
+    suspend fun updateUserProfile(user: User): Boolean {
+        return try {
+            auth().currentUser?.uid?.let { uid ->
+                firestore().collection("users").document(uid).set(user, merge = true)
+                true
+            } ?: false
+        } catch (e: Exception) {
+            println("🔥 [ERROR] Error updating user profile in Firestore: ${e.message}")
+            false
+        }
+    }
+
 }

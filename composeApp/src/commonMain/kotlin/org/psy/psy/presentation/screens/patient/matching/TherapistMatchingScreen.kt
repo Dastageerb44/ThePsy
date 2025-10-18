@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.matching
+package org.psy.psy.presentation.screens.patient.matching
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background

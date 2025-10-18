@@ -1,8 +1,8 @@
-package org.psy.psy.presentation.screens.questionnaire
+package org.psy.psy.presentation.screens.patient.questionnaire
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 
@@ -14,7 +14,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -30,6 +29,7 @@ import org.psy.psy.ui.theme.WhiteColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.style.TextAlign
 import org.jetbrains.compose.resources.painterResource
+import org.psy.psy.data.models.QuestionAnswer
 import org.psy.psy.presentation.components.RoundCornerButton
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.dropdown_content_description
@@ -85,7 +85,7 @@ fun SingleChoiceQuestion(
                     colors = CardDefaults.cardColors(
                         containerColor = if (isSelected) PrimaryColor else WhiteColor
                     ),
-                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
+                    border = if (isSelected) null else BorderStroke(
                         1.dp,
                         Color(0xFFE5E7EB)
                     ),
@@ -275,7 +275,7 @@ fun YesNoQuestion(
                     colors = CardDefaults.cardColors(
                         containerColor = if (isSelected) PrimaryColor else WhiteColor
                     ),
-                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
+                    border = if (isSelected) null else BorderStroke(
                         1.dp,
                         Color(0xFFE5E7EB)
                     ),
@@ -333,7 +333,7 @@ fun YesNoSpecifyQuestion(
                     colors = CardDefaults.cardColors(
                         containerColor = if (isSelected) PrimaryColor else WhiteColor
                     ),
-                    border = if (isSelected) null else androidx.compose.foundation.BorderStroke(
+                    border = if (isSelected) null else BorderStroke(
                         1.dp,
                         Color(0xFFE5E7EB)
                     ),
@@ -401,7 +401,7 @@ fun DropdownQuestion(
                 .fillMaxWidth()
                 .clickable { expanded = true },
             colors = CardDefaults.cardColors(containerColor = WhiteColor),
-            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE5E7EB)),
+            border = BorderStroke(1.dp, Color(0xFFE5E7EB)),
             shape = RoundedCornerShape(12.dp)
         ) {
             Row(
@@ -458,7 +458,7 @@ fun DropdownQuestion(
 
 @Composable
 fun CompletionScreen(
-    answers: Map<String, org.psy.psy.data.models.QuestionAnswer>,
+    answers: Map<String, QuestionAnswer>,
     onComplete: () -> Unit,
     onRedo: () -> Unit = {}
 ) {

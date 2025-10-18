@@ -30,19 +30,19 @@ import org.psy.psy.presentation.screens.auth.SignUpScreen
 import org.psy.psy.presentation.screens.intro.IntroScreen
 import org.psy.psy.presentation.screens.role.RoleSelectionScreen
 import org.psy.psy.presentation.screens.therapy.TherapyForScreen
-import org.psy.psy.presentation.screens.questionnaire.OnboardingQuestionnaireScreen
+import org.psy.psy.presentation.screens.patient.questionnaire.OnboardingQuestionnaireScreen
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
-import org.psy.psy.presentation.screens.onboarding.OnboardingScreen
+import org.psy.psy.presentation.screens.patient.onboarding.OnboardingScreen
 import org.psy.psy.presentation.screens.patient.mood_tracker.PatientMoodTrackerScreen
 import org.psy.psy.presentation.screens.patient.journal.PatientJournalTrackerScreen
 import org.psy.psy.presentation.screens.therapist.*
 import org.psy.psy.presentation.screens.admin.*
 import org.psy.psy.presentation.screens.chat.ConsultationRoomScreen
-import org.psy.psy.presentation.screens.matching.TherapistMatchingScreen
+import org.psy.psy.presentation.screens.patient.matching.TherapistMatchingScreen
 import org.psy.psy.presentation.screens.TermsScreen
 import org.psy.psy.presentation.screens.PrivacyScreen
 import org.psy.psy.presentation.components.navigation.*
@@ -51,8 +51,8 @@ import org.psy.psy.presentation.screens.patient.phq.PHQScreen
 import org.psy.psy.presentation.screens.patient.PatientCalendarScreen
 import org.psy.psy.presentation.screens.patient.PatientNotificationScreen
 import org.psy.psy.presentation.screens.patient.PatientProfileScreen
-import org.psy.psy.presentation.patient.therapist_application.TherapistApplicationScreen
-import org.psy.psy.session.UserSession
+import org.psy.psy.presentation.therapist.complete_profile_form.ApplicationForm
+import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplicationViewModel
 
 @Composable
 fun App() {
@@ -79,8 +79,14 @@ fun App() {
                 when (currentUser?.getRole()) {
                     UserRole.THERAPIST -> {
                         UserSession.userRole.value = UserRole.THERAPIST
-                        navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
-                            popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                        if (currentUser?.isTherapistProfileComplete() == false) {
+                            navController.navigate(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
+                        } else {
+                            navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
                         }
                     }
 
@@ -140,15 +146,20 @@ fun App() {
 
         // Handle new sign in success
         LaunchedEffect(uiState.isSignInSuccess, currentUser) {
-            if (uiState.isSignInSuccess && currentUser != null) {
-                when (currentUser?.getRole()) {
-                    UserRole.THERAPIST -> {
-                        UserSession.userRole.value = UserRole.THERAPIST
-                        navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
-                            popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
-                        }
-                    }
-
+                    if (uiState.isSignInSuccess && currentUser != null) {
+                        when (currentUser?.getRole()) {
+                            UserRole.THERAPIST -> {
+                                UserSession.userRole.value = UserRole.THERAPIST
+                                if (currentUser?.isTherapistProfileComplete() == false) {
+                                    navController.navigate(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
+                                        popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                                    }
+                                } else {
+                                    navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                                        popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                                    }
+                                }
+                            }
                     UserRole.PATIENT -> {
                         UserSession.userRole.value = UserRole.PATIENT
                         val hasCompletedQuestionnaire = currentUser!!.questionnaireAnswers != null
@@ -486,6 +497,19 @@ fun App() {
                     }
                     composable(NavigationScreen.THERAPIST_APPLICATION.route) {
                         TherapistApplicationScreen()
+                    }
+                    composable(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
+                        val viewModel: TherapistApplicationViewModel = koinInject()
+                        val state by viewModel.uiState.collectAsState()
+                        ApplicationForm(
+                            state = state,
+                            viewModel = viewModel,
+                            onNavigateToDashboard = {
+                                navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                                    popUpTo(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) { inclusive = true }
+                                }
+                            }
+                        )
                     }
                 }
             }

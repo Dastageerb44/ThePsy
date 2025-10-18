@@ -20,7 +20,11 @@ data class LocalUser(
     val assignedTherapist: String? = null,
     val conversationId: String? = null,
     val phqAnswers: PHQAnswers? = null,
-    val createdAt: Long
+    val createdAt: Long,
+    val specialization: String? = null,
+    val country: String? = null,
+    val cvLink: String? = null,
+    val message: String? = null
 )
 
 fun User.toLocalUser(): LocalUser {
@@ -37,7 +41,11 @@ fun User.toLocalUser(): LocalUser {
         questionnaireAnswers = this.questionnaireAnswers,
         assignedTherapist = this.assignedTherapist,
         conversationId = this.conversationId,
-        createdAt = this.createdAt.seconds
+        createdAt = this.createdAt.seconds,
+        specialization = this.specialization,
+        country = this.country,
+        cvLink = this.cvLink,
+        message = this.message
     )
 }
 
@@ -55,6 +63,10 @@ fun LocalUser.toUser(): User {
         questionnaireAnswers = this.questionnaireAnswers,
         assignedTherapist = this.assignedTherapist,
         conversationId = this.conversationId,
-        createdAt = dev.gitlive.firebase.firestore.Timestamp(this.createdAt, 0)
+        createdAt = dev.gitlive.firebase.firestore.Timestamp(this.createdAt, 0),
+        specialization = this.specialization,
+        country = this.country,
+        cvLink = this.cvLink,
+        message = this.message
     )
 }

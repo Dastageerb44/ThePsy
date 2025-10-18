@@ -54,6 +54,8 @@ enum class NavigationScreen(val route: String) {
 
     PHQ_SCREEN("phq_screen"),
 
-    THERAPIST_APPLICATION("therapist_application")
+    THERAPIST_APPLICATION("therapist_application"),
+
+    COMPLETE_THERAPIST_PROFILE("complete_therapist_profile")
 
 }

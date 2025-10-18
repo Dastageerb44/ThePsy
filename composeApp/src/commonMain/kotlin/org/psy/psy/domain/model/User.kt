@@ -22,12 +22,28 @@ data class User(
     val phqAnswers: PHQAnswers? = null,
     val lastMessage: ChatMessage? = null,
     val createdAt: Timestamp = Timestamp.now(),
+    val specialization: String? = null,
+    val country: String? = null,
+    val cvLink: String? = null,
+    val message: String? = null,
+    val agreedToTerms: Boolean? = false,
 ) {
     public fun getRole(): UserRole {
         return UserRole.valueOf(role ?: UserRole.PATIENT.name)
     }
     fun setRole(role: UserRole) {
         this.role = role.name
+    }
+
+    fun isTherapistProfileComplete(): Boolean {
+        return if (getRole() == UserRole.THERAPIST) {
+            !specialization.isNullOrBlank() &&
+                    !country.isNullOrBlank() &&
+                    !cvLink.isNullOrBlank() &&
+                    agreedToTerms == true
+        } else {
+            true
+        }
     }
 }
 
