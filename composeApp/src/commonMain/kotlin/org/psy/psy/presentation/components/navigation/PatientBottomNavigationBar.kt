@@ -34,7 +34,7 @@ fun PatientBottomNavigationBar(
             Res.drawable.ic_calendar),
         BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.CONSULTATION_ROOM.route, "Chat",
             Res.drawable.ic_message),
-        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.PATIENT_NOTIFICATION.route, "Notification",
+        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.NOTIFICATION.route, "Notification",
             Res.drawable.ic_notification)
     )
 

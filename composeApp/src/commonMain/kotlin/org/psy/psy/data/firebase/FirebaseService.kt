@@ -3,6 +3,7 @@ package org.psy.psy.data.firebase
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.auth.auth
 import dev.gitlive.firebase.firestore.Direction
+import dev.gitlive.firebase.firestore.Timestamp
 import dev.gitlive.firebase.firestore.firestore
 import org.psy.psy.data.models.MoodEntry
 import org.psy.psy.domain.model.AuthResult
@@ -12,13 +13,20 @@ import org.psy.psy.data.models.UserRole
 import org.psy.psy.domain.model.RegisterUserData
 import org.psy.psy.session.UserSession
 import org.psy.psy.utils.TimeProvider
-import dev.gitlive.firebase.Timestamp
+import org.psy.psy.domain.model.Notification
+import org.psy.psy.domain.model.NotificationType
+import org.psy.psy.domain.model.PatientDetails
+import org.psy.psy.domain.model.TherapistDetails
+import org.psy.psy.domain.repository.NotificationRepository
 
-class FirebaseService() {
+
+class FirebaseService(private val notificationRepository: NotificationRepository) {
 
     fun auth() = Firebase.auth
 
     private fun firestore() =  Firebase.firestore
+
+
 
     suspend fun createUser(userData: RegisterUserData): AuthResult {
         return try {
@@ -33,7 +41,8 @@ class FirebaseService() {
                     phoneNumber = userData.phoneNumber,
                     role = userData.role.name,
                     gender = userData.gender,
-                    questionnaireAnswers = null
+                    patientDetails = if (userData.role == UserRole.PATIENT) PatientDetails() else null,
+                    therapistDetails = if (userData.role == UserRole.THERAPIST) TherapistDetails() else null
                 )
 
                 saveUserToFirestore(user)
@@ -213,7 +222,7 @@ class FirebaseService() {
         return try {
 
             val snapshot = firestore().collection("users")
-                .where { "assignedTherapist" equalTo therapistId }
+                .where { "patientDetails.assignedTherapist" equalTo therapistId }
              //   .orderBy("createdAt", Direction.DESCENDING)
                 .get()
 
@@ -259,8 +268,10 @@ class FirebaseService() {
             val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
 
             val updateData = mapOf(
-                "questionnaireAnswers" to answersData,
-                "therapyType" to therapyType
+                "patientDetails" to mapOf(
+                    "questionnaireAnswers" to answersData,
+                    "therapyType" to therapyType
+                )
             )
 
             val docRef = firestore().collection("users").document(userId)
@@ -272,8 +283,10 @@ class FirebaseService() {
                 docRef.set(
                     mapOf(
                         "uid" to userId,
-                        "questionnaireAnswers" to answersData,
-                        "therapyType" to therapyType
+                        "patientDetails" to mapOf(
+                            "questionnaireAnswers" to answersData,
+                            "therapyType" to therapyType
+                        )
                     )
                 )
             }
@@ -291,14 +304,22 @@ class FirebaseService() {
     ): Boolean {
         return try {
             val updateData = mapOf(
-                "assignedTherapist" to therapistId,
-                "conversationId" to conversationId,
+                "patientDetails" to mapOf(
+                    "assignedTherapist" to therapistId,
+                    "conversationId" to conversationId
+                ),
                 "updatedAt" to TimeProvider.currentTimeMillis()
             )
 
             firestore().collection("users")
                 .document(patientId)
                 .update(updateData)
+
+            notificationRepository.sendNotificationToUsers(
+                userIds = listOf(patientId, therapistId),
+                message = "You have been assigned a [role]",
+                type = NotificationType.ASSIGNED
+            )
 
             println("🔥 [FIREBASE] User updated with therapist and conversation: $patientId")
             true
@@ -309,8 +330,8 @@ class FirebaseService() {
     }
 
 
-    fun generateDocumentId(): String {
-        return firestore().document("users").id
+    fun generateDocumentId(collection: String): String {
+        return firestore().collection(collection).document.id
     }
 
     suspend fun addJournal(journal: org.psy.psy.domain.model.Journal) {
@@ -339,23 +360,40 @@ class FirebaseService() {
     suspend fun submitPhqAnswers(answers: org.psy.psy.domain.model.PHQAnswers): Result<Unit> {
         return try {
             val userId = auth().currentUser?.uid ?: return Result.failure(Exception("User not logged in"))
-            firestore().collection("users").document(userId).update("phqAnswers", answers)
+            firestore().collection("users").document(userId).update("patientDetails.phqAnswers", answers)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
         }
     }
 
-    suspend fun updateUserProfile(user: User): Boolean {
+    suspend fun addNotification(notification: Notification): Result<Unit> {
         return try {
-            auth().currentUser?.uid?.let { uid ->
-                firestore().collection("users").document(uid).set(user, merge = true)
-                true
-            } ?: false
+            firestore().collection("notifications").add(notification)
+            Result.success(Unit)
         } catch (e: Exception) {
-            println("🔥 [ERROR] Error updating user profile in Firestore: ${e.message}")
-            false
+            Result.failure(e)
         }
     }
 
+    suspend fun getNotifications(): Result<List<Notification>> {
+        return try {
+            val currentUser = auth().currentUser ?: return Result.success(emptyList())
+            val user = getUserFromFirestore(currentUser.uid)
+
+            val notificationsRef = firestore().collection("notifications")
+
+            val allNotifications = notificationsRef.get().documents.map { it.data<Notification>() }
+
+            val filteredNotifications = allNotifications.filter { notification ->
+                (notification.targetUserIds.contains(currentUser.uid)) ||
+                (user?.role?.let { notification.targetRoles.contains(it) } == true) ||
+                (notification.global)
+            }
+
+            Result.success(filteredNotifications)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

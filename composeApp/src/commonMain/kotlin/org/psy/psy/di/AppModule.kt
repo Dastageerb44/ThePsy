@@ -31,8 +31,16 @@ import org.psy.psy.presentation.screens.chat.ChatViewModel
 import org.psy.psy.data.repository.JournalRepositoryImpl
 import org.psy.psy.domain.repository.JournalRepository
 import org.psy.psy.presentation.screens.patient.journal.JournalTrackerViewModel
-import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
 import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplicationViewModel
+import org.psy.psy.data.repository.phq.PHQRepositoryImpl
+import org.psy.psy.domain.repository.phq.PHQRepository
+import org.psy.psy.data.repository.TherapistProfileRepositoryImpl
+import org.psy.psy.domain.repository.TherapistProfileRepository
+import org.psy.psy.data.repository.NotificationRepositoryImpl
+import org.psy.psy.domain.repository.NotificationRepository
+import org.psy.psy.presentation.screens.notification.NotificationViewModel
+import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
+import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
 import kotlin.math.sin
 
 val appModule = module {
@@ -41,7 +49,7 @@ val appModule = module {
 
     single<ChatService> { ChatService() }
 
-    single<FirebaseService> { FirebaseService() }
+    single<FirebaseService> { FirebaseService(get()) }
 
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }
@@ -77,14 +85,13 @@ val appModule = module {
     single<AuthRepository> { AuthRepositoryFirebase(get(), get()) }
     single<ChatRepository> { ChatRepositoryFirebase(get()) }
     single<MoodTrackerRepository> { MoodTrackerRepositoryImpl(get()) }
-import org.psy.psy.data.repository.phq.PHQRepositoryImpl
-import org.psy.psy.domain.repository.phq.PHQRepository
-import org.psy.psy.data.repository.TherapistProfileRepositoryImpl
-import org.psy.psy.domain.repository.TherapistProfileRepository
 
     single<JournalRepository> { JournalRepositoryImpl(get()) }
     single<PHQRepository> { PHQRepositoryImpl(get()) }
+
     single<TherapistProfileRepository> { TherapistProfileRepositoryImpl(get()) }
+    single<NotificationRepository> { NotificationRepositoryImpl(get()) }
+    single<NotificationViewModel> { NotificationViewModel(get()) }
     
     // Domain Layer - Use Cases
     single<SignUpUseCase> { SignUpUseCase(get()) }
@@ -102,11 +109,9 @@ import org.psy.psy.domain.repository.TherapistProfileRepository
     single<ChatViewModel> { ChatViewModel(get(), get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
     single<JournalTrackerViewModel> { JournalTrackerViewModel(get()) }
-import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
 
     single<PHQViewModel> { PHQViewModel(get()) }
     single<PatientHomeViewModel> { PatientHomeViewModel(get()) }
-    single<PHQViewModel> { PHQViewModel() }
     single<TherapistApplicationViewModel> { TherapistApplicationViewModel(get(), get(), get()) }
 
 }

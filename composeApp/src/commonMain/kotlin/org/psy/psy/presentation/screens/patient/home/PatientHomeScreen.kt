@@ -224,7 +224,7 @@ fun PatientHomeScreen(
                     Spacer(modifier = Modifier.height(16.dp))
                     SelfCareCard(navigateTo)
                     Spacer(modifier = Modifier.height(16.dp))
-                    val showPhqCard = uiState.currentUser?.phqAnswers?.timestamp?.let { it.seconds < TimeProvider.currentTimeMillis() / 1000 - 2592000 } ?: true
+                    val showPhqCard = uiState.currentUser?.patientDetails?.phqAnswers?.timestamp?.let { it.seconds < TimeProvider.currentTimeMillis() / 1000 - 2592000 } ?: true
                     if (showPhqCard) {
                         PhqCard(navigateTo)
                     }

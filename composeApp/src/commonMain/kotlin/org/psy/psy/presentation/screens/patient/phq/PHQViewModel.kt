@@ -3,13 +3,18 @@ package org.psy.psy.presentation.screens.patient.phq
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.gitlive.firebase.firestore.Timestamp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.psy.psy.domain.model.PHQAnswers
+import org.psy.psy.domain.repository.phq.PHQRepository
 
-// --- Data Classes and State ---
+
+// --- ViewModel for State Handling ---
+
 data class Question(
     val id: Int,
     val text: String,
@@ -37,67 +42,143 @@ data class QuestionnaireUiState(
 }
 
 
-import org.psy.psy.domain.repository.phq.PHQRepository
-import dev.gitlive.firebase.Timestamp
-import org.psy.psy.domain.model.PHQAnswers
+    class PHQViewModel(private val phqRepository: PHQRepository) : ViewModel() {
 
-// --- ViewModel for State Handling ---
-class PHQViewModel(private val phqRepository: PHQRepository) : ViewModel() {
+        private val _uiState = MutableStateFlow(QuestionnaireUiState())
+        val uiState: StateFlow<QuestionnaireUiState> = _uiState.asStateFlow()
 
-    private val _uiState = MutableStateFlow(QuestionnaireUiState())
-    val uiState: StateFlow<QuestionnaireUiState> = _uiState.asStateFlow()
-
-    init {
-        loadQuestions()
-    }
-
-    private fun loadQuestions() {
-        val questions = listOf(
-            Question(1, "1. Little interest or pleasure in doing anything", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day"))),
-            Question(2, "2. Felt sad, depressed or hopeless", listOf(Option("0", "0 - Not at all"), Option("1", "1 - Several days"), Option("2", "2 - More than half the days"), Option("3", "3 - Almost every day"))),
-            Question(3, "3. Had problems falling asleep or sleeping through the night, or slept a lot", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day"))),
-            Question(4, "4. Felt tired or had little energy?", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day"))),
-            Question(5, "5. Had little appetite or ate too much?", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day"))),
-            Question(6, "6. Felt bad about yourself - or that you felt like a failure or that you had let yourself or your family down.", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day"))),
-            Question(7, "7. Had trouble concentrating on something, like reading the newspaper or watching TV.", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day"))),
-            Question(8, "8. Moved slowly or spoke slowly so that other people noticed? Or the opposite - been restless that you have been moving more than usual.", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day"))),
-            Question(9, "9. Thoughts that it would be better if you were dead or if you would like to hurt yourself", listOf(Option("0", "0 - Not at all"), Option("1", "1 - On several days"), Option("2", "2 - On more than half the days"), Option("3", "3 - Almost every day")))
-        )
-        _uiState.value = QuestionnaireUiState(
-            questions = questions,
-            answers = MutableList(questions.size) { null }
-        )
-    }
-
-    fun onAnswerSelected(optionValue: String) {
-        val currentAnswers = _uiState.value.answers.toMutableList()
-        currentAnswers[_uiState.value.currentQuestionIndex] = optionValue
-        _uiState.update { it.copy(answers = currentAnswers) }
-    }
-
-    fun onNextQuestion() {
-        if (_uiState.value.currentQuestionIndex < _uiState.value.questions.size - 1) {
-            _uiState.update { it.copy(currentQuestionIndex = it.currentQuestionIndex + 1) }
+        init {
+            loadQuestions()
         }
-    }
 
-    fun onPreviousQuestion() {
-        if (_uiState.value.currentQuestionIndex > 0) {
-            _uiState.update { it.copy(currentQuestionIndex = it.currentQuestionIndex - 1) }
-        }
-    }
-
-    fun onSubmit() {
-        if (_uiState.value.areAllQuestionsAnswered) {
-            viewModelScope.launch {
-                val answers = PHQAnswers(
-                    answers = _uiState.value.answers.map { it!!.toInt() },
-                    timestamp = Timestamp.now()
+        private fun loadQuestions() {
+            val questions = listOf(
+                Question(
+                    1,
+                    "1. Little interest or pleasure in doing anything",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    2,
+                    "2. Felt sad, depressed or hopeless",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - Several days"),
+                        Option("2", "2 - More than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    3,
+                    "3. Had problems falling asleep or sleeping through the night, or slept a lot",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    4,
+                    "4. Felt tired or had little energy?",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    5,
+                    "5. Had little appetite or ate too much?",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    6,
+                    "6. Felt bad about yourself - or that you felt like a failure or that you had let yourself or your family down.",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    7,
+                    "7. Had trouble concentrating on something, like reading the newspaper or watching TV.",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    8,
+                    "8. Moved slowly or spoke slowly so that other people noticed? Or the opposite - been restless that you have been moving more than usual.",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
+                ),
+                Question(
+                    9,
+                    "9. Thoughts that it would be better if you were dead or if you would like to hurt yourself",
+                    listOf(
+                        Option("0", "0 - Not at all"),
+                        Option("1", "1 - On several days"),
+                        Option("2", "2 - On more than half the days"),
+                        Option("3", "3 - Almost every day")
+                    )
                 )
-                phqRepository.submitAnswers(answers)
+            )
+            _uiState.value = QuestionnaireUiState(
+                questions = questions,
+                answers = MutableList(questions.size) { null }
+            )
+        }
+
+        fun onAnswerSelected(optionValue: String) {
+            val currentAnswers = _uiState.value.answers.toMutableList()
+            currentAnswers[_uiState.value.currentQuestionIndex] = optionValue
+            _uiState.update { it.copy(answers = currentAnswers) }
+        }
+
+        fun onNextQuestion() {
+            if (_uiState.value.currentQuestionIndex < _uiState.value.questions.size - 1) {
+                _uiState.update { it.copy(currentQuestionIndex = it.currentQuestionIndex + 1) }
             }
-        } else {
-            println("Please answer all questions.")
+        }
+
+        fun onPreviousQuestion() {
+            if (_uiState.value.currentQuestionIndex > 0) {
+                _uiState.update { it.copy(currentQuestionIndex = it.currentQuestionIndex - 1) }
+            }
+        }
+
+        fun onSubmit() {
+            if (_uiState.value.areAllQuestionsAnswered) {
+                viewModelScope.launch {
+                    val answers = PHQAnswers(
+                        answers = _uiState.value.answers.map { it!!.toInt() },
+                        timestamp = Timestamp.now()
+                    )
+                    phqRepository.submitAnswers(answers)
+                }
+            } else {
+                println("Please answer all questions.")
+            }
         }
     }
-}

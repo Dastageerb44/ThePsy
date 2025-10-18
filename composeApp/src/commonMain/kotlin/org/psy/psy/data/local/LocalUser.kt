@@ -1,8 +1,8 @@
 package org.psy.psy.data.local
 
 import kotlinx.serialization.Serializable
-import org.psy.psy.domain.model.PHQAnswers
-import org.psy.psy.domain.model.QuestionnaireAnswers
+import org.psy.psy.domain.model.PatientDetails
+import org.psy.psy.domain.model.TherapistDetails
 import org.psy.psy.domain.model.User
 
 @Serializable
@@ -15,16 +15,9 @@ data class LocalUser(
     val phoneNumber: String? = null,
     val gender: String? = null,
     val genderOther: String? = null,
-    val therapyType: String? = null,
-    val questionnaireAnswers: QuestionnaireAnswers? = null,
-    val assignedTherapist: String? = null,
-    val conversationId: String? = null,
-    val phqAnswers: PHQAnswers? = null,
     val createdAt: Long,
-    val specialization: String? = null,
-    val country: String? = null,
-    val cvLink: String? = null,
-    val message: String? = null
+    val therapistDetails: TherapistDetails? = null,
+    val patientDetails: PatientDetails? = null
 )
 
 fun User.toLocalUser(): LocalUser {
@@ -37,15 +30,9 @@ fun User.toLocalUser(): LocalUser {
         phoneNumber = this.phoneNumber,
         gender = this.gender,
         genderOther = this.genderOther,
-        therapyType = this.therapyType,
-        questionnaireAnswers = this.questionnaireAnswers,
-        assignedTherapist = this.assignedTherapist,
-        conversationId = this.conversationId,
         createdAt = this.createdAt.seconds,
-        specialization = this.specialization,
-        country = this.country,
-        cvLink = this.cvLink,
-        message = this.message
+        therapistDetails = this.therapistDetails,
+        patientDetails = this.patientDetails
     )
 }
 
@@ -59,14 +46,8 @@ fun LocalUser.toUser(): User {
         phoneNumber = this.phoneNumber,
         gender = this.gender,
         genderOther = this.genderOther,
-        therapyType = this.therapyType,
-        questionnaireAnswers = this.questionnaireAnswers,
-        assignedTherapist = this.assignedTherapist,
-        conversationId = this.conversationId,
         createdAt = dev.gitlive.firebase.firestore.Timestamp(this.createdAt, 0),
-        specialization = this.specialization,
-        country = this.country,
-        cvLink = this.cvLink,
-        message = this.message
+        therapistDetails = this.therapistDetails,
+        patientDetails = this.patientDetails
     )
 }

@@ -70,7 +70,6 @@ class AuthViewModel(
         password: String,
         gender: String?,
         genderOther: String?,
-        therapyType: String?,
         role: UserRole
     ) {
         viewModelScope.launch {
@@ -85,7 +84,6 @@ class AuthViewModel(
                     password = password,
                     gender = gender,
                     genderOther = genderOther,
-                    therapyType = therapyType,
                     role = role
                 )
                 val result = signUpUseCase(userData)
@@ -179,8 +177,10 @@ class AuthViewModel(
                             val therapyType = UserSession.therapyFor.value?.name?.lowercase() ?: "individual"
 
                             val updatedUser = currentUser.copy(
-                                questionnaireAnswers = arrayFormatAnswers,
-                                therapyType = therapyType
+                                patientDetails = currentUser.patientDetails?.copy(
+                                    questionnaireAnswers = arrayFormatAnswers,
+                                    therapyType = therapyType
+                                )
                             )
                             _currentUser.value = updatedUser
 
@@ -272,8 +272,10 @@ class AuthViewModel(
 
                     if (matchResult.isSuccess && matchResult.matchedTherapist != null && matchResult.conversation != null) {
                         val updatedUser = currentUser.copy(
-                            assignedTherapist = matchResult.matchedTherapist.assignedTherapist,
-                            conversationId = matchResult.conversation
+                            patientDetails = currentUser.patientDetails?.copy(
+                                assignedTherapist = matchResult.matchedTherapist.uid,
+                                conversationId = matchResult.conversation
+                            )
                         )
                         _currentUser.value = updatedUser
                         localStorageService.saveUserData(updatedUser)

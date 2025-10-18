@@ -163,7 +163,7 @@ fun PatientProfileScreen(
                 // Therapy Type
                 ProfileDetailItem(
                     label = "Therapy Type",
-                    value = user?.therapyType?.replaceFirstChar { it.uppercase() } ?: "Not specified"
+                    value = user?.patientDetails?.therapyType?.replaceFirstChar { it.uppercase() } ?: "Not specified"
                 )
                 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -197,13 +197,13 @@ fun PatientProfileScreen(
                 Spacer(modifier = Modifier.height(16.dp))
                 
                 Text(
-                    text = if (user?.questionnaireAnswers != null) {
+                    text = if (user?.patientDetails?.questionnaireAnswers != null) {
                         "✅ Completed"
                     } else {
                         "⏳ Pending"
                     },
                     fontSize = 16.sp,
-                    color = if (user?.questionnaireAnswers != null) {
+                    color = if (user?.patientDetails?.questionnaireAnswers != null) {
                         Color(0xFF059669)
                     } else {
                         Color(0xFFD97706)

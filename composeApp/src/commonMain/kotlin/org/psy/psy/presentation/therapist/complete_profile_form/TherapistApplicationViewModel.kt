@@ -6,6 +6,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+import org.psy.psy.data.local.LocalStorageService
+import org.psy.psy.domain.repository.TherapistProfileRepository
+import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
+import org.psy.psy.domain.model.TherapistDetails
+
+
 // Data class to hold the entire state of the form screen
 data class TherapistApplicationState(
     val fullName: String = "",
@@ -67,11 +75,6 @@ data class TherapistApplicationState(
 }
 
 
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
-import org.psy.psy.data.local.LocalStorageService
-import org.psy.psy.domain.repository.TherapistProfileRepository
-import org.psy.psy.domain.usecase.auth.GetCurrentUserUseCase
 
 class TherapistApplicationViewModel(
     private val therapistProfileRepository: TherapistProfileRepository,
@@ -81,18 +84,6 @@ class TherapistApplicationViewModel(
 
     private val _uiState = MutableStateFlow(TherapistApplicationState())
     val uiState: StateFlow<TherapistApplicationState> = _uiState.asStateFlow()
-
-    fun onFullNameChange(name: String) {
-        _uiState.update { it.copy(fullName = name) }
-    }
-
-    fun onEmailChange(email: String) {
-        _uiState.update { it.copy(email = email) }
-    }
-
-    fun onContactNumberChange(number: String) {
-        _uiState.update { it.copy(contactNumber = number) }
-    }
 
     fun onSpecializationChange(specialization: String) {
         _uiState.update { it.copy(specialization = specialization) }
@@ -126,16 +117,20 @@ class TherapistApplicationViewModel(
         _uiState.update { it.copy(agreedToTerms = agreed) }
     }
 
+
     fun submitApplication() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             val currentUser = getCurrentUserUseCase()
             if (currentUser != null) {
                 val updatedUser = currentUser.copy(
-                    specialization = uiState.value.specialization,
-                    country = uiState.value.country,
-                    cvLink = uiState.value.cvLink,
-                    message = uiState.value.message
+                    therapistDetails = TherapistDetails(
+                        specialization = uiState.value.specialization,
+                        country = uiState.value.country,
+                        cvLink = uiState.value.cvLink,
+                        message = uiState.value.message,
+                        agreedToTerms = uiState.value.agreedToTerms
+                    )
                 )
                 val result = therapistProfileRepository.updateTherapistProfile(updatedUser)
                 if (result.isSuccess) {

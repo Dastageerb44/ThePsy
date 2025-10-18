@@ -1,5 +1,7 @@
 package org.psy.psy
 
+
+import PatientJournalTrackerScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -38,7 +40,6 @@ import org.psy.psy.presentation.screens.auth.AuthViewModel
 import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.patient.onboarding.OnboardingScreen
 import org.psy.psy.presentation.screens.patient.mood_tracker.PatientMoodTrackerScreen
-import org.psy.psy.presentation.screens.patient.journal.PatientJournalTrackerScreen
 import org.psy.psy.presentation.screens.therapist.*
 import org.psy.psy.presentation.screens.admin.*
 import org.psy.psy.presentation.screens.chat.ConsultationRoomScreen
@@ -46,13 +47,16 @@ import org.psy.psy.presentation.screens.patient.matching.TherapistMatchingScreen
 import org.psy.psy.presentation.screens.TermsScreen
 import org.psy.psy.presentation.screens.PrivacyScreen
 import org.psy.psy.presentation.components.navigation.*
+import org.psy.psy.presentation.patient.therapist_application.TherapistApplicationScreen
 import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
 import org.psy.psy.presentation.screens.patient.phq.PHQScreen
 import org.psy.psy.presentation.screens.patient.PatientCalendarScreen
-import org.psy.psy.presentation.screens.patient.PatientNotificationScreen
+
 import org.psy.psy.presentation.screens.patient.PatientProfileScreen
+import org.psy.psy.presentation.screens.notification.NotificationScreen
 import org.psy.psy.presentation.therapist.complete_profile_form.ApplicationForm
 import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplicationViewModel
+import org.psy.psy.session.UserSession
 
 @Composable
 fun App() {
@@ -75,11 +79,12 @@ fun App() {
         }
 
         LaunchedEffect(currentUser, uiState.isInitializing) {
-            if (!uiState.isInitializing && currentUser != null && !uiState.isSignInSuccess) {
-                when (currentUser?.getRole()) {
+            val user = currentUser
+            if (!uiState.isInitializing && user != null && !uiState.isSignInSuccess) {
+                when (user.getRole()) {
                     UserRole.THERAPIST -> {
                         UserSession.userRole.value = UserRole.THERAPIST
-                        if (currentUser?.isTherapistProfileComplete() == false) {
+                        if (user.isTherapistProfileComplete() == false) {
                             navController.navigate(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
                                 popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
@@ -92,10 +97,10 @@ fun App() {
 
                     UserRole.PATIENT -> {
                         UserSession.userRole.value = UserRole.PATIENT
-                        val hasCompletedQuestionnaire = currentUser!!.questionnaireAnswers != null
-                        val hasTherapyType = !currentUser!!.therapyType.isNullOrEmpty()
-                        val hasAssignedTherapist = !currentUser!!.assignedTherapist.isNullOrEmpty()
-                        val hasConversationId = !currentUser!!.conversationId.isNullOrEmpty()
+                        val hasCompletedQuestionnaire = user.patientDetails?.questionnaireAnswers != null
+                        val hasTherapyType = !user.patientDetails?.therapyType.isNullOrEmpty()
+                        val hasAssignedTherapist = !user.patientDetails?.assignedTherapist.isNullOrEmpty()
+                        val hasConversationId = !user.patientDetails?.conversationId.isNullOrEmpty()
                         when {
                             !hasCompletedQuestionnaire -> {
                                 // User hasn't completed questionnaire, go to questionnaire
@@ -146,26 +151,27 @@ fun App() {
 
         // Handle new sign in success
         LaunchedEffect(uiState.isSignInSuccess, currentUser) {
-                    if (uiState.isSignInSuccess && currentUser != null) {
-                        when (currentUser?.getRole()) {
-                            UserRole.THERAPIST -> {
-                                UserSession.userRole.value = UserRole.THERAPIST
-                                if (currentUser?.isTherapistProfileComplete() == false) {
-                                    navController.navigate(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
-                                        popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
-                                    }
-                                } else {
-                                    navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
-                                        popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
-                                    }
-                                }
+            val user = currentUser
+            if (uiState.isSignInSuccess && user != null) {
+                when (user.getRole()) {
+                    UserRole.THERAPIST -> {
+                        UserSession.userRole.value = UserRole.THERAPIST
+                        if (user.isTherapistProfileComplete() == false) {
+                            navController.navigate(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
+                        } else {
+                            navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                                popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
+                            }
+                        }
+                    }
                     UserRole.PATIENT -> {
                         UserSession.userRole.value = UserRole.PATIENT
-                        val hasCompletedQuestionnaire = currentUser!!.questionnaireAnswers != null
-                        val hasTherapyType = !currentUser!!.therapyType.isNullOrEmpty()
-                        val hasAssignedTherapist = !currentUser!!.assignedTherapist.isNullOrEmpty()
-                        val hasConversationId = !currentUser!!.conversationId.isNullOrEmpty()
+                        val hasCompletedQuestionnaire = user.patientDetails?.questionnaireAnswers != null
+                        val hasTherapyType = !user.patientDetails?.therapyType.isNullOrEmpty()
+                        val hasAssignedTherapist = !user.patientDetails?.assignedTherapist.isNullOrEmpty()
+                        val hasConversationId = !user.patientDetails?.conversationId.isNullOrEmpty()
 
                         when {
                             !hasCompletedQuestionnaire || !hasTherapyType -> {
@@ -233,7 +239,7 @@ fun App() {
                         currentUser?.getRole() == UserRole.PATIENT && currentRoute in listOf(
                             NavigationScreen.PATIENT_HOME.route,
                             NavigationScreen.PATIENT_CALENDAR.route,
-                            NavigationScreen.PATIENT_NOTIFICATION.route
+                            NavigationScreen.NOTIFICATION.route
                         ) -> {
                             PatientBottomNavigationBar(
                                 currentRoute = currentRoute,
@@ -244,7 +250,7 @@ fun App() {
                         currentUser?.getRole() == UserRole.THERAPIST && currentRoute in listOf(
                             NavigationScreen.THERAPIST_DASHBOARD.route,
                             NavigationScreen.THERAPIST_SESSIONS.route,
-                            NavigationScreen.THERAPIST_NOTIFICATION.route
+                            NavigationScreen.NOTIFICATION.route
                         ) -> {
                             TherapistBottomNavigationBar(
                                 currentRoute = currentRoute,
@@ -349,7 +355,6 @@ fun App() {
                                     password = password,
                                     gender = gender,
                                     genderOther = genderOther,
-                                    therapyType = UserSession.therapyFor.value?.name?.lowercase(),
                                     role = UserSession.userRole.value
                                 )
                             },
@@ -414,8 +419,8 @@ fun App() {
                         )
                     }
 
-                    composable(NavigationScreen.PATIENT_NOTIFICATION.route) {
-                        PatientNotificationScreen()
+                    composable(NavigationScreen.NOTIFICATION.route) {
+                        NotificationScreen()
                     }
 
 
@@ -444,10 +449,6 @@ fun App() {
                                 navController.navigate("${NavigationScreen.CONSULTATION_ROOM.route}")
                             }
                         )
-                    }
-
-                    composable(NavigationScreen.THERAPIST_NOTIFICATION.route) {
-                        TherapistNotificationScreen()
                     }
 
                     // Admin Routes
@@ -497,6 +498,9 @@ fun App() {
                     }
                     composable(NavigationScreen.THERAPIST_APPLICATION.route) {
                         TherapistApplicationScreen()
+                    }
+                    composable(NavigationScreen.NOTIFICATION.route) {
+                        NotificationScreen()
                     }
                     composable(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
                         val viewModel: TherapistApplicationViewModel = koinInject()

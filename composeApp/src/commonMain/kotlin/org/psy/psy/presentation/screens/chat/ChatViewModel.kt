@@ -48,11 +48,11 @@ class ChatViewModel(
             val currentUser = localStorageService.getUserData()
             _uiState.update { it.copy(otherUser = therapist?.copy(displayName = "Dr ."+therapist.displayName)
 
-                , currentUser = currentUser, conversationId = localStorageService.getUserData()?.conversationId) }
+                , currentUser = currentUser, conversationId = localStorageService.getUserData()?.patientDetails?.conversationId) }
         } else {
             val currentUser = localStorageService.getUserData()
             _uiState.update { it.copy(
-                conversationId = patient.conversationId, otherUser = patient, currentUser = currentUser) }
+                conversationId = patient.patientDetails?.conversationId, otherUser = patient, currentUser = currentUser) }
         }
     }
 

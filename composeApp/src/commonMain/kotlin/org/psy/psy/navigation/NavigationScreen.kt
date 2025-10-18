@@ -29,7 +29,7 @@ enum class NavigationScreen(val route: String) {
     PATIENT_HOME("patient_home"),
     PATIENT_CALENDAR("patient_calendar"),
     CONSULTATION_ROOM("consultation_room"),
-    PATIENT_NOTIFICATION("patient_notification"),
+
     PATIENT_MOOD_TRACKER("patient_mood_tracker"),
     PATIENT_JOURNAL_TRACKER("patient_journal_tracker"),
     
@@ -39,7 +39,7 @@ enum class NavigationScreen(val route: String) {
     // Therapist Bottom Navigation Routes
     THERAPIST_SESSIONS("therapist_sessions"),
     THERAPIST_CHATS("therapist_chats"),
-    THERAPIST_NOTIFICATION("therapist_notification"),
+
     
     // Admin Bottom Navigation Routes
     ADMIN_USERS("admin_users"),
@@ -56,6 +56,8 @@ enum class NavigationScreen(val route: String) {
 
     THERAPIST_APPLICATION("therapist_application"),
 
-    COMPLETE_THERAPIST_PROFILE("complete_therapist_profile")
+    COMPLETE_THERAPIST_PROFILE("complete_therapist_profile"),
+
+    NOTIFICATION("notification")
 
 }

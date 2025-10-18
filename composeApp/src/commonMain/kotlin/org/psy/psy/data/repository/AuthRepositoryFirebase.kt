@@ -40,8 +40,8 @@ class AuthRepositoryFirebase(
 
             localStorageService.saveUserData(user)
 
-            if (user.getRole() == UserRole.PATIENT && !user.assignedTherapist.isNullOrEmpty()) {
-                val therapist = getUserById(user.assignedTherapist)
+            if (user.getRole() == UserRole.PATIENT && !user.patientDetails?.assignedTherapist.isNullOrEmpty()) {
+                val therapist = getUserById(user.patientDetails?.assignedTherapist!!)
                 therapist?.let { localStorageService.saveMatchedTherapist(it) }
             }
 
@@ -94,7 +94,11 @@ class AuthRepositoryFirebase(
         return try {
 
             val user = localStorageService.getUserData()
-            val updatedUser = user?.copy(questionnaireAnswers = answers)
+            val updatedUser = user?.copy(
+                patientDetails = user.patientDetails?.copy(
+                    questionnaireAnswers = answers
+                )
+            )
 
             val success = firebaseService.updateUserQuestionnaireAnswers(uid, answers)
 
