@@ -7,33 +7,36 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.zIndex
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
-import org.psy.psy.navigation.NavigationScreen
 import org.psy.psy.ui.theme.PrimaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.logo
 
+data class DrawerMenuItemData(
+    val label: String,
+    val icon: ImageVector,
+    val route: String
+)
+
 @Composable
-fun PatientDrawerMenu(
+fun DrawerMenu(
     onDismiss: () -> Unit,
     navigateTo: (String) -> Unit,
     onLogout: () -> Unit,
+    menuItems: List<DrawerMenuItemData>,
     modifier: Modifier = Modifier
 ) {
     Box(
@@ -105,56 +108,20 @@ fun PatientDrawerMenu(
                 Spacer(modifier = Modifier.height(16.dp))
                 
                 // Menu options
-                DrawerMenuItem(
-                    icon = Icons.Outlined.Person,
-                    title = "Profile",
-                    onClick = {
-                        navigateTo(NavigationScreen.PROFILE.route)
-                        onDismiss()
-                    }
-                )
-
-                Divider(
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    color = Color(0xFFE5E7EB)
-                )
-
-                DrawerMenuItem(
-                    icon = Icons.Outlined.Person,
-                    title = "Therapists",
-                    onClick = {
-                        navigateTo(NavigationScreen.THERAPIST_APPLICATION.route)
-                        onDismiss()
-                    }
-                )
-                
-                Divider(
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    color = Color(0xFFE5E7EB)
-                )
-                
-                DrawerMenuItem(
-                    icon = Icons.Outlined.Description,
-                    title = "Terms and Conditions",
-                    onClick = {
-                        navigateTo(NavigationScreen.TERMS_AND_CONDITIONS.route)
-                        onDismiss()
-                    }
-                )
-                
-                Divider(
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    color = Color(0xFFE5E7EB)
-                )
-                
-                DrawerMenuItem(
-                    icon = Icons.Outlined.PrivacyTip,
-                    title = "Privacy Policy",
-                    onClick = {
-                        navigateTo(NavigationScreen.PRIVACY_POLICY.route)
-                        onDismiss()
-                    }
-                )
+                menuItems.forEach { item ->
+                    DrawerMenuItem(
+                        icon = item.icon,
+                        title = item.label,
+                        onClick = {
+                            navigateTo(item.route)
+                            onDismiss()
+                        }
+                    )
+                    Divider(
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                        color = Color(0xFFE5E7EB)
+                    )
+                }
                 
                 Spacer(modifier = Modifier.weight(1f))
                 
@@ -188,7 +155,7 @@ fun PatientDrawerMenu(
 
 @Composable
 private fun DrawerMenuItem(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: ImageVector,
     title: String,
     onClick: () -> Unit
 ) {
@@ -217,7 +184,3 @@ private fun DrawerMenuItem(
         )
     }
 }
-
-
-
-
