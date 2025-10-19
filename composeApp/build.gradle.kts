@@ -63,10 +63,11 @@ kotlin {
             implementation(libs.multiplatform.settings)
             implementation(libs.multiplatform.settings.no.arg)
             implementation(libs.constraintlayout.compose.multiplatform)
-            
+
             // GitLive Firebase KMP SDK
             implementation(libs.firebase.auth)
             implementation(libs.firebase.firestore)
+            implementation(libs.firebase.cloud)
 
             // Coil 3 Multiplatform (image loading)
             implementation(libs.coil3.coil.compose)

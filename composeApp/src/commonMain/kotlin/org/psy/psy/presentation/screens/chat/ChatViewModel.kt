@@ -12,7 +12,7 @@ import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.model.User
 import org.psy.psy.domain.repository.ChatRepository
-import org.psy.psy.domain.usecase.chat.GetUserProfileUseCase
+import org.psy.psy.domain.repository.StorageRepository
 
 data class ChatUiState(
     val conversations: List<User> = emptyList(),
@@ -25,7 +25,8 @@ data class ChatUiState(
 class ChatViewModel(
     private val chatRepository: ChatRepository,
     private val getUserProfileUseCase: GetUserProfileUseCase,
-    private val localStorageService: LocalStorageService
+    private val localStorageService: LocalStorageService,
+    private val storageRepository: StorageRepository
 ) : ViewModel() {
     
     fun messages(conversationId: String): Flow<List<ChatMessage>> = chatRepository.listenToMessages(conversationId)
@@ -56,7 +57,7 @@ class ChatViewModel(
         }
     }
 
-    fun sendMessage(messageText: String, attachment: String?) {
+    fun sendMessage(messageText: String, attachment: org.psy.psy.util.SharedImage?) {
         viewModelScope.launch {
             val currentUser = uiState.value.currentUser ?: return@launch
             val otherUser = uiState.value.otherUser ?: return@launch
@@ -66,7 +67,7 @@ class ChatViewModel(
             var attachmentUrl: String? = null
 
             if (attachment != null) {
-                attachmentUrl = uploadAttachment(attachment)
+                attachmentUrl = storageRepository.uploadImage(attachment)
             }
 
             val message = ChatMessage(
@@ -78,13 +79,6 @@ class ChatViewModel(
 
             chatRepository.sendMessage(message)
         }
-    }
-
-
-    private fun uploadAttachment(attachment: String): String {
-        // Mock implementation for uploading attachment
-        // In a real app, you would upload the file to a server and get the URL
-        return "https://example.com/uploads/${attachment.substringAfterLast('/')}"
     }
 
 

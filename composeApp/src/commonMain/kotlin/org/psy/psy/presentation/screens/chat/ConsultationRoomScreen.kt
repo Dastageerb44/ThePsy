@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Send
@@ -34,6 +35,10 @@ import org.psy.psy.ui.theme.PrimaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 
+import org.psy.psy.util.rememberCameraManager
+import org.psy.psy.util.rememberGalleryManager
+import org.psy.psy.util.SharedImage
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConsultationRoomScreen(
@@ -46,8 +51,9 @@ fun ConsultationRoomScreen(
     var messages by remember { mutableStateOf<List<ChatMessage>>(emptyList()) }
 
     var messageText by remember { mutableStateOf("") }
-    var attachment by remember { mutableStateOf<String?>(null) }
+    var attachment by remember { mutableStateOf<SharedImage?>(null) }
     val listState = rememberLazyListState()
+    var showBottomSheet by remember { mutableStateOf(false) }
 
     // Start listening to messages when screen loads
     LaunchedEffect(uiState.conversationId) {
@@ -67,6 +73,34 @@ fun ConsultationRoomScreen(
     LaunchedEffect(messages.size) {
         if (messages.isNotEmpty()) {
             listState.animateScrollToItem(messages.size - 1)
+        }
+    }
+
+    val galleryManager = rememberGalleryManager {
+        attachment = it
+        showBottomSheet = false
+    }
+    val cameraManager = rememberCameraManager {
+        attachment = it
+        showBottomSheet = false
+    }
+
+    if (showBottomSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showBottomSheet = false },
+        ) {
+            Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                Text("Choose an option", fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(16.dp))
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    Button(onClick = { cameraManager.launch() }) {
+                        Text("Take Photo")
+                    }
+                    Button(onClick = { galleryManager.launch() }) {
+                        Text("Choose from Gallery")
+                    }
+                }
+            }
         }
     }
 
@@ -209,9 +243,23 @@ fun ConsultationRoomScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+                    attachment?.let {
+                        Box(modifier = Modifier.weight(1f)) {
+                            AsyncImage(
+                                model = it,
+                                contentDescription = null,
+                                modifier = Modifier.fillMaxWidth().height(100.dp)
+                            )
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Remove attachment",
+                                modifier = Modifier.align(Alignment.TopEnd).clickable { attachment = null }
+                            )
+                        }
+                    }
 
                     IconButton(
-                        onClick = { /* TODO: Implement video call */ },
+                        onClick = { showBottomSheet = true },
                         modifier = Modifier
                             .size(40.dp)
                             .background(
@@ -261,9 +309,10 @@ fun ConsultationRoomScreen(
                         modifier = Modifier
 
                             .clickable() {
-                                if (messageText.isNotBlank()) {
+                                if (messageText.isNotBlank() || attachment != null) {
                                     chatViewModel.sendMessage(messageText, attachment)
                                     messageText = ""
+                                    attachment = null
                                 } else {
                                     // TODO: Implement voice message
                                 }
@@ -339,13 +388,22 @@ private fun ChatMessageItem(
                 )
                 .padding(16.dp)
         ) {
-            Text(
-                text = message.message,
-                fontSize = 14.sp,
-                color = if (isCurrentUser) Color.White else Color(0xFF383838),
-                lineHeight = 20.sp,
-                fontFamily = FontFamily(Font(Res.font.Inter))
-            )
+            Column {
+                if (message.attachmentUrl != null) {
+                    AsyncImage(
+                        model = message.attachmentUrl,
+                        contentDescription = null,
+                        modifier = Modifier.height(200.dp)
+                    )
+                }
+                Text(
+                    text = message.message,
+                    fontSize = 14.sp,
+                    color = if (isCurrentUser) Color.White else Color(0xFF383838),
+                    lineHeight = 20.sp,
+                    fontFamily = FontFamily(Font(Res.font.Inter))
+                )
+            }
         }
     }
 }

@@ -46,6 +46,9 @@ import kotlin.math.sin
 import org.psy.psy.data.repository.SelfCareRepositoryImpl
 import org.psy.psy.domain.repository.SelfCareRepository
 import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareViewModel
+import org.psy.psy.data.StorageService
+import org.psy.psy.data.repository.StorageRepositoryImpl
+import org.psy.psy.domain.repository.StorageRepository
 
 val appModule = module {
     
@@ -54,6 +57,8 @@ val appModule = module {
     single<ChatService> { ChatService() }
 
     single<FirebaseService> { FirebaseService(get()) }
+
+    single<StorageService> { StorageService() }
 
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }
@@ -89,6 +94,7 @@ val appModule = module {
     single<AuthRepository> { AuthRepositoryFirebase(get(), get()) }
     single<ChatRepository> { ChatRepositoryFirebase(get()) }
     single<MoodTrackerRepository> { MoodTrackerRepositoryImpl(get()) }
+    single<StorageRepository> { StorageRepositoryImpl(get()) }
 
     single<JournalRepository> { JournalRepositoryImpl(get()) }
     single<PHQRepository> { PHQRepositoryImpl(get()) }
@@ -112,7 +118,7 @@ val appModule = module {
     
     // Presentation Layer
     single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get()) }
-    single<ChatViewModel> { ChatViewModel(get(), get(), get()) }
+    single<ChatViewModel> { ChatViewModel(get(), get(), get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
     single<JournalTrackerViewModel> { JournalTrackerViewModel(get()) }
 
