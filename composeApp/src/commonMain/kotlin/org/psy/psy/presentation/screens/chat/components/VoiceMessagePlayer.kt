@@ -34,6 +34,7 @@ import app.lexilabs.basic.sound.Audio
 import app.lexilabs.basic.sound.AudioState
 import app.lexilabs.basic.sound.ExperimentalBasicSound
 import kotlinx.coroutines.delay
+import org.psy.psy.utils.TimeProvider
 
 @OptIn(ExperimentalBasicSound::class)
 @Composable
@@ -45,6 +46,8 @@ fun VoiceMessagePlayer(
     val audio = remember { Audio(url, false) }
     val audioState by audio.audioState.collectAsState()
     var progress by remember { mutableStateOf(0f) }
+    var lastPlayTime by remember { mutableStateOf(0L) }
+    var lastProgress by remember { mutableStateOf(0f) }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -54,10 +57,16 @@ fun VoiceMessagePlayer(
 
     LaunchedEffect(audioState) {
         if (audioState is AudioState.PLAYING) {
-            while (true) {
+            lastPlayTime = TimeProvider.currentTimeMillis()
+            while (audioState is AudioState.PLAYING) {
+                val elapsedTime = TimeProvider.currentTimeMillis() - lastPlayTime
+                if (duration > 0) {
+                    progress = lastProgress + (elapsedTime.toFloat() / duration.toFloat())
+                }
                 delay(100)
-                progress = audio.progress()
             }
+        } else {
+            lastProgress = progress
         }
     }
 

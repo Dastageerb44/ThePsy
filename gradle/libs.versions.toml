@@ -29,7 +29,7 @@ compose-multiplatform-media-player = "1.0.46"
 
 
 
-basic-sound = "0.1.0"
+basic-sound = "0.2.5"
 
 [libraries]
 
