@@ -44,8 +44,7 @@ import org.psy.psy.presentation.screens.therapist.*
 import org.psy.psy.presentation.screens.admin.*
 import org.psy.psy.presentation.screens.chat.ConsultationRoomScreen
 import org.psy.psy.presentation.screens.patient.matching.TherapistMatchingScreen
-import org.psy.psy.presentation.screens.TermsScreen
-import org.psy.psy.presentation.screens.PrivacyScreen
+import org.psy.psy.presentation.screens.privancy_terms.PrivacyPolicyScreen
 import org.psy.psy.presentation.components.navigation.*
 import org.psy.psy.presentation.patient.therapist_application.TherapistApplicationScreen
 import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
@@ -59,7 +58,9 @@ import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplica
 import org.psy.psy.session.UserSession
 
 import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareAssessmentScreen
+import org.psy.psy.presentation.screens.privancy_terms.GtcScreen
 import org.psy.psy.presentation.screens.therapist.home.TherapistHomeScreen
+import org.psy.psy.presentation.screens.therapist.home.TherapistHomeScreenWithDrawer
 
 @Composable
 fun App() {
@@ -438,7 +439,9 @@ fun App() {
 
                     // Therapist Routes
                     composable(NavigationScreen.THERAPIST_HOME_SCREEN.route) {
-                        TherapistHomeScreen()
+                        TherapistHomeScreenWithDrawer() {
+                            navController.navigate(it)
+                        }
                     }
 
                     composable(NavigationScreen.THERAPIST_SESSIONS.route) {
@@ -479,13 +482,7 @@ fun App() {
                         )
                     }
 
-                    composable(NavigationScreen.TERMS.route) {
-                        TermsScreen()
-                    }
 
-                    composable(NavigationScreen.PRIVACY.route) {
-                        PrivacyScreen()
-                    }
                     composable(
                         NavigationScreen.ONBOARDING.route
                     ) { backStackEntry ->
@@ -505,6 +502,15 @@ fun App() {
                     composable(NavigationScreen.SELF_CARE_ASSESSMENT.route) {
                         SelfCareAssessmentScreen()
                     }
+
+
+                    composable(NavigationScreen.TERMS_AND_CONDITIONS.route) {
+                        GtcScreen()
+                    }
+                    composable(NavigationScreen.PRIVACY_POLICY.route) {
+                        PrivacyPolicyScreen()
+                    }
+
                     composable(NavigationScreen.NOTIFICATION.route) {
                         NotificationScreen()
                     }

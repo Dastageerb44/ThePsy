@@ -137,7 +137,7 @@ fun PatientDrawerMenu(
                     icon = Icons.Outlined.Description,
                     title = "Terms and Conditions",
                     onClick = {
-                        NavigationScreen.TERMS.route
+                        navigateTo(NavigationScreen.TERMS_AND_CONDITIONS.route)
                         onDismiss()
                     }
                 )
@@ -151,7 +151,7 @@ fun PatientDrawerMenu(
                     icon = Icons.Outlined.PrivacyTip,
                     title = "Privacy Policy",
                     onClick = {
-                        NavigationScreen.PRIVACY.route
+                        navigateTo(NavigationScreen.PRIVACY_POLICY.route)
                         onDismiss()
                     }
                 )

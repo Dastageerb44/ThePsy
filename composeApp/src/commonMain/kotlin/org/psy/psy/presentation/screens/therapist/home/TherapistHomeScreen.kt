@@ -34,8 +34,14 @@ import org.psy.psy.ui.theme.BackgroundColor
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 
+import androidx.compose.material.icons.filled.Menu
+import org.psy.psy.navigation.NavigationScreen
+
 @Composable
-fun TherapistHomeScreen() {
+fun TherapistHomeScreen(
+    navigateTo: (String) -> Unit,
+    onDrawerOpen: () -> Unit
+) {
 
     val viewModel: TherapistHomeViewModel = koinInject()
     val uiState by viewModel.uiState.collectAsState()
@@ -98,7 +104,7 @@ fun TherapistHomeScreen() {
                             // Action Icons
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 IconButton(
-                                    onClick = { },
+                                    onClick = { onDrawerOpen() },
                                     modifier = Modifier
                                         .background(
                                             Color.White.copy(alpha = 0.3f),
@@ -106,13 +112,13 @@ fun TherapistHomeScreen() {
                                         )
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Default.Home,
-                                        contentDescription = "Home",
+                                        imageVector = Icons.Default.Menu,
+                                        contentDescription = "Menu",
                                         tint = Color.White
                                     )
                                 }
                                 IconButton(
-                                    onClick = { },
+                                    onClick = { navigateTo(NavigationScreen.NOTIFICATION.route) },
                                     modifier = Modifier
                                         .background(
                                             Color.White.copy(alpha = 0.3f),

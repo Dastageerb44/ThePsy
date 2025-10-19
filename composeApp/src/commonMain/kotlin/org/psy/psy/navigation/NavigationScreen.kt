@@ -49,8 +49,6 @@ enum class NavigationScreen(val route: String) {
     // Profile and Settings
     PROFILE("profile"),
     SETTINGS("settings"),
-    TERMS("terms"),
-    PRIVACY("privacy"),
 
     PHQ_SCREEN("phq_screen"),
 
@@ -60,6 +58,10 @@ enum class NavigationScreen(val route: String) {
 
     NOTIFICATION("notification"),
 
-    SELF_CARE_ASSESSMENT("self_care_assessment")
+    SELF_CARE_ASSESSMENT("self_care_assessment"),
+
+    TERMS_AND_CONDITIONS("terms_and_conditions"),
+
+    PRIVACY_POLICY("privacy_policy")
 
 }
