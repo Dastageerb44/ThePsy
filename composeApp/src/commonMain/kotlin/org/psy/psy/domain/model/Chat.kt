@@ -7,14 +7,22 @@ import org.psy.psy.utils.TimeProvider
 /**
  * Domain model for Chat Message
  */
+enum class MessageType {
+    TEXT,
+    IMAGE,
+    AUDIO
+}
+
 @Serializable
 data class ChatMessage(
     val id: String? = null,
     val conversationId: String,
-    val message: String,
+    val message: String = "",
     val timestamp: Timestamp = Timestamp.now(),
     val senderId: String,
-    val attachmentUrl: String? = null
+    val attachmentUrl: String? = null,
+    val messageType: MessageType = MessageType.TEXT,
+    val audioDuration: Long? = null
 )
 
 

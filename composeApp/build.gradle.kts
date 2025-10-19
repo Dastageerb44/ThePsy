@@ -67,11 +67,22 @@ kotlin {
             // GitLive Firebase KMP SDK
             implementation(libs.firebase.auth)
             implementation(libs.firebase.firestore)
-            implementation(libs.firebase.cloud)
+            implementation(libs.firebase.storage)
 
             // Coil 3 Multiplatform (image loading)
             implementation(libs.coil3.coil.compose)
             implementation(libs.coil3.coil.network.ktor)
+
+            // Permissions
+            implementation(libs.moko.permissions)
+            implementation(libs.moko.permissions.compose)
+            implementation(libs.moko.permissions.microphone)
+
+            // Audio Recording
+            implementation(libs.kmp.record)
+            implementation(libs.basic.sound)
+
+            // Media Player
         }
 
         iosMain.dependencies {

@@ -1,7 +1,6 @@
 package org.psy.psy.presentation.screens.chat
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -9,16 +8,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -26,18 +21,29 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import dev.icerock.moko.permissions.DeniedAlwaysException
+import dev.icerock.moko.permissions.DeniedException
+import dev.icerock.moko.permissions.Permission
+import dev.icerock.moko.permissions.PermissionsController
+import dev.icerock.moko.permissions.compose.BindEffect
+import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
+import dev.icerock.moko.permissions.microphone.RECORD_AUDIO
+import dev.theolm.record.Record
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.Font
-import org.psy.psy.domain.model.ChatMessage
-import org.psy.psy.domain.model.User
 import org.koin.compose.koinInject
-import org.psy.psy.data.models.UserRole
-import org.psy.psy.ui.theme.PrimaryColor
-import psycmp.composeapp.generated.resources.Inter
-import psycmp.composeapp.generated.resources.Res
-
+import org.psy.psy.domain.model.ChatMessage
+import org.psy.psy.domain.model.MessageType
+import org.psy.psy.domain.model.User
+import org.psy.psy.presentation.screens.chat.components.ChatInputBar
+import org.psy.psy.presentation.screens.chat.components.VoiceMessagePlayer
+import org.psy.psy.util.SharedImage
 import org.psy.psy.util.rememberCameraManager
 import org.psy.psy.util.rememberGalleryManager
-import org.psy.psy.util.SharedImage
+import org.psy.psy.utils.readFileAsByteArray
+import psycmp.composeapp.generated.resources.Inter
+import psycmp.composeapp.generated.resources.Res
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,6 +61,43 @@ fun ConsultationRoomScreen(
     val listState = rememberLazyListState()
     var showBottomSheet by remember { mutableStateOf(false) }
 
+    val permissionsControllerFactory = rememberPermissionsControllerFactory()
+    val permissionsController: PermissionsController = remember(permissionsControllerFactory) {
+        permissionsControllerFactory.createPermissionsController()
+    }
+    val coroutineScope = rememberCoroutineScope()
+
+    val record = remember { Record }
+    var isRecording by remember { mutableStateOf(false) }
+    var recordingTime by remember { mutableStateOf(0L) }
+
+    BindEffect(permissionsController)
+
+    var showPermissionRationale by remember { mutableStateOf(false) }
+
+    if (showPermissionRationale) {
+        AlertDialog(
+            onDismissRequest = { showPermissionRationale = false },
+            title = { Text("Permission Required") },
+            text = { Text("This app requires microphone access to record audio messages.") },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showPermissionRationale = false
+                        coroutineScope.launch { permissionsController.openAppSettings() }
+                    }
+                ) {
+                    Text("Open Settings")
+                }
+            },
+            dismissButton = {
+                Button(onClick = { showPermissionRationale = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
     // Start listening to messages when screen loads
     LaunchedEffect(uiState.conversationId) {
         uiState.conversationId?.let {
@@ -66,6 +109,15 @@ fun ConsultationRoomScreen(
 
     LaunchedEffect(Unit) {
         chatViewModel.initConversation(patient)
+    }
+
+    LaunchedEffect(isRecording) {
+        if (isRecording) {
+            while (true) {
+                delay(1000)
+                recordingTime += 1000
+            }
+        }
     }
 
 
@@ -228,117 +280,45 @@ fun ConsultationRoomScreen(
             }
         },
         bottomBar = {
-            // Input Area
-            Surface(
-                modifier = Modifier
-                    .windowInsetsPadding(WindowInsets.ime)
-                    .fillMaxWidth(),
-                color = Color.White,
-                shadowElevation = 0.dp
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    attachment?.let {
-                        Box(modifier = Modifier.weight(1f)) {
-                            AsyncImage(
-                                model = it,
-                                contentDescription = null,
-                                modifier = Modifier.fillMaxWidth().height(100.dp)
-                            )
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Remove attachment",
-                                modifier = Modifier.align(Alignment.TopEnd).clickable { attachment = null }
-                            )
+            ChatInputBar(
+                isRecording = isRecording,
+                recordingTime = recordingTime,
+                messageText = messageText,
+                onMessageChange = { messageText = it },
+                onSendClick = {
+                    if (messageText.isNotBlank() || attachment != null) {
+                        chatViewModel.sendMessage(messageText, attachment)
+                        messageText = ""
+                        attachment = null
+                    }
+                },
+                onMicClick = {
+                    coroutineScope.launch {
+                        try {
+                            permissionsController.providePermission(Permission.RECORD_AUDIO)
+                            record.startRecording()
+                            isRecording = true
+                        } catch (denied: DeniedException) {
+                            showPermissionRationale = true
+                        } catch (deniedAlways: DeniedAlwaysException) {
+                            showPermissionRationale = true
                         }
                     }
-
-                    IconButton(
-                        onClick = { showBottomSheet = true },
-                        modifier = Modifier
-                            .size(40.dp)
-                            .background(
-                                Color(0xFFF3F4F6),
-                                shape = androidx.compose.foundation.shape.CircleShape
-                            )
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Add,
-                            contentDescription = "Video",
-                            tint = Color(0xFF6B7280),
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-
-                    // Text input
-                    TextField(
-                        value = messageText,
-                        onValueChange = { messageText = it },
-                        modifier = Modifier.weight(1f)
-
-                        ,
-                        placeholder = {
-                            Text(
-                                text = "Type here...",
-                                color = Color(0xFF9CA3AF),
-                                fontSize = 14.sp,
-                                fontFamily = FontFamily(Font(Res.font.Inter))
-                            )
-                        },
-                        colors = TextFieldDefaults.colors(
-                            focusedTextColor = Color(0xFF1F2937),
-                            unfocusedTextColor = Color(0xFF1F2937),
-                            focusedContainerColor = Color(0xFFFCF9F2),
-                            unfocusedContainerColor = Color(0xFFFCF9F2),
-                            focusedIndicatorColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent
-                        ),
-                        shape = RoundedCornerShape(24.dp),
-                        textStyle = androidx.compose.ui.text.TextStyle(
-                            fontSize = 14.sp,
-                            fontFamily = FontFamily(Font(Res.font.Inter))
-                        )
-                    )
-
-                    Box(
-                        modifier = Modifier
-
-                            .clickable() {
-                                if (messageText.isNotBlank() || attachment != null) {
-                                    chatViewModel.sendMessage(messageText, attachment)
-                                    messageText = ""
-                                    attachment = null
-                                } else {
-                                    // TODO: Implement voice message
-                                }
-                            }
-                            .size(48.dp).background(
-                            color = PrimaryColor, shape = RoundedCornerShape(50)
-                        ), contentAlignment = Alignment.Center
-                    ) {
-                        if (messageText.isNotBlank()) {
-                            Icon(
-                                imageVector = Icons.Filled.Send,
-                                contentDescription = "Send",
-                                tint = Color.White,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Filled.Mic,
-                                contentDescription = "Voice",
-                                tint = Color.White,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    }
-                }
-            }
+                },
+                onStopRecording = {
+                    record.stopRecording()
+                    isRecording = false
+                    recordingTime = 0
+                },
+                onSendRecording = {
+                    val audioPath = record.stopRecording()
+                    isRecording = false
+                    val audioFile = readFileAsByteArray(audioPath)
+                    chatViewModel.sendAudioMessage(audioFile, recordingTime)
+                    recordingTime = 0
+                },
+                onAttachmentClick = { showBottomSheet = true }
+            )
         }
     ) { paddingValues ->
         Box(
@@ -365,6 +345,7 @@ fun ConsultationRoomScreen(
     }
 }
 
+
 @Composable
 private fun ChatMessageItem(
     message: ChatMessage,
@@ -388,22 +369,36 @@ private fun ChatMessageItem(
                 )
                 .padding(16.dp)
         ) {
-            Column {
-                if (message.attachmentUrl != null) {
-                    AsyncImage(
-                        model = message.attachmentUrl,
-                        contentDescription = null,
-                        modifier = Modifier.height(200.dp)
-                    )
+            when (message.messageType) {
+                MessageType.AUDIO -> {
+                    message.attachmentUrl?.let {
+                        VoiceMessagePlayer(
+                            url = it,
+                            duration = message.audioDuration ?: 0,
+                            isCurrentUser = isCurrentUser
+                        )
+                    }
                 }
-                Text(
-                    text = message.message,
-                    fontSize = 14.sp,
-                    color = if (isCurrentUser) Color.White else Color(0xFF383838),
-                    lineHeight = 20.sp,
-                    fontFamily = FontFamily(Font(Res.font.Inter))
-                )
+                else -> {
+                    Column {
+                        if (message.attachmentUrl != null) {
+                            AsyncImage(
+                                model = message.attachmentUrl,
+                                contentDescription = null,
+                                modifier = Modifier.height(200.dp)
+                            )
+                        }
+                        Text(
+                            text = message.message,
+                            fontSize = 14.sp,
+                            color = if (isCurrentUser) Color.White else Color(0xFF383838),
+                            lineHeight = 20.sp,
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                    }
+                }
             }
         }
     }
 }
+

@@ -22,6 +22,8 @@ data class ChatUiState(
 )
 
 
+import org.psy.psy.domain.model.MessageType
+
 class ChatViewModel(
     private val chatRepository: ChatRepository,
     private val getUserProfileUseCase: GetUserProfileUseCase,
@@ -60,21 +62,41 @@ class ChatViewModel(
     fun sendMessage(messageText: String, attachment: org.psy.psy.util.SharedImage?) {
         viewModelScope.launch {
             val currentUser = uiState.value.currentUser ?: return@launch
-            val otherUser = uiState.value.otherUser ?: return@launch
-
-            val conversationId = uiState.value.conversationId?: return@launch
+            val conversationId = uiState.value.conversationId ?: return@launch
 
             var attachmentUrl: String? = null
+            var messageType = MessageType.TEXT
 
             if (attachment != null) {
                 attachmentUrl = storageRepository.uploadImage(attachment)
+                messageType = MessageType.IMAGE
             }
 
             val message = ChatMessage(
                 conversationId = conversationId,
                 message = messageText,
                 senderId = currentUser.uid ?: "",
-                attachmentUrl = attachmentUrl
+                attachmentUrl = attachmentUrl,
+                messageType = messageType
+            )
+
+            chatRepository.sendMessage(message)
+        }
+    }
+
+    fun sendAudioMessage(audioFile: ByteArray, duration: Long) {
+        viewModelScope.launch {
+            val currentUser = uiState.value.currentUser ?: return@launch
+            val conversationId = uiState.value.conversationId ?: return@launch
+
+            val audioUrl = storageRepository.uploadAudioFile(audioFile)
+
+            val message = ChatMessage(
+                conversationId = conversationId,
+                senderId = currentUser.uid ?: "",
+                attachmentUrl = audioUrl,
+                messageType = MessageType.AUDIO,
+                audioDuration = duration
             )
 
             chatRepository.sendMessage(message)

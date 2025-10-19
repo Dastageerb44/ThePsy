@@ -8,4 +8,8 @@ class StorageRepositoryImpl(private val storageService: StorageService) : Storag
     override suspend fun uploadImage(image: SharedImage): String {
         return storageService.uploadImage(image)
     }
+
+    override suspend fun uploadAudioFile(audio: ByteArray): String {
+        return storageService.uploadAudio(audio)
+    }
 }

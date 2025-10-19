@@ -23,8 +23,17 @@ coil3 = "3.0.0-alpha06"
 
 multiplatform-settings = "1.3.0"
 firebase-kmp = "2.3.0"
+moko-permissions = "0.20.1"
+kmp-record = "0.4.0"
+compose-multiplatform-media-player = "1.0.46"
+
+
+
+basic-sound = "0.1.0"
 
 [libraries]
+
+
 constraintlayout-compose-multiplatform = { module = "tech.annexflow.compose:constraintlayout-compose-multiplatform", version.ref = "constraintlayoutComposeMultiplatform" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
@@ -57,9 +66,16 @@ multiplatform-settings = { module = "com.russhwolf:multiplatform-settings", vers
 multiplatform-settings-no-arg = { module = "com.russhwolf:multiplatform-settings-no-arg", version.ref = "multiplatform-settings" }
 firebase-auth = { module = "dev.gitlive:firebase-auth", version.ref = "firebase-kmp" }
 firebase-firestore = { module = "dev.gitlive:firebase-firestore", version.ref = "firebase-kmp" }
-firebase-cloud = { module = "dev.gitlive:firebase-storage", version.ref = "firebase-kmp" }
+firebase-storage = { module = "dev.gitlive:firebase-storage", version.ref = "firebase-kmp" }
 coil3-coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil3" }
 coil3-coil-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor", version.ref = "coil3" }
+moko-permissions = { module = "dev.icerock.moko:permissions", version.ref = "moko-permissions" }
+moko-permissions-compose = { module = "dev.icerock.moko:permissions-compose", version.ref = "moko-permissions" }
+moko-permissions-microphone = { module = "dev.icerock.moko:permissions-microphone", version.ref = "moko-permissions" }
+
+kmp-record = { module = "dev.theolm.record:record-core", version.ref = "kmp-record" }
+basic-sound = { module = "app.lexilabs.basic:basic-sound", version.ref = "basic-sound" }
+
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
