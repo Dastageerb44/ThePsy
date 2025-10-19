@@ -17,7 +17,7 @@ fun TherapistBottomNavigationBar(
     modifier: Modifier = Modifier
 ) {
     val navigationItems = listOf(
-        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.THERAPIST_DASHBOARD.route, "Dashboard", Res.drawable.ic_home),
+        BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.THERAPIST_HOME_SCREEN.route, "Home", Res.drawable.ic_home),
         BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.THERAPIST_SESSIONS.route, "Sessions", Res.drawable.ic_people),
         BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.THERAPIST_CHATS.route, "Chats", Res.drawable.ic_message),
         BottomNavigationItem(org.psy.psy.navigation.NavigationScreen.NOTIFICATION.route, "Notification", Res.drawable.ic_notification)

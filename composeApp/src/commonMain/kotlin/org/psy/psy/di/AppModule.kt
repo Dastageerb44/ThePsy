@@ -43,6 +43,10 @@ import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
 import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
 import kotlin.math.sin
 
+import org.psy.psy.data.repository.SelfCareRepositoryImpl
+import org.psy.psy.domain.repository.SelfCareRepository
+import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareViewModel
+
 val appModule = module {
     
     // Firebase Services
@@ -91,7 +95,9 @@ val appModule = module {
 
     single<TherapistProfileRepository> { TherapistProfileRepositoryImpl(get()) }
     single<NotificationRepository> { NotificationRepositoryImpl(get()) }
+    single<SelfCareRepository> { SelfCareRepositoryImpl(get()) }
     single<NotificationViewModel> { NotificationViewModel(get()) }
+    single<SelfCareViewModel> { SelfCareViewModel(get()) }
     
     // Domain Layer - Use Cases
     single<SignUpUseCase> { SignUpUseCase(get()) }

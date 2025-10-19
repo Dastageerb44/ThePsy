@@ -22,7 +22,7 @@ enum class NavigationScreen(val route: String) {
     ONBOARDING_QUESTIONNAIRE("onboarding_questionnaire"),
     
     // Dashboard Screens (Main entry points for each role)
-    THERAPIST_DASHBOARD("therapist_dashboard"),
+    THERAPIST_HOME_SCREEN("therapist_home_screen"),
     ADMIN_DASHBOARD("admin_dashboard"),
     
     // Patient Bottom Navigation Routes
@@ -58,6 +58,8 @@ enum class NavigationScreen(val route: String) {
 
     COMPLETE_THERAPIST_PROFILE("complete_therapist_profile"),
 
-    NOTIFICATION("notification")
+    NOTIFICATION("notification"),
+
+    SELF_CARE_ASSESSMENT("self_care_assessment")
 
 }

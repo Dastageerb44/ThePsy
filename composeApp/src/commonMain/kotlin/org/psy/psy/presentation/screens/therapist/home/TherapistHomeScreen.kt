@@ -28,15 +28,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.rememberAsyncImagePainter
+import org.koin.compose.koinInject
 import org.psy.psy.presentation.components.ProfileImage
 import org.psy.psy.ui.theme.BackgroundColor
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 
 @Composable
-fun TherapistHomeScreen(
-    viewModel: TherapistHomeViewModel,
-) {
+fun TherapistHomeScreen() {
+
+    val viewModel: TherapistHomeViewModel = koinInject()
     val uiState by viewModel.uiState.collectAsState()
 
     val backgroundGradient = Brush.verticalGradient(

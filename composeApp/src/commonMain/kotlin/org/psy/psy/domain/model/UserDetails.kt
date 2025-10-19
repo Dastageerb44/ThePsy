@@ -17,5 +17,20 @@ data class PatientDetails(
     val questionnaireAnswers: QuestionnaireAnswers? = null,
     val assignedTherapist: String? = null,
     val conversationId: String? = null,
-    val phqAnswers: PHQAnswers? = null
+    val phqAnswers: PHQAnswers? = null,
+    val selfCareAssessment: SelfCareAssessment? = null
+)
+
+@Serializable
+data class SelfCareAssessment(
+    val timestamp: Long = 0,
+    val responses: List<QuestionResponse> = emptyList()
+)
+
+@Serializable
+data class QuestionResponse(
+    val category: String = "",
+    val questionIndex: Int = 0,
+    val rating: Int? = null,
+    val wantsToImprove: Boolean = false
 )

@@ -392,7 +392,7 @@ fun SelfCareCard(navigateTo: (String) -> Unit) {
             Spacer(modifier = Modifier.height(12.dp))
             Button(
                 onClick = {
-                    navigateTo(NavigationScreen.PHQ_SCREEN.route)
+                    navigateTo(NavigationScreen.SELF_CARE_ASSESSMENT.route)
                 },
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(containerColor = Color.White),

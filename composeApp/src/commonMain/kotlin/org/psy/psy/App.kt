@@ -58,6 +58,9 @@ import org.psy.psy.presentation.therapist.complete_profile_form.ApplicationForm
 import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplicationViewModel
 import org.psy.psy.session.UserSession
 
+import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareAssessmentScreen
+import org.psy.psy.presentation.screens.therapist.home.TherapistHomeScreen
+
 @Composable
 fun App() {
     PsyCMpTheme {
@@ -89,7 +92,7 @@ fun App() {
                                 popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
                         } else {
-                            navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                            navController.navigate(NavigationScreen.THERAPIST_HOME_SCREEN.route) {
                                 popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
                         }
@@ -161,7 +164,7 @@ fun App() {
                                 popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
                         } else {
-                            navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                            navController.navigate(NavigationScreen.THERAPIST_HOME_SCREEN.route) {
                                 popUpTo(NavigationScreen.INTRO.route) { inclusive = true }
                             }
                         }
@@ -248,7 +251,7 @@ fun App() {
                         }
 
                         currentUser?.getRole() == UserRole.THERAPIST && currentRoute in listOf(
-                            NavigationScreen.THERAPIST_DASHBOARD.route,
+                            NavigationScreen.THERAPIST_HOME_SCREEN.route,
                             NavigationScreen.THERAPIST_SESSIONS.route,
                             NavigationScreen.NOTIFICATION.route
                         ) -> {
@@ -434,8 +437,8 @@ fun App() {
                     }
 
                     // Therapist Routes
-                    composable(NavigationScreen.THERAPIST_DASHBOARD.route) {
-                        TherapistDashboardScreen()
+                    composable(NavigationScreen.THERAPIST_HOME_SCREEN.route) {
+                        TherapistHomeScreen()
                     }
 
                     composable(NavigationScreen.THERAPIST_SESSIONS.route) {
@@ -499,6 +502,9 @@ fun App() {
                     composable(NavigationScreen.THERAPIST_APPLICATION.route) {
                         TherapistApplicationScreen()
                     }
+                    composable(NavigationScreen.SELF_CARE_ASSESSMENT.route) {
+                        SelfCareAssessmentScreen()
+                    }
                     composable(NavigationScreen.NOTIFICATION.route) {
                         NotificationScreen()
                     }
@@ -509,7 +515,7 @@ fun App() {
                             state = state,
                             viewModel = viewModel,
                             onNavigateToDashboard = {
-                                navController.navigate(NavigationScreen.THERAPIST_DASHBOARD.route) {
+                                navController.navigate(NavigationScreen.THERAPIST_HOME_SCREEN.route) {
                                     popUpTo(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) { inclusive = true }
                                 }
                             }

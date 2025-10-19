@@ -20,17 +20,19 @@ import org.psy.psy.domain.model.TherapistDetails
 import org.psy.psy.domain.repository.NotificationRepository
 
 
+import org.psy.psy.domain.model.SelfCareAssessment
+
 class FirebaseService(private val notificationRepository: NotificationRepository) {
 
     fun auth() = Firebase.auth
 
-    private fun firestore() =  Firebase.firestore
-
+    private fun firestore() = Firebase.firestore
 
 
     suspend fun createUser(userData: RegisterUserData): AuthResult {
         return try {
-            val authResult = auth().createUserWithEmailAndPassword(userData.email, userData.password)
+            val authResult =
+                auth().createUserWithEmailAndPassword(userData.email, userData.password)
             val firebaseUser = authResult.user
 
             if (firebaseUser != null) {
@@ -205,7 +207,7 @@ class FirebaseService(private val notificationRepository: NotificationRepository
                 }
             }
 
-           return moodEntries // FIX: Added the missing return statement.
+            return moodEntries // FIX: Added the missing return statement.
 
         } catch (e: Exception) {
             println("🔥 [ERROR] Error getting mood entries from Firestore: ${e.message}")
@@ -228,12 +230,12 @@ class FirebaseService(private val notificationRepository: NotificationRepository
         }
     }
 
-    suspend fun getTherapistPatients(therapistId: String) : List<User> {
+    suspend fun getTherapistPatients(therapistId: String): List<User> {
         return try {
 
             val snapshot = firestore().collection("users")
                 .where { "patientDetails.assignedTherapist" equalTo therapistId }
-             //   .orderBy("createdAt", Direction.DESCENDING)
+                //   .orderBy("createdAt", Direction.DESCENDING)
                 .get()
 
             val moodEntries = snapshot.documents.mapNotNull { document ->
@@ -341,13 +343,19 @@ class FirebaseService(private val notificationRepository: NotificationRepository
     }
 
     suspend fun addJournal(journal: org.psy.psy.domain.model.Journal) {
-        firestore().collection("journals").document(journal.id).set(journal.copy(timestamp = Timestamp.now().seconds))
+        firestore().collection("journals").document(journal.id)
+            .set(journal.copy(timestamp = Timestamp.now().seconds))
     }
 
-    suspend fun getJournals(pageSize: Int, lastVisibleJournalId: String? = null): List<org.psy.psy.domain.model.Journal> {
-        val query = firestore().collection("journals").orderBy("timestamp", Direction.DESCENDING).limit(pageSize.toLong())
+    suspend fun getJournals(
+        pageSize: Int,
+        lastVisibleJournalId: String? = null
+    ): List<org.psy.psy.domain.model.Journal> {
+        val query = firestore().collection("journals").orderBy("timestamp", Direction.DESCENDING)
+            .limit(pageSize.toLong())
         val snapshot = if (lastVisibleJournalId != null) {
-            val lastDocument = firestore().collection("journals").document(lastVisibleJournalId).get()
+            val lastDocument =
+                firestore().collection("journals").document(lastVisibleJournalId).get()
             query.startAfter(lastDocument).get()
         } else {
             query.get()
@@ -365,8 +373,10 @@ class FirebaseService(private val notificationRepository: NotificationRepository
 
     suspend fun submitPhqAnswers(answers: org.psy.psy.domain.model.PHQAnswers): Result<Unit> {
         return try {
-            val userId = auth().currentUser?.uid ?: return Result.failure(Exception("User not logged in"))
-            firestore().collection("users").document(userId).update("patientDetails.phqAnswers" to answers)
+            val userId =
+                auth().currentUser?.uid ?: return Result.failure(Exception("User not logged in"))
+            firestore().collection("users").document(userId)
+                .update("patientDetails.phqAnswers" to answers)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
@@ -393,13 +403,26 @@ class FirebaseService(private val notificationRepository: NotificationRepository
 
             val filteredNotifications = allNotifications.filter { notification ->
                 (notification.targetUserIds.contains(currentUser.uid)) ||
-                (user?.role?.let { notification.targetRoles.contains(it) } == true) ||
-                (notification.global)
+                        (user?.role?.let { notification.targetRoles.contains(it) } == true) ||
+                        (notification.global)
             }
 
             Result.success(filteredNotifications)
         } catch (e: Exception) {
             Result.failure(e)
+        }}
+
+
+        suspend fun submitSelfCareAssessment(
+            userId: String,
+            assessment: SelfCareAssessment
+        ): Result<Unit> {
+            return try {
+                firestore().collection("users").document(userId)
+                    .update("patientDetails.selfCareAssessment" to assessment)
+                Result.success(Unit)
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
         }
-    }
 }
