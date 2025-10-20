@@ -1,10 +1,11 @@
 package org.psy.psy.presentation.screens.therapist.home
 
 import androidx.compose.runtime.Immutable
+import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class TherapistHomeViewModel {
+class TherapistHomeViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(TherapistHomeUiState())
     val uiState = _uiState.asStateFlow()

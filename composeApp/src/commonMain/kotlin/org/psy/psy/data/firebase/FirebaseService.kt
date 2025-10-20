@@ -15,14 +15,12 @@ import org.psy.psy.session.UserSession
 import org.psy.psy.utils.TimeProvider
 import org.psy.psy.domain.model.Notification
 import org.psy.psy.domain.model.NotificationType
+import org.psy.psy.domain.model.PHQAnswers
 import org.psy.psy.domain.model.PatientDetails
 import org.psy.psy.domain.model.TherapistDetails
-import org.psy.psy.domain.repository.NotificationRepository
-
-
 import org.psy.psy.domain.model.SelfCareAssessment
 
-class FirebaseService(private val notificationRepository: NotificationRepository) {
+class FirebaseService() {
 
     fun auth() = Firebase.auth
 
@@ -323,13 +321,14 @@ class FirebaseService(private val notificationRepository: NotificationRepository
                     "updatedAt" to TimeProvider.currentTimeMillis()
                 )
 
-            notificationRepository.sendNotificationToUsers(
-                userIds = listOf(patientId, therapistId),
+            val notification = Notification(
+                id = generateDocumentId("notifications"),
                 message = "You have been assigned a [role]",
-                type = NotificationType.ASSIGNED
+                type = NotificationType.ASSIGNED,
+                targetUserIds = listOf(patientId, therapistId),
+                timeAgo = Timestamp.now()
             )
-
-            println("🔥 [FIREBASE] User updated with therapist and conversation: $patientId")
+            addNotification(notification)
             true
         } catch (e: Exception) {
             println("🔥 [FIREBASE ERROR] Failed to update user: ${e.message}")
@@ -375,8 +374,32 @@ class FirebaseService(private val notificationRepository: NotificationRepository
         return try {
             val userId =
                 auth().currentUser?.uid ?: return Result.failure(Exception("User not logged in"))
+            val documentRef = firestore().collection("phq").document( firestore().collection("phq").document.id)
+            val newAnswers = answers.copy(id = documentRef.id, userId = userId)
+            documentRef.set(newAnswers)
             firestore().collection("users").document(userId)
-                .update("patientDetails.phqAnswers" to answers)
+                .update("patientDetails.lastPhqTaken" to newAnswers.timestamp)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun getPhqAnswersList(userId: String): List<org.psy.psy.domain.model.PHQAnswers> {
+        return try {
+            val snapshot = firestore().collection("phq")
+                .where { "userId" equalTo userId }
+                .orderBy("timestamp", Direction.DESCENDING)
+                .get()
+            (snapshot.documents.map { it.data<PHQAnswers>() })
+        } catch (e: Exception) {
+           emptyList()
+        }
+    }
+
+    suspend fun editPhqAnswer(answers: org.psy.psy.domain.model.PHQAnswers): Result<Unit> {
+        return try {
+            firestore().collection("phq").document(answers.id).set(answers, merge = true)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

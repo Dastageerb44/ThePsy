@@ -29,6 +29,13 @@ import dev.icerock.moko.permissions.compose.BindEffect
 import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
 import dev.icerock.moko.permissions.microphone.RECORD_AUDIO
 import dev.theolm.record.Record
+import io.github.ismoy.imagepickerkmp.domain.config.CameraCaptureConfig
+import io.github.ismoy.imagepickerkmp.domain.config.ImagePickerConfig
+import io.github.ismoy.imagepickerkmp.domain.config.PermissionAndConfirmationConfig
+import io.github.ismoy.imagepickerkmp.domain.models.CompressionLevel
+import io.github.ismoy.imagepickerkmp.domain.models.MimeType
+import io.github.ismoy.imagepickerkmp.presentation.ui.components.GalleryPickerLauncher
+import io.github.ismoy.imagepickerkmp.presentation.ui.components.ImagePickerLauncher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.Font
@@ -38,9 +45,7 @@ import org.psy.psy.domain.model.MessageType
 import org.psy.psy.domain.model.User
 import org.psy.psy.presentation.screens.chat.components.ChatInputBar
 import org.psy.psy.presentation.screens.chat.components.VoiceMessagePlayer
-import org.psy.psy.util.SharedImage
-import org.psy.psy.util.rememberCameraManager
-import org.psy.psy.util.rememberGalleryManager
+
 import org.psy.psy.utils.readFileAsByteArray
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
@@ -57,7 +62,7 @@ fun ConsultationRoomScreen(
     var messages by remember { mutableStateOf<List<ChatMessage>>(emptyList()) }
 
     var messageText by remember { mutableStateOf("") }
-    var attachment by remember { mutableStateOf<SharedImage?>(null) }
+    var attachment by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     var showBottomSheet by remember { mutableStateOf(false) }
 
@@ -128,14 +133,63 @@ fun ConsultationRoomScreen(
         }
     }
 
-    val galleryManager = rememberGalleryManager {
-        attachment = it
-        showBottomSheet = false
+    var showCamera by remember { mutableStateOf(false) }
+    var showGallery by remember { mutableStateOf(false) }
+
+
+    if (showCamera) {
+
+        ImagePickerLauncher(
+            config = ImagePickerConfig(
+                enableCrop = false, // Set to true if you want Crop option
+                onPhotoCaptured = { result ->
+                    attachment = result.uri
+                    println("Camera photo size: ${result.fileSize}KB")
+                    showCamera = false
+                },
+                onError = {
+                    showCamera = false
+                },
+                onDismiss = {
+                    showCamera = false
+                    showGallery = false // Reset state when user doesn't select anything
+                },
+                directCameraLaunch = false, // Set to true if you want to launch the camera directly Only IOS
+                // It is possible to compress images, by default it is with low compression in the library
+                cameraCaptureConfig = CameraCaptureConfig(
+                    compressionLevel = CompressionLevel.HIGH,
+                    // Skip confirmationView in Android
+                    permissionAndConfirmationConfig = PermissionAndConfirmationConfig(
+                        skipConfirmation = true // by default it is false
+                    )
+                )
+
+            )
+        )
+        }
+
+
+
+    if (showGallery) {
+        GalleryPickerLauncher(
+            onPhotosSelected = { photos ->
+                attachment = photos.firstOrNull()?.uri
+                showGallery = false
+            },
+            onError = { error ->
+                showGallery = false
+                showCamera = false
+            },
+            onDismiss = {
+                println("User cancelled or dismissed the picker")
+                showGallery = false // Reset state when user doesn't select anything
+            },
+            enableCrop = false, // Set to true if you want Crop option
+            allowMultiple = true, // False for single selection
+            mimeTypes = listOf(MimeType.IMAGE_PNG) ,// Optional: filter by type
+        )
     }
-    val cameraManager = rememberCameraManager {
-        attachment = it
-        showBottomSheet = false
-    }
+
 
     if (showBottomSheet) {
         ModalBottomSheet(
@@ -145,10 +199,10 @@ fun ConsultationRoomScreen(
                 Text("Choose an option", fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(16.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    Button(onClick = { cameraManager.launch() }) {
+                    Button(onClick = { showCamera = true }) {
                         Text("Take Photo")
                     }
-                    Button(onClick = { galleryManager.launch() }) {
+                    Button(onClick = { showGallery = true }) {
                         Text("Choose from Gallery")
                     }
                 }

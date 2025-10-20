@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinx.serialization)
+    id("org.jetbrains.kotlin.native.cocoapods")
     id("org.jlleitschuh.gradle.ktlint") version "13.1.0"
     id("com.google.gms.google-services") version "4.4.3"
 }
@@ -28,6 +29,22 @@ kotlin {
         }
     }
 
+    // ✅ Add this block
+    cocoapods {
+        // ✅ REQUIRED
+        version = "1.0.0"
+        summary = "Shared logic for Android and iOS"
+        homepage = "https://yourproject.link"
+
+        framework {
+            baseName = "ComposeApp"
+        }
+
+        // ✅ Firebase iOS pods
+        pod("FirebaseCore")
+        pod("FirebaseStorage")
+    }
+
 
     sourceSets {
         androidMain.dependencies {
@@ -40,6 +57,7 @@ kotlin {
             implementation(libs.ktor.serialization.kotlinx.json)
             implementation(libs.ktor.client.okhttp)
             implementation(libs.koin.android)
+            implementation("com.google.firebase:firebase-storage-ktx:21.0.2")
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -67,7 +85,7 @@ kotlin {
             // GitLive Firebase KMP SDK
             implementation(libs.firebase.auth)
             implementation(libs.firebase.firestore)
-            implementation(libs.firebase.storage)
+
 
             // Coil 3 Multiplatform (image loading)
             implementation(libs.coil3.coil.compose)
@@ -81,6 +99,7 @@ kotlin {
             // Audio Recording
             implementation(libs.kmp.record)
             implementation(libs.basic.sound)
+            implementation(libs.imagepickerkmp)
 
             // Media Player
         }

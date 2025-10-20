@@ -50,9 +50,6 @@ fun NotificationHeader() {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
     ) {
-        IconButton(onClick = { /* Handle back press */ }) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.DarkGray)
-        }
         Text(
             text = "Notification",
             fontSize = 24.sp,

@@ -61,6 +61,7 @@ import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareAssessmentSc
 import org.psy.psy.presentation.screens.privancy_terms.GtcScreen
 import org.psy.psy.presentation.screens.therapist.home.TherapistHomeScreen
 import org.psy.psy.presentation.screens.therapist.home.TherapistHomeScreenWithDrawer
+import org.psy.psy.presentation.therapist.complete_profile_form.CountrySelectionScreen
 
 @Composable
 fun App() {
@@ -237,8 +238,6 @@ fun App() {
         } else {
             Scaffold(
                 bottomBar = {
-                    // Show bottom navigation based on role and current route
-                    // Hide bottom navigation on questionnaire, matching, and chat screens
                     when {
                         currentUser?.getRole() == UserRole.PATIENT && currentRoute in listOf(
                             NavigationScreen.PATIENT_HOME.route,
@@ -254,6 +253,7 @@ fun App() {
                         currentUser?.getRole() == UserRole.THERAPIST && currentRoute in listOf(
                             NavigationScreen.THERAPIST_HOME_SCREEN.route,
                             NavigationScreen.THERAPIST_SESSIONS.route,
+                            NavigationScreen.THERAPIST_CHATS.route,
                             NavigationScreen.NOTIFICATION.route
                         ) -> {
                             TherapistBottomNavigationBar(
@@ -262,17 +262,17 @@ fun App() {
                             )
                         }
 
-                        currentUser?.getRole() == UserRole.ADMIN && currentRoute in listOf(
-                            NavigationScreen.ADMIN_DASHBOARD.route,
-                            NavigationScreen.ADMIN_USERS.route,
-                            NavigationScreen.ADMIN_ANALYTICS.route,
-                            NavigationScreen.ADMIN_SETTINGS.route
-                        ) -> {
-                            AdminBottomNavigationBar(
-                                currentRoute = currentRoute,
-                                onNavigate = { route -> navController.navigate(route) }
-                            )
-                        }
+//                        currentUser?.getRole() == UserRole.ADMIN && currentRoute in listOf(
+//                            NavigationScreen.ADMIN_DASHBOARD.route,
+//                            NavigationScreen.ADMIN_USERS.route,
+//                            NavigationScreen.ADMIN_ANALYTICS.route,
+//                            NavigationScreen.ADMIN_SETTINGS.route
+//                        ) -> {
+//                            AdminBottomNavigationBar(
+//                                currentRoute = currentRoute,
+//                                onNavigate = { route -> navController.navigate(route) }
+//                            )
+//                        }
                     }
                 }
             ) { paddingValues ->
@@ -409,7 +409,7 @@ fun App() {
                         PatientHomeScreenWithDrawer(
                             navigateTo = {
                                 navController.navigate(it)
-                          })
+                            })
                     }
 
                     composable(NavigationScreen.PATIENT_CALENDAR.route) {
@@ -430,11 +430,11 @@ fun App() {
 
 
                     composable(NavigationScreen.PATIENT_MOOD_TRACKER.route) {
-                        PatientMoodTrackerScreen()
+                        // PatientMoodTrackerScreen()
                     }
 
                     composable(NavigationScreen.PATIENT_JOURNAL_TRACKER.route) {
-                        PatientJournalTrackerScreen()
+                        //PatientJournalTrackerScreen()
                     }
 
                     // Therapist Routes
@@ -522,9 +522,29 @@ fun App() {
                             viewModel = viewModel,
                             onNavigateToDashboard = {
                                 navController.navigate(NavigationScreen.THERAPIST_HOME_SCREEN.route) {
-                                    popUpTo(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) { inclusive = true }
+                                    popUpTo(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
+                                        inclusive = true
+                                    }
                                 }
+                            },
+                            onNavigateToCountrySelection = {
+                                navController.navigate(NavigationScreen.COUNTRY_SELECTION.route)
                             }
+                        )
+                    }
+
+                    composable(NavigationScreen.COUNTRY_SELECTION.route) {
+                        val viewModel: TherapistApplicationViewModel = koinInject()
+                        val state by viewModel.uiState.collectAsState()
+                        CountrySelectionScreen(
+                            state = state,
+                            onQueryChange = viewModel::onCountrySearchQueryChange,
+                            onCountrySelected = { country ->
+                                viewModel.onCountryChange(country)
+                                navController.popBackStack()
+                            },
+                            onNavigateUp = { navController.popBackStack() },
+                            onLoadMore = viewModel::loadMoreCountries
                         )
                     }
                 }

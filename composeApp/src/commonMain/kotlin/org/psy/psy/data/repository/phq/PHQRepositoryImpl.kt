@@ -1,3 +1,4 @@
+
 package org.psy.psy.data.repository.phq
 
 import org.psy.psy.data.firebase.FirebaseService
@@ -9,5 +10,13 @@ class PHQRepositoryImpl(
 ) : PHQRepository {
     override suspend fun submitAnswers(answers: PHQAnswers): Result<Unit> {
         return firebaseService.submitPhqAnswers(answers)
+    }
+
+    override suspend fun getAnswersList(userId: String): List<PHQAnswers> {
+        return firebaseService.getPhqAnswersList(userId)
+    }
+
+    override suspend fun editAnswer(answers: PHQAnswers): Result<Unit> {
+        return firebaseService.editPhqAnswer(answers)
     }
 }

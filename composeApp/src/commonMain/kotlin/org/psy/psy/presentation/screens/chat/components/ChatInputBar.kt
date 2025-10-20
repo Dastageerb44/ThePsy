@@ -37,7 +37,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import dev.theolm.record.RecordState
 
 @Composable
 fun ChatInputBar(
@@ -116,10 +115,4 @@ private fun RecordingWaveform(amplitude: Float, modifier: Modifier = Modifier) {
             )
         }
     }
-}
-
-private fun formatTime(timeInMillis: Long): String {
-    val seconds = (timeInMillis / 1000) % 60
-    val minutes = (timeInMillis / (1000 * 60)) % 60
-    return "%02d:%02d".format(minutes, seconds)
 }

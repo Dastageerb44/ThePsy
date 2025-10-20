@@ -1,3 +1,4 @@
+
 package org.psy.psy.domain.model
 
 
@@ -6,6 +7,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class PHQAnswers(
+    val id: String = "",
+    val userId: String = "",
     val answers: List<Int> = emptyList(),
-    val timestamp: Timestamp? = null
+    val timestamp: Timestamp
 )

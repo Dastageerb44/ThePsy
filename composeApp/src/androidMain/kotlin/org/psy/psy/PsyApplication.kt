@@ -12,7 +12,7 @@ class PsyApplication : Application() {
 
         startKoin {
             androidContext(this@PsyApplication)
-            modules(appModule, platformModule)
+            modules(platformModule, appModule)
         }
     }
 }

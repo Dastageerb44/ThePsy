@@ -3,12 +3,10 @@ package org.psy.psy.di
 import com.russhwolf.settings.NSUserDefaultsSettings
 import com.russhwolf.settings.Settings
 import org.koin.dsl.module
+import org.psy.psy.data.StorageService
 import platform.Foundation.NSUserDefaults
 
-val platformModule = module {
-    single<Settings> { 
-        NSUserDefaultsSettings(NSUserDefaults.standardUserDefaults)
-    }
-    
-    // AuthRepository is provided by common AppModule using GitLive Firebase KMP SDK
+actual val platformModule = module {
+    single<Settings> { NSUserDefaultsSettings(NSUserDefaults.standardUserDefaults) }
+    single { StorageService() }
 }

@@ -138,7 +138,7 @@ private fun DrawScope.drawBar(color: Color, barWidth: Float, index: Int, heightF
     )
 }
 
-private fun formatTime(timeInMillis: Long): String {
+fun formatTime(timeInMillis: Long): String {
     val minutes = (timeInMillis / 1000) / 60
     val seconds = (timeInMillis / 1000) % 60
     return "${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}"

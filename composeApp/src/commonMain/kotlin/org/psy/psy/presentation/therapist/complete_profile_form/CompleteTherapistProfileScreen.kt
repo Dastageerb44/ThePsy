@@ -1,5 +1,10 @@
 package org.psy.psy.presentation.therapist.complete_profile_form
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,14 +25,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.psy.psy.presentation.components.CustomTextField
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.ui.theme.PrimaryColor
 
 import androidx.compose.runtime.LaunchedEffect
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowForwardIos
+import androidx.compose.material3.Icon
+import org.psy.psy.presentation.components.CustomTextFieldWithLabel
+
 @Composable
-fun ApplicationForm(state: TherapistApplicationState, viewModel: TherapistApplicationViewModel, onNavigateToDashboard: () -> Unit) {
+fun ApplicationForm(state: TherapistApplicationState, viewModel: TherapistApplicationViewModel, onNavigateToDashboard: () -> Unit, onNavigateToCountrySelection: () -> Unit) {
     LaunchedEffect(state.isSuccess) {
         if (state.isSuccess) {
             onNavigateToDashboard()
@@ -40,8 +50,9 @@ fun ApplicationForm(state: TherapistApplicationState, viewModel: TherapistApplic
     ) {
         
         // Specialization Dropdown
+        Text("Specialization", fontWeight = FontWeight.Medium)
+        Spacer(modifier = Modifier.height(8.dp))
         DropdownField(
-            label = "Specialization",
             selectedValue = state.specialization,
             options = state.specializations,
             onValueChange = viewModel::onSpecializationChange,
@@ -49,17 +60,49 @@ fun ApplicationForm(state: TherapistApplicationState, viewModel: TherapistApplic
         )
 
         // Country Searchable Dropdown
-        SearchableDropdownField(
-            label = "Country",
-            state = state,
-            onQueryChange = viewModel::onCountrySearchQueryChange,
-            onCountrySelected = viewModel::onCountryChange,
-            onDropdownClick = viewModel::onCountryDropdownClick,
-            onDismiss = viewModel::onCountryDropdownDismiss
-        )
+        Column {
+            Text("Country", fontWeight = FontWeight.Medium)
+            Spacer(modifier = Modifier.height(8.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigateToCountrySelection() }
+                    .border(1.dp, Color.Gray, RoundedCornerShape(12.dp))
+                    .padding(16.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = state.country.ifBlank { "Select Country" },
+                        color = if (state.country.isNotBlank()) Color.Black else Color.Gray
+                    )
+                    Icon(
+                        imageVector = Icons.Default.ArrowDropDown,
+                        contentDescription = "Select Country"
+                    )
+                }
+            }
+        }
 
-        CustomTextField(state.cvLink, viewModel::onCvLinkChange, "CV / Portfolio Link", "https://your-cv.com", KeyboardType.Uri)
-        CustomTextField(state.message, viewModel::onMessageChange, "Write your message", "Share your thoughts...", lines = 4)
+        CustomTextFieldWithLabel(
+            label = "CV / Portfolio Link",
+            value = state.cvLink,
+            onValueChange = viewModel::onCvLinkChange,
+            placeholder = "https://your-cv.com",
+            keyboardType = KeyboardType.Uri
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        CustomTextFieldWithLabel(
+            label = "Write your message",
+            value = state.message,
+            onValueChange = viewModel::onMessageChange,
+            placeholder = "Share your thoughts...",
+            lines = 4,
+            singleLine = false
+        )
         
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -70,15 +113,17 @@ fun ApplicationForm(state: TherapistApplicationState, viewModel: TherapistApplic
             Text("I agree to the terms & conditions", fontSize = 14.sp)
         }
         
-        RoundCornerButton(
-            text = "Submit Application",
-            onClick = viewModel::submitApplication,
-            backgroundColor = if (state.agreedToTerms && state.cvLink.isNotBlank() && state.specialization.isNotBlank() && state.country.isNotBlank()) {
-                PrimaryColor
-            } else {
-                Color(0xFFD1D5DB) // Light gray when disabled
-            },
-            isEnabled = state.agreedToTerms && state.cvLink.isNotBlank() && state.specialization.isNotBlank() && state.country.isNotBlank()
-        )
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            RoundCornerButton(
+                text = "Submit Application",
+                onClick = viewModel::submitApplication,
+                backgroundColor = if (state.agreedToTerms && state.cvLink.isNotBlank() && state.specialization.isNotBlank() && state.country.isNotBlank()) {
+                    PrimaryColor
+                } else {
+                    Color(0xFFD1D5DB) // Light gray when disabled
+                },
+                isEnabled = state.agreedToTerms && state.cvLink.isNotBlank() && state.specialization.isNotBlank() && state.country.isNotBlank()
+            )
+        }
     }
 }

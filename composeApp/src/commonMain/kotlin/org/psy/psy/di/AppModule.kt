@@ -37,18 +37,16 @@ import org.psy.psy.domain.repository.phq.PHQRepository
 import org.psy.psy.data.repository.TherapistProfileRepositoryImpl
 import org.psy.psy.domain.repository.TherapistProfileRepository
 import org.psy.psy.data.repository.NotificationRepositoryImpl
+import org.psy.psy.data.repository.SelfCareRepositoryImpl
 import org.psy.psy.domain.repository.NotificationRepository
+import org.psy.psy.domain.repository.SelfCareRepository
 import org.psy.psy.presentation.screens.notification.NotificationViewModel
 import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
 import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
 import kotlin.math.sin
 
-import org.psy.psy.data.repository.SelfCareRepositoryImpl
-import org.psy.psy.domain.repository.SelfCareRepository
 import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareViewModel
-import org.psy.psy.data.StorageService
-import org.psy.psy.data.repository.StorageRepositoryImpl
-import org.psy.psy.domain.repository.StorageRepository
+import org.psy.psy.presentation.screens.therapist.home.TherapistHomeViewModel
 
 val appModule = module {
     
@@ -56,9 +54,7 @@ val appModule = module {
 
     single<ChatService> { ChatService() }
 
-    single<FirebaseService> { FirebaseService(get()) }
-
-    single<StorageService> { StorageService() }
+    single<FirebaseService> { FirebaseService() }
 
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }
@@ -94,7 +90,6 @@ val appModule = module {
     single<AuthRepository> { AuthRepositoryFirebase(get(), get()) }
     single<ChatRepository> { ChatRepositoryFirebase(get()) }
     single<MoodTrackerRepository> { MoodTrackerRepositoryImpl(get()) }
-    single<StorageRepository> { StorageRepositoryImpl(get()) }
 
     single<JournalRepository> { JournalRepositoryImpl(get()) }
     single<PHQRepository> { PHQRepositoryImpl(get()) }
@@ -117,10 +112,12 @@ val appModule = module {
     single<GetUserProfileUseCase> { GetUserProfileUseCase(get()) }
     
     // Presentation Layer
+    single<TherapistHomeViewModel> { TherapistHomeViewModel() }
+
     single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get()) }
-    single<ChatViewModel> { ChatViewModel(get(), get(), get(), get()) }
+     single<ChatViewModel> { ChatViewModel(get(), get(), get()) }
     single<MoodTrackerViewModel> { MoodTrackerViewModel(get(), get()) }
-    single<JournalTrackerViewModel> { JournalTrackerViewModel(get()) }
+          single<JournalTrackerViewModel> { JournalTrackerViewModel(get()) }
 
     single<PHQViewModel> { PHQViewModel(get()) }
     single<PatientHomeViewModel> { PatientHomeViewModel(get()) }

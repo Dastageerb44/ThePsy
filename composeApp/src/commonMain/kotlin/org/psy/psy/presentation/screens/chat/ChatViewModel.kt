@@ -12,7 +12,9 @@ import org.psy.psy.data.local.LocalStorageService
 import org.psy.psy.domain.model.ChatMessage
 import org.psy.psy.domain.model.User
 import org.psy.psy.domain.repository.ChatRepository
-import org.psy.psy.domain.repository.StorageRepository
+import org.psy.psy.data.StorageService
+import org.psy.psy.domain.usecase.chat.GetUserProfileUseCase
+import org.psy.psy.domain.model.MessageType
 
 data class ChatUiState(
     val conversations: List<User> = emptyList(),
@@ -22,13 +24,11 @@ data class ChatUiState(
 )
 
 
-import org.psy.psy.domain.model.MessageType
-
 class ChatViewModel(
     private val chatRepository: ChatRepository,
     private val getUserProfileUseCase: GetUserProfileUseCase,
     private val localStorageService: LocalStorageService,
-    private val storageRepository: StorageRepository
+//    private val storageService: StorageService
 ) : ViewModel() {
     
     fun messages(conversationId: String): Flow<List<ChatMessage>> = chatRepository.listenToMessages(conversationId)
@@ -59,7 +59,7 @@ class ChatViewModel(
         }
     }
 
-    fun sendMessage(messageText: String, attachment: org.psy.psy.util.SharedImage?) {
+    fun sendMessage(messageText: String, attachmentUri: String?) {
         viewModelScope.launch {
             val currentUser = uiState.value.currentUser ?: return@launch
             val conversationId = uiState.value.conversationId ?: return@launch
@@ -67,10 +67,10 @@ class ChatViewModel(
             var attachmentUrl: String? = null
             var messageType = MessageType.TEXT
 
-            if (attachment != null) {
-                attachmentUrl = storageRepository.uploadImage(attachment)
-                messageType = MessageType.IMAGE
-            }
+//            if (attachmentUri != null) {
+//                attachmentUrl = storageService.uploadImage(attachmentUri)
+//                messageType = MessageType.IMAGE
+//            }
 
             val message = ChatMessage(
                 conversationId = conversationId,
@@ -89,12 +89,12 @@ class ChatViewModel(
             val currentUser = uiState.value.currentUser ?: return@launch
             val conversationId = uiState.value.conversationId ?: return@launch
 
-            val audioUrl = storageRepository.uploadAudioFile(audioFile)
+//            val audioUrl = storageService.uploadAudioFile(audioFile)
 
             val message = ChatMessage(
                 conversationId = conversationId,
                 senderId = currentUser.uid ?: "",
-                attachmentUrl = audioUrl,
+//                attachmentUrl = audioUrl,
                 messageType = MessageType.AUDIO,
                 audioDuration = duration
             )

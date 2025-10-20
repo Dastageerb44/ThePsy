@@ -64,11 +64,13 @@ data class TherapistApplicationState(
       "Vanuatu", "Vatican City", "Venezuela", "Vietnam",
       "Yemen",
       "Zambia", "Zimbabwe"
-    )
+    ),
+    val paginatedCountries: List<String> = countries.take(20),
+    val currentPage: Int = 1
 ) {
     val filteredCountries: List<String>
         get() = if (countrySearchQuery.isBlank()) {
-            countries
+            paginatedCountries
         } else {
             countries.filter { it.contains(countrySearchQuery, ignoreCase = true) }
         }
@@ -94,7 +96,15 @@ class TherapistApplicationViewModel(
     }
     
     fun onCountrySearchQueryChange(query: String) {
-        _uiState.update { it.copy(countrySearchQuery = query) }
+        _uiState.update { 
+            it.copy(
+                countrySearchQuery = query,
+                currentPage = 1, // Reset page number on new search
+                paginatedCountries = it.countries.filter { country ->
+                    country.contains(query, ignoreCase = true)
+                }.take(20)
+            )
+        }
     }
     
     fun onCountryDropdownDismiss() {
@@ -117,6 +127,18 @@ class TherapistApplicationViewModel(
         _uiState.update { it.copy(agreedToTerms = agreed) }
     }
 
+    fun loadMoreCountries() {
+        if (_uiState.value.countrySearchQuery.isNotBlank()) return // Don't paginate search results for now
+
+        val nextPage = _uiState.value.currentPage + 1
+        val newCountries = _uiState.value.countries.take(nextPage * 20)
+        _uiState.update {
+            it.copy(
+                currentPage = nextPage,
+                paginatedCountries = newCountries
+            )
+        }
+    }
 
     fun submitApplication() {
         viewModelScope.launch {
@@ -128,7 +150,6 @@ class TherapistApplicationViewModel(
                     country = uiState.value.country,
                     cvLink = uiState.value.cvLink,
                     message = uiState.value.message,
-                    agreedToTerms = uiState.value.agreedToTerms
                 )
                 val updatedUser = currentUser.copy(therapistDetails = therapistDetails
                 )

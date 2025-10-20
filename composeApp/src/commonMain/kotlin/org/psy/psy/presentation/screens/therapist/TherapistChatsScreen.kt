@@ -56,7 +56,7 @@ fun TherapistChatsScreen(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             color = Color.White,
-            shadowElevation = 1.dp
+            shadowElevation = 0.dp
         ) {
             Box(
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),

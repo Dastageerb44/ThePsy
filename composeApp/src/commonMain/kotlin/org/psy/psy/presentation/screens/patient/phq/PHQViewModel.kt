@@ -1,4 +1,3 @@
-
 package org.psy.psy.presentation.screens.patient.phq
 
 import androidx.lifecycle.ViewModel
@@ -29,7 +28,8 @@ data class Option(
 data class QuestionnaireUiState(
     val questions: List<Question> = emptyList(),
     val currentQuestionIndex: Int = 0,
-    val answers: List<String?> = emptyList()
+    val answers: List<String?> = emptyList(),
+    val phqAnswersList: List<PHQAnswers> = emptyList()
 ) {
     val currentQuestion: Question?
         get() = questions.getOrNull(currentQuestionIndex)
@@ -177,8 +177,19 @@ data class QuestionnaireUiState(
                     )
                     phqRepository.submitAnswers(answers)
                 }
-            } else {
-                println("Please answer all questions.")
+            }
+        }
+
+        fun getAnswersList(userId: String) {
+            viewModelScope.launch {
+                val result = phqRepository.getAnswersList(userId)
+                _uiState.update { it.copy(phqAnswersList = result) }
+            }
+        }
+
+        fun onEdit(answers: PHQAnswers) {
+            viewModelScope.launch {
+                phqRepository.editAnswer(answers)
             }
         }
     }

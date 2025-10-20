@@ -152,7 +152,7 @@ class AuthViewModel(
                 if (success) {
                     _currentUser.value = null
                     UserSession.clearUserData() // Clear session data
-                    _uiState.value = AuthUiState() // Reset to initial state
+                    _uiState.value = AuthUiState(isInitializing = false, errorMessage = null)
                 }
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(

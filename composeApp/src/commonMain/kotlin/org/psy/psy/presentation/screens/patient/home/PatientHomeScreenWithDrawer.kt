@@ -1,11 +1,21 @@
 package org.psy.psy.presentation.screens.patient.home
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import org.koin.compose.koinInject
 import org.psy.psy.navigation.NavigationScreen
 import org.psy.psy.presentation.components.DrawerMenu
 import org.psy.psy.presentation.components.DrawerMenuItemData
+import org.psy.psy.presentation.screens.auth.AuthViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -14,7 +24,7 @@ fun PatientHomeScreenWithDrawer(
     navigateTo:(String) -> Unit
 ) {
     val authViewModel: AuthViewModel = koinInject()
-    var showDrawer by remember { mutableStateOf(false) }
+    var showDrawer = remember { mutableStateOf(false) }
 
     val patientMenuItems = listOf(
         DrawerMenuItemData("Profile", Icons.Outlined.Person, NavigationScreen.PROFILE.route),
@@ -28,7 +38,7 @@ fun PatientHomeScreenWithDrawer(
     ) {
         // Main content
         PatientHomeScreen(navigateTo = navigateTo) {
-            showDrawer = true
+            showDrawer.value = true
         }
         
         // Hamburger menu button - positioned at top right
@@ -36,9 +46,9 @@ fun PatientHomeScreenWithDrawer(
     }
     
     // Drawer Menu
-    if (showDrawer) {
+    if (showDrawer.value) {
         DrawerMenu(
-            onDismiss = { showDrawer = false },
+            onDismiss = { showDrawer.value = false },
             navigateTo = navigateTo,
             onLogout = {
                 authViewModel.logout()
