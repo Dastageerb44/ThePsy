@@ -112,7 +112,7 @@ val appModule = module {
     single<GetUserProfileUseCase> { GetUserProfileUseCase(get()) }
     
     // Presentation Layer
-    single<TherapistHomeViewModel> { TherapistHomeViewModel() }
+    single<TherapistHomeViewModel> { TherapistHomeViewModel(get()) }
 
     single<AuthViewModel> { AuthViewModel(get(), get(), get(), get(), get(), get(), get()) }
      single<ChatViewModel> { ChatViewModel(get(), get(), get()) }
@@ -120,7 +120,7 @@ val appModule = module {
           single<JournalTrackerViewModel> { JournalTrackerViewModel(get()) }
 
     single<PHQViewModel> { PHQViewModel(get()) }
-    single<PatientHomeViewModel> { PatientHomeViewModel(get()) }
+    single<PatientHomeViewModel> { PatientHomeViewModel(get(), get()) }
     single<TherapistApplicationViewModel> { TherapistApplicationViewModel(get(), get(), get()) }
 
 }

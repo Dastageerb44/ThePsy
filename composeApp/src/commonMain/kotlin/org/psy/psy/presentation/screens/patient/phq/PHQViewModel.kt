@@ -29,7 +29,9 @@ data class QuestionnaireUiState(
     val questions: List<Question> = emptyList(),
     val currentQuestionIndex: Int = 0,
     val answers: List<String?> = emptyList(),
-    val phqAnswersList: List<PHQAnswers> = emptyList()
+    val phqAnswersList: List<PHQAnswers> = emptyList(),
+    val isLoading: Boolean = false,
+    val isSubmittedSuccessfully: Boolean = false
 ) {
     val currentQuestion: Question?
         get() = questions.getOrNull(currentQuestionIndex)
@@ -38,7 +40,7 @@ data class QuestionnaireUiState(
     val isLastQuestion: Boolean
         get() = currentQuestionIndex == questions.size - 1
     val areAllQuestionsAnswered: Boolean
-        get() = answers.all { it != null }
+        get() = answers.all { it != null && it.isNotBlank() }
 }
 
 
@@ -154,6 +156,9 @@ data class QuestionnaireUiState(
             val currentAnswers = _uiState.value.answers.toMutableList()
             currentAnswers[_uiState.value.currentQuestionIndex] = optionValue
             _uiState.update { it.copy(answers = currentAnswers) }
+            if (!_uiState.value.isLastQuestion) {
+                onNextQuestion()
+            }
         }
 
         fun onNextQuestion() {
@@ -171,11 +176,17 @@ data class QuestionnaireUiState(
         fun onSubmit() {
             if (_uiState.value.areAllQuestionsAnswered) {
                 viewModelScope.launch {
+                    _uiState.update { it.copy(isLoading = true) }
                     val answers = PHQAnswers(
                         answers = _uiState.value.answers.map { it!!.toInt() },
                         timestamp = Timestamp.now()
                     )
-                    phqRepository.submitAnswers(answers)
+                    val result = phqRepository.submitAnswers(answers)
+                    if (result.isSuccess) {
+                        _uiState.update { it.copy(isLoading = false, isSubmittedSuccessfully = true) }
+                    } else {
+                        _uiState.update { it.copy(isLoading = false) } // Handle error state if needed
+                    }
                 }
             }
         }

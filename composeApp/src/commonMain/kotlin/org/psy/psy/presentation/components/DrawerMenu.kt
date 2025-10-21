@@ -51,7 +51,6 @@ fun DrawerMenu(
                 .align(Alignment.CenterEnd)
                 .fillMaxHeight()
                 .width(280.dp)
-                .clip(RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp))
                 .clickable(enabled = false) { },
             color = Color.White,
             shadowElevation = 8.dp
@@ -85,16 +84,12 @@ fun DrawerMenu(
                         onClick = onDismiss,
                         modifier = Modifier
                             .size(32.dp)
-                            .background(
-                                Color(0xFFF3F4F6),
-                                shape = androidx.compose.foundation.shape.CircleShape
-                            )
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.Close,
                             contentDescription = "Close",
                             tint = Color(0xFF6B7280),
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(32.dp)
                         )
                     }
                 }

@@ -22,9 +22,10 @@ fun ProfileImage(
     imageUrl: String?,
     fullName: String,
     modifier: Modifier = Modifier,
-    size: Dp
+    size: Dp,
+    backgroundColor: Color = Color.White,
 ) {
-    if (!imageUrl.isNullOrBlank()) {
+    if (!imageUrl.isNullOrEmpty()) {
         Image(
             painter = rememberAsyncImagePainter(imageUrl),
             contentDescription = fullName,
@@ -38,12 +39,12 @@ fun ProfileImage(
             modifier = modifier
                 .size(size)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary),
+                .background(backgroundColor),
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = fullName.take(2).uppercase(),
-                color = Color.White,
+                text = fullName.trim().replace("Dr. ", "").take(2).uppercase(),
+                color = Color.DarkGray,
                 fontSize = (size.value / 3).sp
             )
         }

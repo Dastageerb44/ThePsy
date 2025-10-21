@@ -1,13 +1,18 @@
 package org.psy.psy.domain.model
 
 import kotlinx.serialization.Serializable
+
 @Serializable
 data class TherapistDetails(
     val specialization: String? = null,
     val country: String? = null,
     val cvLink: String? = null,
-    val message: String? = null
-)
+    val message: String? = null,
+    val upcomingSessions: Int = 0,
+    val completedSessions: Int = 0,
+    val rescheduledSessions: Int = 0,
+
+    )
 
 @Serializable
 data class PatientDetails(

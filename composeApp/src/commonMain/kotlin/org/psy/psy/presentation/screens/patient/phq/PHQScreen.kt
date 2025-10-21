@@ -1,8 +1,4 @@
 
-package org.psy.psy.presentation.screens.patient.phq
-
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,12 +9,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -42,25 +38,57 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.koin.compose.koinInject
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.CircularProgressIndicator
+import org.jetbrains.compose.resources.stringResource
+import org.psy.psy.presentation.components.RoundCornerButton
+import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
+import org.psy.psy.ui.theme.PrimaryColor
+import psycmp.composeapp.generated.resources.Res
+import psycmp.composeapp.generated.resources.get_started_button
 
 
 // --- Composable for the entire screen ---
 @Composable
-fun PHQScreen() {
+fun PHQScreen(onSubmissionSuccess: () -> Unit) {
     val viewModel: PHQViewModel = koinInject()
     val uiState by viewModel.uiState.collectAsState()
     val currentQuestion = uiState.currentQuestion
+    val pagerState = rememberPagerState(initialPage = uiState.currentQuestionIndex) { uiState.questions.size }
+
+    LaunchedEffect(uiState.currentQuestionIndex) {
+        pagerState.animateScrollToPage(uiState.currentQuestionIndex)
+    }
+
+    LaunchedEffect(uiState.isSubmittedSuccessfully) {
+        if (uiState.isSubmittedSuccessfully) {
+            onSubmissionSuccess()
+        }
+    }
 
     Surface(
         color = Color(0xFFF7F7F7),
         modifier = Modifier.fillMaxSize()
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // --- Header Section ---
+            Box(modifier = Modifier.fillMaxWidth()) {
+                IconButton(onClick = { /* Handle close */ }, modifier = Modifier.align(Alignment.TopEnd)) {
+                    Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Gray)
+                }
+            }
+            Text("PHQ- Patient Health Questionarie", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFF595555))
+            Spacer(modifier = Modifier.height(8.dp))
+            Text("How often have you had to deal with the following problems in the past two weeks?", fontSize = 14.sp, color = Color(0xFF999393))
+            Spacer(modifier = Modifier.height(16.dp))
+            HorizontalDivider(color = Color(0xFFF0F0F0))
+            Spacer(modifier = Modifier.height(16.dp))
+
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -68,50 +96,14 @@ fun PHQScreen() {
                 modifier = Modifier.widthIn(max = 400.dp)
             ) {
                 Column(modifier = Modifier.padding(24.dp)) {
-                    // --- Header Section ---
-                    Box(modifier = Modifier.fillMaxWidth()) {
-                        IconButton(onClick = { /* Handle close */ }, modifier = Modifier.align(Alignment.TopEnd)) {
-                            Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Gray)
-                        }
-                    }
-                    Text("PHQ- Patient Health Questionarie", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFF595555))
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("How often have you had to deal with the following problems in the past two weeks?", fontSize = 14.sp, color = Color(0xFF999393))
-                    Spacer(modifier = Modifier.height(16.dp))
-                    HorizontalDivider(color = Color(0xFFF0F0F0))
-                    Spacer(modifier = Modifier.height(16.dp))
 
-                    // --- Question Card ---
-                    if (currentQuestion != null) {
-                        Card(
-                            shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color.White),
-                            border = BorderStroke(1.dp, Color(0xFFF0F0F0)),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-                        ) {
+                    HorizontalPager(state = pagerState, userScrollEnabled = false) {
+                        if (uiState.questions.isNotEmpty()) {
+                            val question = uiState.questions[it]
                             Column(modifier = Modifier.padding(16.dp)) {
-                                // --- Navigation Arrows ---
-                                Row(
-                                    modifier = Modifier.fillMaxWidth().height(32.dp),
-                                    horizontalArrangement = Arrangement.Center,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    if (uiState.currentQuestionIndex > 0) {
-                                        IconButton(onClick = viewModel::onPreviousQuestion) {
-                                            Icon(Icons.Default.ChevronLeft, contentDescription = "Previous Question")
-                                        }
-                                    }
-                                    if (!uiState.isLastQuestion) {
-                                        if (uiState.currentQuestionIndex > 0) Spacer(Modifier.width(16.dp))
-                                        IconButton(onClick = viewModel::onNextQuestion) {
-                                            Icon(Icons.Default.ChevronRight, contentDescription = "Next Question")
-                                        }
-                                    }
-                                }
-
                                 // --- Question Text ---
                                 Text(
-                                    text = currentQuestion.text,
+                                    text = question.text,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = Color(0xFF595555),
@@ -121,7 +113,7 @@ fun PHQScreen() {
                                 Spacer(modifier = Modifier.height(16.dp))
 
                                 // --- Radio Button Options ---
-                                currentQuestion.options.forEach { option ->
+                                question.options.forEach { option ->
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         modifier = Modifier
@@ -147,19 +139,24 @@ fun PHQScreen() {
                             }
                         }
                     }
+                }
 
-                    // --- Submit Button ---
-                    if (uiState.isLastQuestion) {
-                        Spacer(modifier = Modifier.height(24.dp))
-                        Button(
-                            onClick = viewModel::onSubmit,
-                            shape = CircleShape,
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF82CFCF)),
-                            modifier = Modifier.fillMaxWidth().height(50.dp)
-                        ) {
-                            Text(text = "Submit", color = Color.White, fontWeight = FontWeight.Bold)
-                        }
+            }
+            if (uiState.isLastQuestion) {
+                Spacer(modifier = Modifier.height(24.dp))
+                if (uiState.isLoading) {
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(color = Color(0xFF82CFCF))
                     }
+                } else {
+
+                    RoundCornerButton(
+                        isEnabled  = uiState.areAllQuestionsAnswered,
+                        text = "Submit",
+                        onClick =  viewModel::onSubmit,
+                        width = 145,
+                        backgroundColor = PrimaryColor,
+                    )
                 }
             }
         }

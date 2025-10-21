@@ -1,6 +1,7 @@
 package org.psy.psy
 
 
+import PHQScreen
 import PatientJournalTrackerScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,7 +49,7 @@ import org.psy.psy.presentation.screens.privancy_terms.PrivacyPolicyScreen
 import org.psy.psy.presentation.components.navigation.*
 import org.psy.psy.presentation.patient.therapist_application.TherapistApplicationScreen
 import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
-import org.psy.psy.presentation.screens.patient.phq.PHQScreen
+import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
 import org.psy.psy.presentation.screens.patient.PatientCalendarScreen
 
 import org.psy.psy.presentation.screens.patient.PatientProfileScreen
@@ -68,6 +69,7 @@ fun App() {
     PsyCMpTheme {
         val navController = rememberNavController()
         val authViewModel: AuthViewModel = koinInject()
+        val patientHomeViewModel: PatientHomeViewModel = koinInject()
         val uiState by authViewModel.uiState.collectAsState()
         val currentUser by authViewModel.currentUser.collectAsState()
 
@@ -365,8 +367,9 @@ fun App() {
                             clearError = authViewModel::clearError,
                             onLoginClick = {
                                 navController.navigate(NavigationScreen.LOGIN.route) {
-                                    launchSingleTop = true
+                                    popUpTo(NavigationScreen.SIGNUP.route) { inclusive = true }
                                 }
+                                authViewModel.clearSuccessStates()
                             },
                         )
                     }
@@ -494,7 +497,14 @@ fun App() {
                         )
                     }
                     composable(NavigationScreen.PHQ_SCREEN.route) {
-                        PHQScreen()
+                        PHQScreen(
+                            onSubmissionSuccess = {
+                                navController.navigate(NavigationScreen.PATIENT_HOME.route) {
+                                    popUpTo(NavigationScreen.PHQ_SCREEN.route) { inclusive = true }
+                                }
+                                patientHomeViewModel.refreshCurrentUser()
+                            }
+                        )
                     }
                     composable(NavigationScreen.THERAPIST_APPLICATION.route) {
                         TherapistApplicationScreen()

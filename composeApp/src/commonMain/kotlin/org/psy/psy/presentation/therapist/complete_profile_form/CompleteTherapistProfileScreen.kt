@@ -18,6 +18,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -122,8 +123,12 @@ fun ApplicationForm(state: TherapistApplicationState, viewModel: TherapistApplic
                 } else {
                     Color(0xFFD1D5DB) // Light gray when disabled
                 },
-                isEnabled = state.agreedToTerms && state.cvLink.isNotBlank() && state.specialization.isNotBlank() && state.country.isNotBlank()
+                isEnabled = state.agreedToTerms && state.cvLink.isNotBlank() && state.specialization.isNotBlank() && state.country.isNotBlank() && !state.isLoading
             )
+            if (state.isLoading) {
+                Spacer(modifier = Modifier.height(16.dp))
+                CircularProgressIndicator(modifier = Modifier)
+            }
         }
     }
 }

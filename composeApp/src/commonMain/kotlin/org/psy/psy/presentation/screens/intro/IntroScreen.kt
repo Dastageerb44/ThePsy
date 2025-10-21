@@ -142,7 +142,6 @@ fun IntroScreen(onGetStartedClick: () -> Unit) {
             }
         }
 
-        // Get Started Button
         RoundCornerButton(
             text = stringResource(Res.string.get_started_button),
             onClick = onGetStartedClick,
