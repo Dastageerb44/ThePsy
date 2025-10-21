@@ -2,6 +2,7 @@ package org.psy.psy
 
 
 import PHQScreen
+import PatientJournalTrackerScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -52,6 +53,7 @@ import org.psy.psy.presentation.screens.patient.PatientCalendarScreen
 
 import org.psy.psy.presentation.screens.patient.PatientProfileScreen
 import org.psy.psy.presentation.screens.notification.NotificationScreen
+import org.psy.psy.presentation.screens.patient.mood_tracker.PatientMoodTrackerScreen
 import org.psy.psy.presentation.screens.therapist.complete_profile_form.ApplicationForm
 import org.psy.psy.presentation.screens.therapist.complete_profile_form.TherapistApplicationViewModel
 import org.psy.psy.session.UserSession
@@ -430,11 +432,15 @@ fun App() {
 
 
                     composable(NavigationScreen.PATIENT_MOOD_TRACKER.route) {
-                        // PatientMoodTrackerScreen()
+                        PatientMoodTrackerScreen() {
+                            navController.popBackStack()
+                        }
                     }
 
                     composable(NavigationScreen.PATIENT_JOURNAL_TRACKER.route) {
-                        //PatientJournalTrackerScreen()
+                        PatientJournalTrackerScreen() {
+                            navController.popBackStack()
+                        }
                     }
 
                     // Therapist Routes

@@ -1,3 +1,4 @@
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -26,10 +28,12 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 import org.koin.compose.koinInject
 import org.psy.psy.domain.model.Journal
+import org.psy.psy.presentation.components.CustomTextFieldWithLabel
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.presentation.components.TabSelector
 import org.psy.psy.presentation.screens.patient.journal.JournalTrackerViewModel
@@ -56,7 +61,8 @@ import psycmp.composeapp.generated.resources.Res
 
 @Composable
 fun PatientJournalTrackerScreen(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onBackPress: () -> Unit
 ) {
     val viewModel: JournalTrackerViewModel = koinInject()
     var selectedTab by remember { mutableStateOf(0) } // 0 = Daily, 1 = Weekly
@@ -69,10 +75,16 @@ fun PatientJournalTrackerScreen(
     var selectedJournal by remember { mutableStateOf<Journal?>(null) }
     var showEditDialog by remember { mutableStateOf(false) }
 
+
+
     if (uiState.isLoading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()
         }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.getJournals()
     }
 
     Column(
@@ -80,6 +92,22 @@ fun PatientJournalTrackerScreen(
             .fillMaxSize()
             .padding(24.dp)
     ) {
+
+        IconButton(
+            onClick = onBackPress,
+            modifier = Modifier
+        ) {
+            Icon(
+                Icons.AutoMirrored.Default.ArrowBackIos,
+                contentDescription = "Close",
+                tint = Color.Gray
+            )
+        }
+
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+
         TabSelector(
             selectedTab = selectedTab,
             onTabSelected = { selectedTab = it },
@@ -92,7 +120,6 @@ fun PatientJournalTrackerScreen(
             // Daily Journal content
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = "Daily Journaling",
@@ -126,7 +153,7 @@ fun PatientJournalTrackerScreen(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .height(56.dp) // Same height as login screen text fields
+                            .height(70.dp) // Same height as login screen text fields
                             .padding(bottom = 16.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors =
@@ -152,7 +179,7 @@ fun PatientJournalTrackerScreen(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .fillMaxHeight(0.3f) // 30% of screen height
+                            .fillMaxHeight(0.4f) // 30% of screen height
                             .padding(bottom = 16.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors =
@@ -166,75 +193,87 @@ fun PatientJournalTrackerScreen(
 
                 Spacer(modifier = Modifier.height(30.dp))
 
-                RoundCornerButton(
-                    text = "Update Journal",
-                    onClick = { viewModel.addJournal(journalTitle, journalDescription) },
-                    width = 145,
-                    backgroundColor = PrimaryColor
-                )
+
+
+
+                Box(modifier = Modifier.fillMaxWidth()) {
+
+                    if (uiState.isLoading) {
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(color = Color(0xFF82CFCF))
+                        }
+                    } else {
+                        RoundCornerButton(
+                            modifier = Modifier.align(Alignment.Center),
+                            text = "Update",
+                            onClick = {
+                                viewModel.addJournal(journalTitle, journalDescription)
+                                journalTitle = ""
+                                journalDescription = ""
+                            },
+                            width = 145,
+                            backgroundColor = PrimaryColor
+                        )
+                    }
+                }
 
             }
         } else {
             // Weekly Journal content
             LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(uiState.journals) {
-                    JournalCardItem(journal = it, onMoreClick = {
-                        selectedJournal = it
-                        showMenu = true
-                    })
+                items(uiState.journals) { journal ->
+                    JournalCardItem(
+                        journal = journal,
+                        onEditClick = {
+                            selectedJournal = journal
+                            showEditDialog = true
+                        },
+                        onDeleteClick = {
+                            journalId ->
+                            viewModel.deleteJournal(journalId)
+                        }
+                    )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
                 item {
                     if (!uiState.allJournalsLoaded) {
                         Button(
-                        onClick = {
-                            viewModel.loadMoreJournals()
-                        },
-                        enabled = true,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = WhiteColor, // White background
-                            contentColor = PrimaryColor, // Primary color text
-                            disabledContainerColor = Color(0xFFE5E7EB),
-                            disabledContentColor = Color(0xFF9CA3AF)
-                        ),
-                        shape = RoundedCornerShape(24.dp), // Rounded corners
-                        modifier = Modifier
-                            .height(48.dp)
-                            .widthIn(min = 120.dp)
-                            .border(
-                                width = 1.dp,
-                                color = PrimaryColor,
-                                shape = RoundedCornerShape(24.dp)
+                            onClick = {
+                                viewModel.loadMoreJournals()
+                            },
+                            enabled = true,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = WhiteColor, // White background
+                                contentColor = PrimaryColor, // Primary color text
+                                disabledContainerColor = Color(0xFFE5E7EB),
+                                disabledContentColor = Color(0xFF9CA3AF)
+                            ),
+                            shape = RoundedCornerShape(24.dp), // Rounded corners
+                            modifier = Modifier
+                                .height(48.dp)
+                                .widthIn(min = 120.dp)
+                                .border(
+                                    width = 1.dp,
+                                    color = PrimaryColor,
+                                    shape = RoundedCornerShape(24.dp)
+                                )
+                                .shadow(
+                                    elevation = 4.dp,
+                                    shape = RoundedCornerShape(24.dp)
+                                )
+                        ) {
+                            Text(
+                                text = "Submit",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                fontFamily = FontFamily(Font(Res.font.Inter))
                             )
-                            .shadow(
-                                elevation = 4.dp,
-                                shape = RoundedCornerShape(24.dp)
-                            )
-                    ) {
-                        Text(
-                            text = "Submit",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            fontFamily = FontFamily(Font(Res.font.Inter))
-                        )
-                    }}
+                        }
+                    }
                 }
-            }
-        }
-
-        if (showMenu) {
-            DropdownMenu(
-                expanded = showMenu,
-                onDismissRequest = { showMenu = false }
-            ) {
-                DropdownMenuItem(text = { Text("Edit") }, onClick = {
-                    showEditDialog = true
-                    showMenu = false
-                })
-                DropdownMenuItem(text = { Text("Delete") }, onClick = {
-                    selectedJournal?.let { viewModel.deleteJournal(it.id) }
-                    showMenu = false
-                })
             }
         }
 
@@ -243,21 +282,25 @@ fun PatientJournalTrackerScreen(
                 EditJournalDialog(
                     journal = it,
                     onDismiss = { showEditDialog = false },
-                    onUpdate = {
-                        viewModel.updateJournal(it)
+                    onUpdate = { journal ->
+                        viewModel.updateJournal(journal)
                         showEditDialog = false
                     }
                 )
             }
         }
+
+
     }
 }
 
 @Composable
 fun JournalCardItem(
     journal: Journal,
-    onMoreClick: () -> Unit
+    onEditClick: () -> Unit,
+    onDeleteClick: (String) -> Unit
 ) {
+    var expandedMenu by remember { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -270,8 +313,38 @@ fun JournalCardItem(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Text(journal.title, color = WhiteColor, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                Icon(Icons.Outlined.MoreVert, contentDescription = "Tip", tint = WhiteColor, modifier = Modifier.size(32.dp).clickable(onClick = onMoreClick))
+                Text(
+                    journal.title,
+                    color = WhiteColor,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 16.sp
+                )
+                Box {
+                    Icon(
+                        Icons.Outlined.MoreVert,
+                        contentDescription = "More options",
+                        tint = WhiteColor,
+                        modifier = Modifier.size(32.dp).clickable(onClick = {
+                            expandedMenu = !expandedMenu
+                        })
+                    )
+                    DropdownMenu(
+                        modifier = Modifier.background(color = Color.White),
+                        expanded = expandedMenu,
+                        onDismissRequest = { expandedMenu = false }
+                    ) {
+                        DropdownMenuItem(
+                            modifier = Modifier.background(color = Color.White),
+                            text = { Text("Edit") }, onClick = {
+                                onEditClick()
+                                expandedMenu = false
+                            })
+                        DropdownMenuItem(text = { Text("Delete") }, onClick = {
+                            onDeleteClick(journal.id)
+                            expandedMenu = false
+                        })
+                    }
+                }
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(journal.description, color = WhiteColor, fontSize = 14.sp, lineHeight = 20.sp)
@@ -292,26 +365,39 @@ fun EditJournalDialog(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White)
         ) {
-            Column(modifier = Modifier.padding(20.dp)) {
+            Column(modifier = Modifier.padding(20.dp).background(color = Color.White)) {
                 Text("Edit Journal", fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(modifier = Modifier.height(16.dp))
-                OutlinedTextField(
+                CustomTextFieldWithLabel(
                     value = title,
                     onValueChange = { title = it },
-                    label = { Text("Title") }
+                    label = "Title",
+                    placeholder = "Title here..."
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(
+                CustomTextFieldWithLabel(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Description") }
+                    label = "Description",
+                    placeholder = "Description...."
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    RoundCornerButton(text = "Cancel", onClick = onDismiss)
-                    Spacer(modifier = Modifier.width(8.dp))
-                    RoundCornerButton(text = "Update", onClick = { onUpdate(journal.copy(title = title, description = description)) })
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    RoundCornerButton(
+                        text = "Update",
+                        onClick = {
+                            onUpdate(
+                                journal.copy(
+                                    title = title,
+                                    description = description
+                                )
+                            )
+                        })
                 }
             }
         }

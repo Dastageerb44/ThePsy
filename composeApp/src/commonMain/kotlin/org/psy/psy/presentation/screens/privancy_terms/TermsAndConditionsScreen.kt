@@ -33,12 +33,10 @@ import psycmp.composeapp.generated.resources.Res
 
 @Composable
 fun GtcScreen() {
-    // A scrollable column for long content
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF3F4F6)) // bg-gray-100
-            .padding(horizontal = 16.dp, vertical = 24.dp)
+            .background(Color.White) // bg-gray-100
     ) {
         item {
             Card(

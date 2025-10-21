@@ -26,9 +26,6 @@ class JournalTrackerViewModel(
     private var lastVisibleJournalId: String? = null
     private val pageSize = 6
 
-    init {
-        getJournals()
-    }
 
     fun getJournals() {
         viewModelScope.launch {
@@ -74,12 +71,13 @@ class JournalTrackerViewModel(
 
     fun addJournal(title: String, description: String) {
         viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
             val journal = Journal(title = title, description = description)
             journalRepository.addJournal(journal).onSuccess {
                 getJournals()
             }.onFailure { error ->
                 _uiState.update {
-                    it.copy(error = error.message ?: "Failed to add journal")
+                    it.copy(error = error.message ?: "Failed to add journal", isLoading = false)
                 }
             }
         }
@@ -88,7 +86,12 @@ class JournalTrackerViewModel(
     fun updateJournal(journal: Journal) {
         viewModelScope.launch {
             journalRepository.updateJournal(journal).onSuccess {
-                getJournals()
+                _uiState.update {
+                    val updatedJournals = it.journals.map {
+                        if (it.id == journal.id) journal else it
+                    }
+                    it.copy(journals = updatedJournals)
+                }
             }.onFailure { error ->
                 _uiState.update {
                     it.copy(error = error.message ?: "Failed to update journal")
@@ -100,7 +103,9 @@ class JournalTrackerViewModel(
     fun deleteJournal(journalId: String) {
         viewModelScope.launch {
             journalRepository.deleteJournal(journalId).onSuccess {
-                getJournals()
+                _uiState.update {
+                    it.copy(journals = it.journals.filterNot { it.id == journalId })
+                }
             }.onFailure { error ->
                 _uiState.update {
                     it.copy(error = error.message ?: "Failed to delete journal")

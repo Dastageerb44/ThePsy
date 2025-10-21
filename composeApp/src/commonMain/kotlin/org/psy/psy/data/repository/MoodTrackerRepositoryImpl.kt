@@ -13,20 +13,19 @@ class MoodTrackerRepositoryImpl(
     private val json = Json { ignoreUnknownKeys = true }
     private val collection = "mood_tracker"
     
-    override suspend fun saveMoodEntry(moodEntry: MoodEntry): Result<Unit> {
+    override suspend fun saveMoodEntry(moodType: String): Result<Unit> {
         return try {
-            val data = mapOf(
-                "id" to moodEntry.id,
-                "userId" to moodEntry.userId,
-                "moodType" to moodEntry.moodType,
-                "date" to moodEntry.date,
-                "timestamp" to moodEntry.timestamp
+
+            val moodEntry = MoodEntry(
+                id = firebaseService.generateDocumentId(collection),
+                userId = firebaseService.auth().currentUser?.uid ?: "",
+                moodType = moodType,
             )
             
             val success = firebaseService.saveDocumentToFirestore(
                 collection = collection,
                 documentId = moodEntry.id,
-                data = data
+                moodEntry = moodEntry
             )
             
             if (success) {

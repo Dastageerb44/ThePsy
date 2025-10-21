@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.auth.auth
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -87,7 +86,6 @@ class SelfCareViewModel(private val selfCareRepository: SelfCareRepository) : Vi
             return@launch
         }
 
-        // All questions answered, clear errors and proceed
         _uiState.value = _uiState.value.copy(validationErrors = emptySet())
         _uiState.update { it.copy(isLoading = true) }
         submitAssessment()

@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,7 +33,9 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.presentation.components.TabSelector
+import org.psy.psy.utils.formatTimestamp
 import org.psy.psy.ui.theme.PrimaryColor
+import org.psy.psy.utils.TimeProvider
 import psycmp.composeapp.generated.resources.Res
 import psycmp.composeapp.generated.resources.angry
 import psycmp.composeapp.generated.resources.downcast_face
@@ -47,7 +50,8 @@ import psycmp.composeapp.generated.resources.sleepy
 
 @Composable
 fun PatientMoodTrackerScreen(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onBackPress: () -> Unit
 ) {
     var selectedTab by remember { mutableStateOf(0) } // 0 = Today, 1 = Weekly
     var selectedMood by remember { mutableStateOf(0) } // Index of selected mood
@@ -84,6 +88,18 @@ fun PatientMoodTrackerScreen(
             .fillMaxSize()
             .padding(24.dp)
     ) {
+
+        IconButton(
+            onClick = onBackPress,
+            modifier = Modifier
+        ) {
+            Icon(
+                Icons.AutoMirrored.Default.ArrowBackIos,
+                contentDescription = "Close",
+                tint = Color.Gray
+            )
+        }
+
         TabSelector(
             selectedTab = selectedTab,
             onTabSelected = { selectedTab = it },
@@ -125,7 +141,7 @@ fun PatientMoodTrackerScreen(
                 // Large selected mood with shadow effect
                 Box(
                     modifier = Modifier
-                        .size(120.dp)
+                        .size(230.dp)
                         .shadow(
                             elevation = 8.dp,
                             shape = CircleShape,
@@ -142,7 +158,9 @@ fun PatientMoodTrackerScreen(
                     Image(
                         painter = painterResource(moodImages[selectedMood]),
                         contentDescription = moodDescriptions[selectedMood],
-                        modifier = Modifier.size(64.dp),
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .size(170.dp),
                         contentScale = ContentScale.Fit
                     )
                 }
@@ -182,8 +200,7 @@ fun PatientMoodTrackerScreen(
                 RoundCornerButton(
                     text = stringResource(Res.string.mood_tracker_update),
                     onClick = {
-                        val currentUserId = viewModel.getCurrentUserId() ?: ""
-                        viewModel.saveMood(currentUserId, moodTypes[selectedMood])
+                        viewModel.saveMood(moodTypes[selectedMood])
                     },
                     width = 145,
                     backgroundColor = PrimaryColor
@@ -222,7 +239,7 @@ fun PatientMoodTrackerScreen(
                         Image(
                             painter = painterResource(moodImages[selectedMood]),
                             contentDescription = moodDescriptions[selectedMood],
-                            modifier = Modifier.size(48.dp),
+                            modifier = Modifier.size(150.dp),
                             contentScale = ContentScale.Fit
                         )
                     }
@@ -231,10 +248,10 @@ fun PatientMoodTrackerScreen(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Text(
-                    text = "Mood for last week",
+                    text = "Mood in last week",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Medium,
-                    color = Color(0xFF374151),
+                    color = Color(0xff508C96),
                     fontFamily = FontFamily(Font(Res.font.Inter))
                 )
 
@@ -257,11 +274,11 @@ fun PatientMoodTrackerScreen(
                             val moodIndex = moodTypes.indexOf(mood.moodType)
                             val moodImage = if (moodIndex >= 0) moodImages[moodIndex] else Res.drawable.happy
 
+                            val (dayOfMonth, dayOfWeek) = formatTimestamp(mood.timestamp)
                             WeeklyMoodItem(
                                 moodImage = moodImage,
-                                day = "${index + 1}",
-                                date = "${index + 1}",
-                                month = "Day"
+                                date = dayOfMonth,
+                                day = dayOfWeek
                             )
                         }
                     }
@@ -296,11 +313,10 @@ fun WeeklyMoodItem(
     moodImage: DrawableResource,
     day: String,
     date: String,
-    month: String
 ) {
     Column(
         modifier = Modifier
-            .width(65.dp)
+            .width(60.dp)
             .background(
                 color = Color(0xFFAAD7D9).copy(alpha = 0.4f),
                 shape = RoundedCornerShape(50f)
@@ -331,7 +347,7 @@ fun WeeklyMoodItem(
         )
 
         Text(
-            text = month,
+            text = day,
             fontSize = 10.sp,
             color = Color(0xFF6B7280),
             fontFamily = FontFamily(Font(Res.font.Inter))

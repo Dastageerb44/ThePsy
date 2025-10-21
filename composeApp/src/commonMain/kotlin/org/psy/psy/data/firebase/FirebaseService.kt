@@ -192,15 +192,18 @@ class FirebaseService() {
         return try {
             println("🔥 [REAL] Getting mood entries for user: $userId")
 
-            val snapshot = firestore().collection("mood_entries")
+            val snapshot = firestore().collection("mood_tracker")
                 .where { "userId" equalTo userId }
-                .orderBy("createdAt", Direction.DESCENDING)
+                .orderBy("timestamp", Direction.DESCENDING)
+                .limit(7)
                 .get()
 
+            android.util.Log.d("1234", "getMoodEntries: "+snapshot.documents.toString())
             val moodEntries = snapshot.documents.mapNotNull { document ->
                 try {
                     document.data<MoodEntry>()
                 } catch (e: Exception) {
+                    e.printStackTrace()
                     null // If a single document fails to parse, skip it and return null.
                 }
             }
@@ -217,10 +220,10 @@ class FirebaseService() {
     suspend fun saveDocumentToFirestore(
         collection: String,
         documentId: String,
-        data: Map<String, Any>
+        moodEntry: MoodEntry
     ): Boolean {
         return try {
-            firestore().collection(collection).document(documentId).set(data)
+            firestore().collection(collection).document(documentId).set(moodEntry)
             true
         } catch (e: Exception) {
             println("🔥 [ERROR] Error saving document to Firestore: ${e.message}")
@@ -342,8 +345,9 @@ class FirebaseService() {
     }
 
     suspend fun addJournal(journal: org.psy.psy.domain.model.Journal) {
-        firestore().collection("journals").document(journal.id)
-            .set(journal.copy(timestamp = Timestamp.now().seconds))
+        val  id = generateDocumentId("journals")
+        firestore().collection("journals").document(id)
+            .set(journal.copy(timestamp = Timestamp.now(), id = generateDocumentId("journals"), userId = auth().currentUser?.uid?: ""))
     }
 
     suspend fun getJournals(
@@ -362,12 +366,16 @@ class FirebaseService() {
         return snapshot.documents.map { it.data() }
     }
 
-    suspend fun updateJournal(journal: org.psy.psy.domain.model.Journal) {
+    suspend fun updateJournal(journal: org.psy.psy.domain.model.Journal) : Result<Unit> {
+        android.util.Log.d("1234", "deleteJournal: "+journal.id)
         firestore().collection("journals").document(journal.id).set(journal, merge = true)
+        return Result.success(Unit)
     }
 
-    suspend fun deleteJournal(journalId: String) {
+    suspend fun deleteJournal(journalId: String) :  Result<Unit> {
+
         firestore().collection("journals").document(journalId).delete()
+        return Result.success(Unit)
     }
 
     suspend fun submitPhqAnswers(answers: org.psy.psy.domain.model.PHQAnswers): Result<Unit> {

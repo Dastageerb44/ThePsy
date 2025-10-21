@@ -4,6 +4,6 @@ import org.psy.psy.data.models.MoodEntry
 import org.psy.psy.data.models.MoodTrackerData
 
 interface MoodTrackerRepository {
-    suspend fun saveMoodEntry(moodEntry: MoodEntry): Result<Unit>
+    suspend fun saveMoodEntry(moodType: String): Result<Unit>
     suspend fun getMoodTrackerData(userId: String): Result<MoodTrackerData>
 }

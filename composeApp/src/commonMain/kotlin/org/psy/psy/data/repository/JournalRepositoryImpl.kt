@@ -19,7 +19,10 @@ class JournalRepositoryImpl(
         }
     }
 
-    override suspend fun getJournals(pageSize: Int, lastVisibleJournalId: String?): Result<List<Journal>> {
+    override suspend fun getJournals(
+        pageSize: Int,
+        lastVisibleJournalId: String?
+    ): Result<List<Journal>> {
         return try {
             val journals = firebaseService.getJournals(pageSize, lastVisibleJournalId)
             Result.success(journals)
@@ -30,8 +33,7 @@ class JournalRepositoryImpl(
 
     override suspend fun updateJournal(journal: Journal): Result<Unit> {
         return try {
-            firebaseService.updateJournal(journal)
-            Result.success(Unit)
+            return firebaseService.updateJournal(journal)
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -39,8 +41,7 @@ class JournalRepositoryImpl(
 
     override suspend fun deleteJournal(journalId: String): Result<Unit> {
         return try {
-            firebaseService.deleteJournal(journalId)
-            Result.success(Unit)
+            return firebaseService.deleteJournal(journalId)
         } catch (e: Exception) {
             Result.failure(e)
         }

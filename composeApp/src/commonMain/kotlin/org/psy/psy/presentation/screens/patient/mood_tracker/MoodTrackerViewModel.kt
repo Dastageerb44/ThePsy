@@ -13,6 +13,10 @@ import org.psy.psy.data.models.MoodEntry
 import org.psy.psy.data.models.MoodTrackerData
 import org.psy.psy.domain.repository.MoodTrackerRepository
 import org.psy.psy.utils.TimeProvider
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
+import kotlinx.datetime.toLocalDateTime
 
 data class MoodTrackerUiState(
     val isLoading: Boolean = false,
@@ -55,19 +59,12 @@ class MoodTrackerViewModel(
         }
     }
     
-    fun saveMood(userId: String, moodType: String) {
+    fun saveMood(moodType: String) {
         viewModelScope.launch {
-            val timestamp = TimeProvider.currentTimeMillis()
+
+
             
-            val moodEntry = MoodEntry(
-                id = "${userId}_${timestamp}",
-                userId = userId,
-                moodType = moodType,
-                date = "today", // Simple string for now
-                timestamp = timestamp
-            )
-            
-            moodTrackerRepository.saveMoodEntry(moodEntry)
+            moodTrackerRepository.saveMoodEntry(moodType)
                 .onSuccess {
                     // Reload data after successful save
                     loadMoodData()
