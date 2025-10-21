@@ -1,6 +1,8 @@
 package org.psy.psy.presentation.screens.patient.selfcare_evaluation
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +18,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,6 +35,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,13 +50,16 @@ import org.jetbrains.compose.resources.Font
 import org.koin.compose.koinInject
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.presentation.components.TabSelector
+import org.psy.psy.ui.theme.PrimaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
+
 @Composable
 fun SelfCareAssessmentScreen(onBackPress: () -> Unit) {
 
     val viewModel: SelfCareViewModel = koinInject()
     val uiState by viewModel.uiState.collectAsState()
+    val showInfoLayout = remember { mutableStateOf(false) }
 
 
     Scaffold(
@@ -60,37 +69,14 @@ fun SelfCareAssessmentScreen(onBackPress: () -> Unit) {
                 shadowElevation = 0.dp,
                 color = Color.White
             ) {
-
-                Column(
+                IconButton(
+                    onClick = onBackPress,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp)
                 ) {
-                    Spacer(modifier = Modifier.height(16.dp))
-                    IconButton(
-                        onClick = onBackPress,
-                        modifier = Modifier
-                    ) {
-                        Icon(
-                            Icons.AutoMirrored.Default.ArrowBackIos,
-                            contentDescription = "Close",
-                            tint = Color.Gray
-                        )
-                    }
-                    Text(
-                        text = "Self-Care Assessment",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color(0xff827D7D),
-                        fontFamily = FontFamily(Font(Res.font.Inter))
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Understand your self-care habits and identify areas for improvement.",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Normal,
-                        color = Color(0xff827D7D),
-                        fontFamily = FontFamily(Font(Res.font.Inter))
+                    Icon(
+                        Icons.AutoMirrored.Default.ArrowBackIos,
+                        contentDescription = "Close",
+                        tint = Color.Gray
                     )
                 }
             }
@@ -99,60 +85,103 @@ fun SelfCareAssessmentScreen(onBackPress: () -> Unit) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color(0xFFF9FAFB))
+                .padding(horizontal = 24.dp)
+                .background(Color.White)
                 .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Legend Box
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                shape = RoundedCornerShape(16.dp),
-                color = Color(0xffAAD7D9).copy(alpha = 0.2f)
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(
-                    modifier = Modifier.padding(20.dp)
+                Text(
+                    text = "Self-Care Assessment",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xff827D7D),
+                    fontFamily = FontFamily(Font(Res.font.Inter))
+                )
+
+                IconButton(
+                    onClick = {
+                        showInfoLayout.value = !showInfoLayout.value
+                    },
+                    modifier = Modifier
                 ) {
+                    Icon(
+                        Icons.Outlined.Info,
+                        contentDescription = "Close",
+                        tint = PrimaryColor
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+
+            // Legend Box
+            AnimatedVisibility(visible = showInfoLayout.value) {
+                Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "1. I don't do this well",
-                        fontSize = 14.sp,
-                        color = Color(0xFF4B5563),
+                        text = "Understand your self-care habits and identify areas for improvement.",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Normal,
+                        color = Color(0xff827D7D),
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Text(
-                        text = "2. I do this quite well",
-                        fontSize = 14.sp,
-                        color = Color(0xFF4B5563),
-                        fontFamily = FontFamily(Font(Res.font.Inter))
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Text(
-                        text = "3. I often do this",
-                        fontSize = 14.sp,
-                        color = Color(0xFF4B5563),
-                        fontFamily = FontFamily(Font(Res.font.Inter))
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Color(0xffAAD7D9).copy(alpha = 0.2f),RoundedCornerShape(16.dp))
+                            .padding(16.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Star,
-                            contentDescription = null,
-                            tint = Color(0xFFFBBF24),
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "I would like to improve this",
+                            text = "1. I don't do this well",
                             fontSize = 14.sp,
                             color = Color(0xFF4B5563),
                             fontFamily = FontFamily(Font(Res.font.Inter))
                         )
-                    }
-                }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = "2. I do this quite well",
+                            fontSize = 14.sp,
+                            color = Color(0xFF4B5563),
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = "3. I often do this",
+                            fontSize = 14.sp,
+                            color = Color(0xFF4B5563),
+                            fontFamily = FontFamily(Font(Res.font.Inter))
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Star,
+                                contentDescription = null,
+                                tint = Color(0xFFFBBF24),
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "I would like to improve this",
+                                fontSize = 14.sp,
+                                color = Color(0xFF4B5563),
+                                fontFamily = FontFamily(Font(Res.font.Inter))
+                            )
+                        }
+                }}
             }
 
             // Tab Navigation
@@ -167,8 +196,7 @@ fun SelfCareAssessmentScreen(onBackPress: () -> Unit) {
             // Questions Table
             Surface(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
+                    .fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 color = Color.White,
                 shadowElevation = 2.dp

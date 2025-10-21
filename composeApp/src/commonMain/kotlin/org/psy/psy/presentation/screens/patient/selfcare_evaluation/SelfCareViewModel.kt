@@ -87,10 +87,9 @@ class SelfCareViewModel(private val selfCareRepository: SelfCareRepository) : Vi
             return@launch
         }
 
-
         // All questions answered, clear errors and proceed
         _uiState.value = _uiState.value.copy(validationErrors = emptySet())
-        _uiState.update { it.copy(isLoading = false) }
+        _uiState.update { it.copy(isLoading = true) }
         submitAssessment()
     }
 
