@@ -1,3 +1,5 @@
+
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,6 +44,9 @@ import androidx.compose.ui.unit.sp
 import org.koin.compose.koinInject
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.animation.core.tween
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
@@ -58,9 +63,10 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
     val currentQuestion = uiState.currentQuestion
     val pagerState =
         rememberPagerState(initialPage = uiState.currentQuestionIndex) { uiState.questions.size }
+    val scope = rememberCoroutineScope()
 
-    LaunchedEffect(uiState.currentQuestionIndex) {
-        pagerState.animateScrollToPage(uiState.currentQuestionIndex)
+    LaunchedEffect(pagerState.currentPage) {
+        viewModel.onQuestionChanged(pagerState.currentPage)
     }
 
     LaunchedEffect(uiState.isSubmittedSuccessfully) {
@@ -116,7 +122,7 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(0.95f)
                     .fillMaxHeight(0.7f)
             ) {
-                HorizontalPager(state = pagerState, userScrollEnabled = false) {
+                HorizontalPager(state = pagerState, userScrollEnabled = true) {
                     if (uiState.questions.isNotEmpty()) {
                         val question = uiState.questions[it]
                         Box(
@@ -172,24 +178,40 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
 
                             ) {
 
-                                IconButton(onClick = {
-
-                                }, modifier = Modifier) {
+                                IconButton(
+                                    onClick = {
+                                        scope.launch {
+                                            pagerState.animateScrollToPage(
+                                                page = pagerState.currentPage - 1,
+                                                animationSpec = tween(durationMillis = 1000)
+                                            )
+                                        }
+                                    },
+                                    enabled = pagerState.currentPage > 0
+                                ) {
                                     Icon(
                                         Icons.AutoMirrored.Default.ArrowBackIos,
-                                        contentDescription = "Close",
-                                        tint = Color.Gray
+                                        contentDescription = "Previous",
+                                        tint = if (pagerState.currentPage > 0) Color.Gray else Color.LightGray
                                     )
                                 }
 
 
-                                IconButton(onClick = {
-
-                                }, modifier = Modifier) {
+                                IconButton(
+                                    onClick = {
+                                        scope.launch {
+                                            pagerState.animateScrollToPage(
+                                                page = pagerState.currentPage + 1,
+                                                animationSpec = tween(durationMillis = 1000)
+                                            )
+                                        }
+                                    },
+                                    enabled = pagerState.currentPage < pagerState.pageCount - 1 && uiState.selectedAnswer != null
+                                ) {
                                     Icon(
                                         Icons.AutoMirrored.Default.ArrowForwardIos,
-                                        contentDescription = "Close",
-                                        tint = Color.Gray
+                                        contentDescription = "Next",
+                                        tint = if (pagerState.currentPage < pagerState.pageCount - 1 && uiState.selectedAnswer != null) Color.Gray else Color.LightGray
                                     )
                                 }
 
@@ -206,13 +228,12 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
                         CircularProgressIndicator(color = Color(0xFF82CFCF))
                     }
                 } else {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(36.dp))
                     RoundCornerButton(
                         isEnabled = uiState.areAllQuestionsAnswered,
                         text = "Submit",
                         onClick = viewModel::onSubmit,
                         width = 145,
-                        backgroundColor = PrimaryColor,
                     )
                 }
             }

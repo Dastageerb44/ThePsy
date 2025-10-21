@@ -31,7 +31,7 @@ fun RoundCornerButton(
     modifier: Modifier = Modifier,
     width: Int = 200,
     height: Int = 50,
-    backgroundColor: Color = SecondaryColor,
+    backgroundColor: Color = PrimaryColor,
     textColor: Color = Color.White,
     isEnabled: Boolean = true,
 ) {

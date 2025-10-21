@@ -156,22 +156,15 @@ data class QuestionnaireUiState(
             val currentAnswers = _uiState.value.answers.toMutableList()
             currentAnswers[_uiState.value.currentQuestionIndex] = optionValue
             _uiState.update { it.copy(answers = currentAnswers) }
-            if (!_uiState.value.isLastQuestion) {
-                onNextQuestion()
+        }
+
+
+        fun onQuestionChanged(index: Int) {
+            if (index >= 0 && index < _uiState.value.questions.size) {
+                _uiState.update { it.copy(currentQuestionIndex = index) }
             }
         }
 
-        fun onNextQuestion() {
-            if (_uiState.value.currentQuestionIndex < _uiState.value.questions.size - 1) {
-                _uiState.update { it.copy(currentQuestionIndex = it.currentQuestionIndex + 1) }
-            }
-        }
-
-        fun onPreviousQuestion() {
-            if (_uiState.value.currentQuestionIndex > 0) {
-                _uiState.update { it.copy(currentQuestionIndex = it.currentQuestionIndex - 1) }
-            }
-        }
 
         fun onSubmit() {
             if (_uiState.value.areAllQuestionsAnswered) {
