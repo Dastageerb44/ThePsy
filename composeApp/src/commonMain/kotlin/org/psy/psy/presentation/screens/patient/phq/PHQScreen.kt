@@ -1,8 +1,8 @@
-
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,6 +15,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
+import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -54,7 +56,8 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
     val viewModel: PHQViewModel = koinInject()
     val uiState by viewModel.uiState.collectAsState()
     val currentQuestion = uiState.currentQuestion
-    val pagerState = rememberPagerState(initialPage = uiState.currentQuestionIndex) { uiState.questions.size }
+    val pagerState =
+        rememberPagerState(initialPage = uiState.currentQuestionIndex) { uiState.questions.size }
 
     LaunchedEffect(uiState.currentQuestionIndex) {
         pagerState.animateScrollToPage(uiState.currentQuestionIndex)
@@ -67,7 +70,7 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
     }
 
     Surface(
-        color = Color(0xFFF7F7F7),
+        color = Color.White,
         modifier = Modifier.fillMaxSize()
     ) {
         Column(
@@ -78,13 +81,30 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
         ) {
             // --- Header Section ---
             Box(modifier = Modifier.fillMaxWidth()) {
-                IconButton(onClick = { /* Handle close */ }, modifier = Modifier.align(Alignment.TopEnd)) {
-                    Icon(Icons.Default.Close, contentDescription = "Close", tint = Color.Gray)
+                IconButton(
+                    onClick = { onSubmissionSuccess() },
+                    modifier = Modifier.align(Alignment.TopStart)
+                ) {
+                    Icon(
+                        Icons.AutoMirrored.Default.ArrowBackIos,
+                        contentDescription = "Close",
+                        tint = Color.Gray
+                    )
                 }
             }
-            Text("PHQ- Patient Health Questionarie", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFF595555))
+            Text(
+                "PHQ- Patient Health Questionarie",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color(0xFF595555)
+            )
             Spacer(modifier = Modifier.height(8.dp))
-            Text("How often have you had to deal with the following problems in the past two weeks?", fontSize = 14.sp, color = Color(0xFF999393))
+            Text(
+                "How often have you had to deal with the following problems in the past two weeks?",
+                fontSize = 14.sp,
+                color = Color(0xFF999393),
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
             Spacer(modifier = Modifier.height(16.dp))
             HorizontalDivider(color = Color(0xFFF0F0F0))
             Spacer(modifier = Modifier.height(16.dp))
@@ -93,36 +113,44 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = Color.White),
                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-                modifier = Modifier.widthIn(max = 400.dp)
+                modifier = Modifier.fillMaxWidth(0.95f)
+                    .fillMaxHeight(0.7f)
             ) {
-                Column(modifier = Modifier.padding(24.dp)) {
+                HorizontalPager(state = pagerState, userScrollEnabled = false) {
+                    if (uiState.questions.isNotEmpty()) {
+                        val question = uiState.questions[it]
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .padding(top = 24.dp, start = 16.dp, end = 16.dp)
+                                .fillMaxWidth()
+                        ) {
+                            Text(
+                                text = question.text,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color(0xFF595555),
+                                textAlign = TextAlign.Start,
+                                modifier = Modifier.fillMaxWidth()
+                                    .align(Alignment.TopCenter)
+                            )
 
-                    HorizontalPager(state = pagerState, userScrollEnabled = false) {
-                        if (uiState.questions.isNotEmpty()) {
-                            val question = uiState.questions[it]
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                // --- Question Text ---
-                                Text(
-                                    text = question.text,
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = Color(0xFF595555),
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
-                                )
-                                Spacer(modifier = Modifier.height(16.dp))
+                            // --- Radio Button Options ---
 
-                                // --- Radio Button Options ---
+                            Column(
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                            ) {
                                 question.options.forEach { option ->
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         modifier = Modifier
                                             .fillMaxWidth()
+                                            .padding(vertical = 4.dp)
                                             .selectable(
                                                 selected = (uiState.selectedAnswer == option.value),
                                                 onClick = { viewModel.onAnswerSelected(option.value) }
                                             )
-                                            .padding(vertical = 8.dp)
                                     ) {
                                         RadioButton(
                                             selected = (uiState.selectedAnswer == option.value),
@@ -137,23 +165,52 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
                                     }
                                 }
                             }
+
+
+                            Row(
+                                modifier = Modifier.align(Alignment.BottomCenter)
+
+                            ) {
+
+                                IconButton(onClick = {
+
+                                }, modifier = Modifier) {
+                                    Icon(
+                                        Icons.AutoMirrored.Default.ArrowBackIos,
+                                        contentDescription = "Close",
+                                        tint = Color.Gray
+                                    )
+                                }
+
+
+                                IconButton(onClick = {
+
+                                }, modifier = Modifier) {
+                                    Icon(
+                                        Icons.AutoMirrored.Default.ArrowForwardIos,
+                                        contentDescription = "Close",
+                                        tint = Color.Gray
+                                    )
+                                }
+
+                            }
+
                         }
                     }
                 }
 
             }
             if (uiState.isLastQuestion) {
-                Spacer(modifier = Modifier.height(24.dp))
                 if (uiState.isLoading) {
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         CircularProgressIndicator(color = Color(0xFF82CFCF))
                     }
                 } else {
-
+                    Spacer(modifier = Modifier.height(16.dp))
                     RoundCornerButton(
-                        isEnabled  = uiState.areAllQuestionsAnswered,
+                        isEnabled = uiState.areAllQuestionsAnswered,
                         text = "Submit",
-                        onClick =  viewModel::onSubmit,
+                        onClick = viewModel::onSubmit,
                         width = 145,
                         backgroundColor = PrimaryColor,
                     )
