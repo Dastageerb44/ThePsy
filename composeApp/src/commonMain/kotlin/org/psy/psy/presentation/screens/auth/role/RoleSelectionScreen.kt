@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.role
+package org.psy.psy.presentation.screens.auth.role
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

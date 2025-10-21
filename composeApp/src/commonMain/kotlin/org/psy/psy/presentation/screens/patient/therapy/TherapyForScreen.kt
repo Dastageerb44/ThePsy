@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.therapy
+package org.psy.psy.presentation.screens.patient.therapy
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,11 +36,9 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.ui.theme.SecondaryColor
 import org.psy.psy.ui.theme.WhiteColor
-import org.jetbrains.compose.resources.stringResource
 // Removed duplicate Res import
 // Removed LanguageDropdown
 import org.psy.psy.data.models.TherapyFor

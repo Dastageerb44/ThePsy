@@ -22,7 +22,8 @@ import psycmp.composeapp.generated.resources.Res
 fun TabSelector(
     selectedTab: Int,
     onTabSelected: (Int) -> Unit,
-    tabTitles: List<String>
+    tabTitles: List<String>,
+    textColor: Color = SecondaryColor
 ) {
     Box(
         modifier = Modifier
@@ -53,7 +54,7 @@ fun TabSelector(
                         text = title,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
-                        color = if (selectedTab == index) SecondaryColor else Color.White,
+                        color = if (selectedTab == index) SecondaryColor else textColor,
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
                 }

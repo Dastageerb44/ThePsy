@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.get_to_know
+package org.psy.psy.presentation.screens.patient.get_to_know
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement

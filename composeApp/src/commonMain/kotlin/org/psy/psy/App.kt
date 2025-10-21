@@ -2,7 +2,6 @@ package org.psy.psy
 
 
 import PHQScreen
-import PatientJournalTrackerScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -30,39 +29,37 @@ import org.psy.psy.navigation.NavigationScreen
 import org.koin.compose.koinInject
 import org.psy.psy.presentation.screens.auth.LoginScreen
 import org.psy.psy.presentation.screens.auth.SignUpScreen
-import org.psy.psy.presentation.screens.intro.IntroScreen
-import org.psy.psy.presentation.screens.role.RoleSelectionScreen
-import org.psy.psy.presentation.screens.therapy.TherapyForScreen
+import org.psy.psy.presentation.screens.auth.intro.IntroScreen
+import org.psy.psy.presentation.screens.auth.role.RoleSelectionScreen
+import org.psy.psy.presentation.screens.patient.therapy.TherapyForScreen
 import org.psy.psy.presentation.screens.patient.questionnaire.OnboardingQuestionnaireScreen
 import org.psy.psy.ui.theme.PsyCMpTheme
 import org.psy.psy.ui.theme.PrimaryColor
 import org.psy.psy.data.models.UserRole
 import org.psy.psy.presentation.screens.auth.AuthViewModel
-import org.psy.psy.presentation.screens.get_to_know.GetToKnowScreen
+import org.psy.psy.presentation.screens.patient.get_to_know.GetToKnowScreen
 import org.psy.psy.presentation.screens.patient.onboarding.OnboardingScreen
-import org.psy.psy.presentation.screens.patient.mood_tracker.PatientMoodTrackerScreen
 import org.psy.psy.presentation.screens.therapist.*
 import org.psy.psy.presentation.screens.admin.*
 import org.psy.psy.presentation.screens.chat.ConsultationRoomScreen
 import org.psy.psy.presentation.screens.patient.matching.TherapistMatchingScreen
 import org.psy.psy.presentation.screens.privancy_terms.PrivacyPolicyScreen
 import org.psy.psy.presentation.components.navigation.*
-import org.psy.psy.presentation.patient.therapist_application.TherapistApplicationScreen
+import org.psy.psy.presentation.screens.patient.therapist_application.TherapistApplicationScreen
 import org.psy.psy.presentation.screens.patient.home.PatientHomeScreenWithDrawer
 import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
 import org.psy.psy.presentation.screens.patient.PatientCalendarScreen
 
 import org.psy.psy.presentation.screens.patient.PatientProfileScreen
 import org.psy.psy.presentation.screens.notification.NotificationScreen
-import org.psy.psy.presentation.therapist.complete_profile_form.ApplicationForm
-import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplicationViewModel
+import org.psy.psy.presentation.screens.therapist.complete_profile_form.ApplicationForm
+import org.psy.psy.presentation.screens.therapist.complete_profile_form.TherapistApplicationViewModel
 import org.psy.psy.session.UserSession
 
-import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareAssessmentScreen
+import org.psy.psy.presentation.screens.patient.selfcare_evaluation.SelfCareAssessmentScreen
 import org.psy.psy.presentation.screens.privancy_terms.GtcScreen
-import org.psy.psy.presentation.screens.therapist.home.TherapistHomeScreen
 import org.psy.psy.presentation.screens.therapist.home.TherapistHomeScreenWithDrawer
-import org.psy.psy.presentation.therapist.complete_profile_form.CountrySelectionScreen
+import org.psy.psy.presentation.screens.therapist.complete_profile_form.CountrySelectionScreen
 
 @Composable
 fun App() {
@@ -510,7 +507,9 @@ fun App() {
                         TherapistApplicationScreen()
                     }
                     composable(NavigationScreen.SELF_CARE_ASSESSMENT.route) {
-                        SelfCareAssessmentScreen()
+                        SelfCareAssessmentScreen() {
+                            navController.popBackStack()
+                        }
                     }
 
 

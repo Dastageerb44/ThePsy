@@ -95,7 +95,7 @@ fun PatientHomeScreen(
                                 fontFamily = FontFamily(Font(Res.font.Inter)),
                                 color = SecondaryColor, fontSize = 14.sp)
                             Text(
-                                "Dr. Emily Smith",
+                                "Dr. ${uiState.therapist?.displayName}",
                                 color = SecondaryColor,
                                 fontSize = 24.sp,
                                 fontFamily = FontFamily(Font(Res.font.Inter)),

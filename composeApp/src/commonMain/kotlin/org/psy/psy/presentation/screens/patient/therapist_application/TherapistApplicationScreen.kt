@@ -1,5 +1,4 @@
-
-package org.psy.psy.presentation.patient.therapist_application
+package org.psy.psy.presentation.screens.patient.therapist_application
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.therapist.complete_profile_form
+package org.psy.psy.presentation.screens.therapist.complete_profile_form
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

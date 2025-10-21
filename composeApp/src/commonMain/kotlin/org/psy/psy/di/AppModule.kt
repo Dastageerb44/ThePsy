@@ -1,6 +1,5 @@
 package org.psy.psy.di
 
-import dev.gitlive.firebase.Firebase
 import io.ktor.client.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.plugins.logging.*
@@ -31,7 +30,7 @@ import org.psy.psy.presentation.screens.chat.ChatViewModel
 import org.psy.psy.data.repository.JournalRepositoryImpl
 import org.psy.psy.domain.repository.JournalRepository
 import org.psy.psy.presentation.screens.patient.journal.JournalTrackerViewModel
-import org.psy.psy.presentation.therapist.complete_profile_form.TherapistApplicationViewModel
+import org.psy.psy.presentation.screens.therapist.complete_profile_form.TherapistApplicationViewModel
 import org.psy.psy.data.repository.phq.PHQRepositoryImpl
 import org.psy.psy.domain.repository.phq.PHQRepository
 import org.psy.psy.data.repository.TherapistProfileRepositoryImpl
@@ -43,9 +42,8 @@ import org.psy.psy.domain.repository.SelfCareRepository
 import org.psy.psy.presentation.screens.notification.NotificationViewModel
 import org.psy.psy.presentation.screens.patient.home.PatientHomeViewModel
 import org.psy.psy.presentation.screens.patient.phq.PHQViewModel
-import kotlin.math.sin
 
-import org.psy.psy.presentation.patient.selfcare_evaluation.SelfCareViewModel
+import org.psy.psy.presentation.screens.patient.selfcare_evaluation.SelfCareViewModel
 import org.psy.psy.presentation.screens.therapist.home.TherapistHomeViewModel
 
 val appModule = module {

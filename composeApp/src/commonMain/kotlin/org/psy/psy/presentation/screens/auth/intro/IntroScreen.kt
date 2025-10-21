@@ -1,4 +1,4 @@
-package org.psy.psy.presentation.screens.intro
+package org.psy.psy.presentation.screens.auth.intro
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background

@@ -1,7 +1,7 @@
-package org.psy.psy.presentation.patient.selfcare_evaluation
+package org.psy.psy.presentation.screens.patient.selfcare_evaluation
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,11 +15,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,6 +28,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -41,70 +42,54 @@ import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.Font
 
 import org.koin.compose.koinInject
+import org.psy.psy.presentation.components.RoundCornerButton
 import org.psy.psy.presentation.components.TabSelector
-import org.psy.psy.ui.theme.SecondaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
-
 @Composable
-fun SelfCareAssessmentScreen() {
+fun SelfCareAssessmentScreen(onBackPress: () -> Unit) {
 
     val viewModel: SelfCareViewModel = koinInject()
     val uiState by viewModel.uiState.collectAsState()
 
 
     Scaffold(
+        modifier = Modifier.fillMaxSize().background(color = Color.White),
         topBar = {
             Surface(
-                shadowElevation = 2.dp,
+                shadowElevation = 0.dp,
                 color = Color.White
             ) {
+
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(24.dp)
+                        .padding(16.dp)
                 ) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    IconButton(
+                        onClick = onBackPress,
+                        modifier = Modifier
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Default.ArrowBackIos,
+                            contentDescription = "Close",
+                            tint = Color.Gray
+                        )
+                    }
                     Text(
                         text = "Self-Care Assessment",
-                        fontSize = 20.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Color(0xFF1F2937),
+                        color = Color(0xff827D7D),
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Understand your self-care habits and identify areas for improvement.",
-                        fontSize = 14.sp,
-                        color = Color(0xFF6B7280),
-                        fontFamily = FontFamily(Font(Res.font.Inter))
-                    )
-                }
-            }
-        },
-        bottomBar = {
-            Surface(
-                shadowElevation = 8.dp,
-                color = Color.White
-            ) {
-                Button(
-                    onClick = {
-                        if (viewModel.validateAndSubmit()) {
-                            // Show toast
-                        }
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(24.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary
-                    ),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(
-                        text = "Submit",
-                        modifier = Modifier.padding(vertical = 4.dp),
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = FontWeight.Normal,
+                        color = Color(0xff827D7D),
                         fontFamily = FontFamily(Font(Res.font.Inter))
                     )
                 }
@@ -124,7 +109,7 @@ fun SelfCareAssessmentScreen() {
                     .fillMaxWidth()
                     .padding(16.dp),
                 shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.primaryContainer
+                color = Color(0xffAAD7D9).copy(alpha = 0.2f)
             ) {
                 Column(
                     modifier = Modifier.padding(20.dp)
@@ -327,6 +312,29 @@ fun SelfCareAssessmentScreen() {
             }
 
             Spacer(modifier = Modifier.height(24.dp))
+
+
+            LaunchedEffect(uiState.submitted) {
+                if (uiState.submitted) {
+                    onBackPress()
+                }
+            }
+
+            if (uiState.isLoading) {
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(color = Color(0xFF82CFCF))
+                }
+            } else {
+                RoundCornerButton(
+                    text = "Submit",
+                    onClick = viewModel::validateAndSubmit,
+                    modifier = Modifier,
+                    width = 145
+                )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
         }
     }
 }

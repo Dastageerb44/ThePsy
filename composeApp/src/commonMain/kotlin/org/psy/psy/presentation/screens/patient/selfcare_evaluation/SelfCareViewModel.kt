@@ -1,7 +1,8 @@
-package org.psy.psy.presentation.patient.selfcare_evaluation
+package org.psy.psy.presentation.screens.patient.selfcare_evaluation
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.auth.auth
 import kotlinx.coroutines.CoroutineScope
@@ -9,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.psy.psy.domain.model.QuestionResponse
 import org.psy.psy.domain.model.SelfCareAssessment
@@ -45,7 +47,7 @@ class SelfCareViewModel(private val selfCareRepository: SelfCareRepository) : Vi
         }
     }
 
-    fun validateAndSubmit(): Boolean {
+    fun validateAndSubmit() = viewModelScope.launch {
         val missingQuestions = mutableListOf<String>()
         val allQuestions = physicalQuestions + emotionalQuestions + socialQuestions
 
@@ -82,13 +84,14 @@ class SelfCareViewModel(private val selfCareRepository: SelfCareRepository) : Vi
                 selectedTab = tab,
                 validationErrors = missingQuestions.toSet()
             )
-            return false
+            return@launch
         }
+
 
         // All questions answered, clear errors and proceed
         _uiState.value = _uiState.value.copy(validationErrors = emptySet())
+        _uiState.update { it.copy(isLoading = false) }
         submitAssessment()
-        return true
     }
 
     private fun submitAssessment() {
@@ -96,15 +99,22 @@ class SelfCareViewModel(private val selfCareRepository: SelfCareRepository) : Vi
         val assessment = SelfCareAssessment(
             responses = responses
         )
-        CoroutineScope(Dispatchers.Main).launch {
-            selfCareRepository.submitAssessment(userId, assessment)
+        viewModelScope.launch(Dispatchers.Main) {
+            selfCareRepository.submitAssessment(userId, assessment).onSuccess {
+                _uiState.update { it.copy(isLoading = false, submitted = true) }
+            }.onFailure {
+                _uiState.update { it.copy(isLoading = false) }
+
+            }
         }
     }
 }
 
 data class SelfCareUiState(
     val selectedTab: Int = 0,
-    val validationErrors: Set<String> = emptySet()
+    val validationErrors: Set<String> = emptySet(),
+    val isLoading: Boolean = false,
+    val submitted: Boolean = false,
 )
 
 val physicalQuestions = listOf(

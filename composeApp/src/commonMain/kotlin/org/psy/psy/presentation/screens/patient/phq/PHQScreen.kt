@@ -99,7 +99,7 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
                 }
             }
             Text(
-                "PHQ- Patient Health Questionarie",
+                "PHQ- Patient Health Questionnaire",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color(0xFF595555)
@@ -225,6 +225,7 @@ fun PHQScreen(onSubmissionSuccess: () -> Unit) {
             if (uiState.isLastQuestion) {
                 if (uiState.isLoading) {
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Spacer(modifier = Modifier.height(36.dp))
                         CircularProgressIndicator(color = Color(0xFF82CFCF))
                     }
                 } else {

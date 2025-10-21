@@ -24,7 +24,7 @@ fun PatientHomeScreenWithDrawer(
     navigateTo:(String) -> Unit
 ) {
     val authViewModel: AuthViewModel = koinInject()
-    var showDrawer = remember { mutableStateOf(false) }
+    val showDrawer = remember { mutableStateOf(false) }
 
     val patientMenuItems = listOf(
         DrawerMenuItemData("Profile", Icons.Outlined.Person, NavigationScreen.PROFILE.route),
