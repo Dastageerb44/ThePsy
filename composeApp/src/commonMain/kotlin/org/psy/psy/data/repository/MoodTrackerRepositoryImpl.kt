@@ -13,11 +13,11 @@ class MoodTrackerRepositoryImpl(
     private val json = Json { ignoreUnknownKeys = true }
     private val collection = "mood_tracker"
     
-    override suspend fun saveMoodEntry(moodType: String): Result<Unit> {
+    override suspend fun saveMoodEntry(moodType: String, todaysMoodId: String?): Result<Unit> {
         return try {
 
             val moodEntry = MoodEntry(
-                id = firebaseService.generateDocumentId(collection),
+                id = todaysMoodId?: firebaseService.generateDocumentId(collection),
                 userId = firebaseService.auth().currentUser?.uid ?: "",
                 moodType = moodType,
             )

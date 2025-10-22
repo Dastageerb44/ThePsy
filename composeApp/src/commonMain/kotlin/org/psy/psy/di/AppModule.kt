@@ -57,33 +57,7 @@ val appModule = module {
     // Local Storage (Settings is provided by platform modules)
     single<LocalStorageService> { LocalStorageService(get()) }
     
-    // HTTP Client
-    single<HttpClient> {
-        HttpClient {
-            install(ContentNegotiation) {
-                json(Json {
-                    ignoreUnknownKeys = true
-                    isLenient = true
-                    encodeDefaults = false
-                })
-            }
-            install(Logging) {
-                logger = object : Logger {
-                    override fun log(message: String) {
-                        println("🌐 HTTP: $message")
-                    }
-                }
-                level = LogLevel.ALL
-                filter { request ->
-                    request.url.host.contains("googleapis.com") || 
-                    request.url.host.contains("firestore.googleapis.com") ||
-                    request.url.host.contains("identitytoolkit.googleapis.com")
-                }
-                sanitizeHeader { header -> header == "Authorization" }
-            }
-        }
-    }
-    
+
     // Data Layer
     single<AuthRepository> { AuthRepositoryFirebase(get(), get()) }
     single<ChatRepository> { ChatRepositoryFirebase(get()) }

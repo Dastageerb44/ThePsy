@@ -426,7 +426,9 @@ fun App() {
                     }
 
                     composable(NavigationScreen.NOTIFICATION.route) {
-                        NotificationScreen()
+                        NotificationScreen() {
+                            navController.popBackStack()
+                        }
                     }
 
 
@@ -526,9 +528,6 @@ fun App() {
                         PrivacyPolicyScreen()
                     }
 
-                    composable(NavigationScreen.NOTIFICATION.route) {
-                        NotificationScreen()
-                    }
                     composable(NavigationScreen.COMPLETE_THERAPIST_PROFILE.route) {
                         val viewModel: TherapistApplicationViewModel = koinInject()
                         val state by viewModel.uiState.collectAsState()

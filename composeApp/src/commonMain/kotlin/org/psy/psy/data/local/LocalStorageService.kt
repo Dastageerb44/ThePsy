@@ -25,6 +25,8 @@ class LocalStorageService(private val settings: Settings) {
         ignoreUnknownKeys = true
         isLenient = true
         encodeDefaults = false
+        prettyPrint = true
+        explicitNulls = false
     }
     
     

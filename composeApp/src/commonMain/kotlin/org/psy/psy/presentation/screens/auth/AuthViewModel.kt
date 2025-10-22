@@ -89,10 +89,14 @@ class AuthViewModel(
                 val result = signUpUseCase(userData)
 
                 if (result.isSuccess) {
-
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isSignUpSuccess = true,
+                    )
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        errorMessage = result.errorMessage ?: "Sign up failed"
                     )
                 }
             } catch (e: Exception) {

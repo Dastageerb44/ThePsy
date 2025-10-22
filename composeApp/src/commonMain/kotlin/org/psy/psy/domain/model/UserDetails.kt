@@ -1,5 +1,6 @@
 package org.psy.psy.domain.model
 
+import dev.gitlive.firebase.firestore.Timestamp
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -11,7 +12,6 @@ data class TherapistDetails(
     val upcomingSessions: Int = 0,
     val completedSessions: Int = 0,
     val rescheduledSessions: Int = 0,
-
     )
 
 @Serializable
@@ -26,7 +26,7 @@ data class PatientDetails(
 
 @Serializable
 data class SelfCareAssessment(
-    val timestamp: Long = 0,
+    val timestamp: Timestamp = Timestamp.now(),
     val responses: List<QuestionResponse> = emptyList()
 )
 

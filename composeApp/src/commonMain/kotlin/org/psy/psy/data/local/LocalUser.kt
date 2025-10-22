@@ -1,8 +1,6 @@
 package org.psy.psy.data.local
 
 import kotlinx.serialization.Serializable
-import org.psy.psy.domain.model.PatientDetails
-import org.psy.psy.domain.model.TherapistDetails
 import org.psy.psy.domain.model.User
 
 @Serializable
@@ -16,8 +14,8 @@ data class LocalUser(
     val gender: String? = null,
     val genderOther: String? = null,
     val createdAt: Long,
-    val therapistDetails: TherapistDetails? = null,
-    val patientDetails: PatientDetails? = null
+    val therapistDetails: LocalTherapistDetails? = null,
+    val patientDetails: LocalPatientDetails? = null
 )
 
 fun User.toLocalUser(): LocalUser {
@@ -31,8 +29,8 @@ fun User.toLocalUser(): LocalUser {
         gender = this.gender,
         genderOther = this.genderOther,
         createdAt = this.createdAt.seconds,
-        therapistDetails = this.therapistDetails,
-        patientDetails = this.patientDetails
+        therapistDetails = this.therapistDetails?.toLocalTherapistDetails(),
+        patientDetails = this.patientDetails?.toLocalPatientDetails()
     )
 }
 
@@ -47,7 +45,8 @@ fun LocalUser.toUser(): User {
         gender = this.gender,
         genderOther = this.genderOther,
         createdAt = dev.gitlive.firebase.firestore.Timestamp(this.createdAt, 0),
-        therapistDetails = this.therapistDetails,
-        patientDetails = this.patientDetails
+        therapistDetails = this.therapistDetails?.toTherapistDetails(),
+        patientDetails = this.patientDetails?.toPatientDetails()
     )
 }
+

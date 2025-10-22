@@ -173,6 +173,7 @@ class FirebaseService() {
             val document = firestore().collection("users").document(uid).get()
             document.data<User>()
         } catch (e: Exception) {
+            e.message
             null
         }
     }
@@ -321,7 +322,6 @@ class FirebaseService() {
                 .update(
                     "patientDetails.assignedTherapist" to therapistId,
                     "patientDetails.conversationId" to conversationId,
-                    "updatedAt" to TimeProvider.currentTimeMillis()
                 )
 
             val notification = Notification(
@@ -347,7 +347,7 @@ class FirebaseService() {
     suspend fun addJournal(journal: org.psy.psy.domain.model.Journal) {
         val  id = generateDocumentId("journals")
         firestore().collection("journals").document(id)
-            .set(journal.copy(timestamp = Timestamp.now(), id = generateDocumentId("journals"), userId = auth().currentUser?.uid?: ""))
+            .set(journal.copy(timestamp = Timestamp.now(), id = id, userId = auth().currentUser?.uid?: ""))
     }
 
     suspend fun getJournals(
@@ -368,12 +368,12 @@ class FirebaseService() {
 
     suspend fun updateJournal(journal: org.psy.psy.domain.model.Journal) : Result<Unit> {
         android.util.Log.d("1234", "deleteJournal: "+journal.id)
-        firestore().collection("journals").document(journal.id).set(journal, merge = true)
+        firestore().collection("journals").document(journal.id).update(journal)
         return Result.success(Unit)
     }
 
     suspend fun deleteJournal(journalId: String) :  Result<Unit> {
-
+        android.util.Log.d("1234", "deleteJournal: "+journalId)
         firestore().collection("journals").document(journalId).delete()
         return Result.success(Unit)
     }

@@ -3,6 +3,7 @@ package org.psy.psy.domain.model
 
 import dev.gitlive.firebase.firestore.Timestamp
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import org.psy.psy.data.models.UserRole
 
 @Serializable
@@ -15,6 +16,7 @@ data class User(
     val phoneNumber: String? = null,
     val gender: String? = null,
     val genderOther: String? = null,
+    @Transient
     val lastMessage: ChatMessage? = null,
     val createdAt: Timestamp = Timestamp.now(),
     val therapistDetails: TherapistDetails? = null,

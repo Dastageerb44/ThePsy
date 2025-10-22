@@ -13,7 +13,8 @@ data class JournalTrackerUiState(
     val journals: List<Journal> = emptyList(),
     val allJournalsLoaded: Boolean = false,
     val isLoading: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val journalSaved: Boolean = false
 )
 
 class JournalTrackerViewModel(
@@ -75,12 +76,17 @@ class JournalTrackerViewModel(
             val journal = Journal(title = title, description = description)
             journalRepository.addJournal(journal).onSuccess {
                 getJournals()
+                _uiState.update { it.copy(journalSaved = true) }
             }.onFailure { error ->
                 _uiState.update {
                     it.copy(error = error.message ?: "Failed to add journal", isLoading = false)
                 }
             }
         }
+    }
+
+    fun journalSavedHandled() {
+        _uiState.update { it.copy(journalSaved = false) }
     }
 
     fun updateJournal(journal: Journal) {

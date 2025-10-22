@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -22,25 +23,62 @@ import androidx.compose.ui.graphics.Color
 
 import dev.gitlive.firebase.firestore.Timestamp
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.Font
 import org.koin.compose.koinInject
 import org.psy.psy.domain.model.Notification
 import org.psy.psy.domain.model.NotificationType
 
 import org.psy.psy.presentation.screens.auth.AuthViewModel
+import org.psy.psy.ui.theme.PrimaryColor
+import psycmp.composeapp.generated.resources.Inter
+import psycmp.composeapp.generated.resources.Res
 
 @Composable
-fun NotificationScreen(viewModel: NotificationViewModel = koinInject(), authViewModel: AuthViewModel = koinInject()) {
+fun NotificationScreen(onBackPress:() -> Unit) {
+
+    val viewModel: NotificationViewModel = koinInject()
+    val authViewModel: AuthViewModel = koinInject()
     val notifications by viewModel.notifications.collectAsState()
     val currentUser by authViewModel.currentUser.collectAsState()
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        NotificationHeader()
-        Spacer(modifier = Modifier.height(32.dp)) // mb-8
-        NotificationList(notifications = notifications, currentUserRole = currentUser?.role)
+    Box(modifier = Modifier.fillMaxSize()) {
+
+        Box(modifier = Modifier.fillMaxWidth()
+
+            .offset(x = (150).dp, y = (-90).dp)
+            .fillMaxHeight(0.5f).background(color = Color(0xff92C7CF).copy(alpha = 0.2f), shape = CircleShape)) {
+
+        }
+
+        Box(modifier = Modifier.fillMaxWidth()
+
+            .offset(y = (-150).dp)
+            .fillMaxHeight(0.5f).background(color = Color(0xffAAD7D9,).copy(alpha = 0.2f), shape = CircleShape)) {
+
+        }
+
+
+
+        Column(modifier = Modifier.fillMaxWidth()) {
+            IconButton(
+                onClick = onBackPress,
+                modifier = Modifier
+            ) {
+                Icon(
+                    Icons.AutoMirrored.Default.ArrowBackIos,
+                    contentDescription = "Close",
+                    tint = Color.Gray
+                )
+            }
+            NotificationHeader()
+            Spacer(modifier = Modifier.height(32.dp)) // mb-8
+            NotificationList(notifications = notifications, currentUserRole = currentUser?.role)
+        }
     }
 }
 
@@ -88,11 +126,6 @@ private fun formatTimeAgo(timestamp: Timestamp): String {
 
 @Composable
 fun NotificationItem(notification: Notification, currentUserRole: String?) {
-    Card(
-        shape = RoundedCornerShape(16.dp), // rounded-2xl
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -113,19 +146,22 @@ fun NotificationItem(notification: Notification, currentUserRole: String?) {
                 }
                 Text(
                     text = message,
-                    color = Color(0xFF374151), // text-gray-700
-                    fontSize = 15.sp,
+                    color = Color(0xff595555), // text-gray-700
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = FontFamily(Font(Res.font.Inter)),
                     lineHeight = 22.sp
                 )
                 Spacer(modifier = Modifier.height(4.dp)) // mt-1
                 Text(
                     text = formatTimeAgo(notification.timeAgo),
-                    color = Color(0xFF9CA3AF), // text-gray-400
-                    fontSize = 12.sp
+                    color = Color(0xff6C6C6C), // text-gray-400
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = FontFamily(Font(Res.font.Inter))
                 )
             }
         }
-    }
 }
 
 @Composable
@@ -134,16 +170,16 @@ fun NotificationIcon(type: NotificationType) {
         modifier = Modifier.size(48.dp), // w-12 h-12
         contentAlignment = Alignment.Center
     ) {
-        when (type) {
-            NotificationType.WELLNESS_TIP -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(CircleShape)
-                        .background(Color(0xFFECFEFF)) // bg-cyan-50
-                        .border(2.dp, Color(0xFFCFFAFE), CircleShape), // border-cyan-100
-                    contentAlignment = Alignment.Center
-                ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(CircleShape)
+                .background(Color(0xFFECFEFF)) // bg-cyan-50
+                .border(2.dp, PrimaryColor, CircleShape), // border-cyan-100
+            contentAlignment = Alignment.Center
+        ) {
+            when (type) {
+                NotificationType.WELLNESS_TIP -> {
                     Icon(
                         imageVector = Icons.Default.Lightbulb,
                         contentDescription = "Wellness Tip",
@@ -151,10 +187,11 @@ fun NotificationIcon(type: NotificationType) {
                         modifier = Modifier.size(28.dp)
                     )
                 }
-            }
-            else -> { // DOCTOR or GENERIC
-                Icon(Icons.Default.Person, contentDescription = "User")
+                else -> { // DOCTOR or GENERIC
+                    Icon(Icons.Default.Person, contentDescription = "User")
+                }
             }
         }
+
     }
 }

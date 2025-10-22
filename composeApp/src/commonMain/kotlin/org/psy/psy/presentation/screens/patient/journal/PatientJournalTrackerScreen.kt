@@ -77,6 +77,13 @@ fun PatientJournalTrackerScreen(
 
 
 
+    LaunchedEffect(uiState.journalSaved) {
+        if (uiState.journalSaved) {
+            selectedTab = 1
+            viewModel.journalSavedHandled()
+        }
+    }
+
     if (uiState.isLoading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator()

@@ -11,5 +11,4 @@ data class Journal(
     val description: String = "",
     val userId: String = "",
     val timestamp: Timestamp? = null,
-    @Transient var contMenuOpen: Boolean = false
 )

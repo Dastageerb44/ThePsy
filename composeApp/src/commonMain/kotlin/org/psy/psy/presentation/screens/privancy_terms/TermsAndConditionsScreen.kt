@@ -48,7 +48,7 @@ fun GtcScreen() {
                     modifier = Modifier.padding(24.dp)
                 ) {
                     Text(
-                        text = "General Terms and Conditions (GTC)",
+                        text = "Privacy Policy",
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,

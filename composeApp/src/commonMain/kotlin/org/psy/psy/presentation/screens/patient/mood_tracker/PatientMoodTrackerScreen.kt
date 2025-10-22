@@ -73,6 +73,13 @@ fun PatientMoodTrackerScreen(
         viewModel.loadMoodData()
     }
 
+    LaunchedEffect(uiState.moodSaved) {
+        if (uiState.moodSaved) {
+            selectedTab = 1
+            viewModel.moodSavedHandled()
+        }
+    }
+
     // Update selected mood when current mood changes
     LaunchedEffect(uiState.currentMood) {
         uiState.currentMood?.let { mood ->

@@ -26,17 +26,18 @@ class PatientHomeViewModel(
 
     val uiState = _uiState.asStateFlow()
 
-    init {
-        refreshCurrentUser()
-    }
 
     fun refreshCurrentUser() {
         viewModelScope.launch {
-            val user = getCurrentUserUseCase.invoke()
+            val user = getCurrentUserUseCase()
+            val therapist =  localStorageService.getMatchedTherapist()
+            android.util.Log.d("1234", "refreshCurrentUser: "+user?.displayName)
+            android.util.Log.d("1234", "refreshCurrentUser: "+therapist?.displayName)
+
             _uiState.update {
                 it.copy(
                     currentUser = user,
-                    therapist = localStorageService.getMatchedTherapist()
+                    therapist = therapist
                 )
             }
         }

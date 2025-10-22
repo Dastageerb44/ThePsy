@@ -24,6 +24,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -37,6 +38,7 @@ import org.psy.psy.ui.theme.SecondaryColor
 import psycmp.composeapp.generated.resources.Inter
 import psycmp.composeapp.generated.resources.Res
 import org.koin.compose.koinInject
+import org.psy.psy.presentation.components.ProfileImage
 import org.psy.psy.utils.TimeProvider
 val colorTextSlightlyFaded = Color(0xFF59A2AC)
 val colorPhqTitle = Color(0xFF3A8F9B)
@@ -61,6 +63,10 @@ fun PatientHomeScreen(
     val viewModel: PatientHomeViewModel = koinInject()
     val uiState  = viewModel.uiState.collectAsState().value
 
+
+    LaunchedEffect(Unit) {
+        viewModel.refreshCurrentUser()
+    }
     Surface(
         modifier = Modifier.fillMaxSize(),
         color = Color.White
@@ -158,7 +164,7 @@ fun PatientHomeScreen(
                     // --- View Profile Button ---
 
                     Row(modifier = Modifier
-                        .width(80.dp)
+                        .wrapContentWidth()
                         .height(50.dp)
                         .background(color = Color.White,
                         shape = CircleShape)
@@ -166,7 +172,7 @@ fun PatientHomeScreen(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text("View Profile", color = PrimaryColor,
                             fontSize = 16.sp,
                             fontFamily = FontFamily(Font(Res.font.Inter)),
@@ -185,24 +191,18 @@ fun PatientHomeScreen(
                                 modifier = Modifier.size(12.dp)
                             )
                         }
-                        Spacer(modifier = Modifier.width(12.dp))
-
+                        Spacer(modifier = Modifier.width(6.dp))
                     }
 
                 }
 
-                // --- Doctor Image ---
-                AsyncImage(
-                    model = "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                    contentDescription = "Dr. Emily Smith",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(top = 100.dp, end = 24.dp)
-                        .size(128.dp)
-                        .clip(CircleShape)
-                        .border(4.dp, Color.White, CircleShape)
-                )
+
+                ProfileImage(uiState.therapist?.profilePicture?:"", uiState.therapist?.displayName?:"", Modifier
+
+                    .align(Alignment.TopEnd)
+                    .padding(top = 100.dp, end = 24.dp)
+                    , 128.dp, Color.White)
+
 
                 // --- Bottom Content Card ---
                 Column(
@@ -216,7 +216,7 @@ fun PatientHomeScreen(
                     // .shadow(elevation = 16.dp, shape = RoundedCornerShape(24.dp))
                     // .padding(24.dp)
                 ) {
-                    GreetingSection()
+                    GreetingSection(uiState.currentUser?.displayName?:"")
                     Spacer(modifier = Modifier.height(24.dp))
                    // UpcomingAppointmentCard()
                    // Spacer(modifier = Modifier.height(24.dp))
@@ -238,9 +238,9 @@ fun PatientHomeScreen(
 
 
 @Composable
-fun GreetingSection() {
+fun GreetingSection(username:String) {
     Column {
-        Text("Hi, Mary", color = PrimaryColor,
+        Text("Hi, $username", color = PrimaryColor,
             fontFamily = FontFamily(Font(Res.font.Inter)),
             fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
         Text("Hope you are doing great!",
@@ -325,7 +325,7 @@ fun ActionCards(navigateTo:(String) -> Unit) {
         )
                     ActionCard(
                         title = "Daily\nJournaling\nPractice",
-                        subtitle = "Everyday journaling Small steps, deep impact",
+                        subtitle = "Daily journaling Small steps, deep impact",
                         modifier = Modifier
                             .clickable {
                                 navigateTo(NavigationScreen.PATIENT_JOURNAL_TRACKER.route)
